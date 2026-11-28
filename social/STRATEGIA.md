@@ -101,13 +101,13 @@ Rotazione consigliata su 2 settimane: 1 puntata classica, 1 «Trova l'errore», 
 | Martedì | Puntata | Giovedì 13:00 (carosello) |
 | --- | --- | --- |
 | — | — | 26 nov: Il dizionario del cliente ✅ |
-| 1 dic | ep. 2 La priorità | 3 dic: Il flusso utente |
-| 8 dic | ep. 3 Il nero più chiaro | 10 dic: Una dashboard, 5 lettori |
-| 15 dic | ep. 4 Il bianco più bianco | 17 dic: Il bingo della riunione |
+| (ven 27 nov) | ep. 2 La priorità ✅ | — |
+| 1 dic | ep. 3 Il nero più chiaro | 3 dic: Il flusso utente |
+| 8 dic | ep. 4 Il bianco più bianco | 10 dic: Una dashboard, 5 lettori |
+| 15 dic | ep. 5 Minimal, ma con più cose | 17 dic: Il bingo della riunione |
 | 22 dic | 🎄 Speciale Natale | pausa |
 | 29 dic | 🥂 Speciale Capodanno | pausa |
-| 5 gen | ep. 5 Minimal, ma con più cose | 7 gen: Il primo giorno dopo le feste |
-| 12 gen | ep. 6 Ci vuole un minuto | 14 gen: I livelli di «finale» |
-| 19 gen | ep. 7 Hai perfettamente ragione | 21 gen: Il dizionario della Boss |
-| 26 gen | ep. 8 La linea deve salire | 28 gen: da fare |
-| 2 feb | ep. 9 La Boss | 4 feb: da fare |
+| 5 gen | ep. 6 Ci vuole un minuto | 7 gen: Il primo giorno dopo le feste |
+| 12 gen | ep. 7 Hai perfettamente ragione | 14 gen: I livelli di «finale» |
+| 19 gen | ep. 8 La linea deve salire | 21 gen: Il dizionario della Boss |
+| 26 gen | ep. 9 La Boss | 28 gen: da fare |

@@ -48,7 +48,7 @@ Musica: "Fluffing a Duck" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 2 — La priorità (martedì 1° dicembre)
+## Ep. 2 — La priorità (uscita venerdì 27 novembre)
 
 **YouTube, titolo:** Giorno 3 di consegna. Poi bussa la Boss 🐾 | Calì & Mel ep. 2
 
@@ -90,7 +90,7 @@ Calì & Mel · ep. 2
 
 ---
 
-## Ep. 3 — Il nero più chiaro
+## Ep. 3 — Il nero più chiaro (martedì 1° dicembre)
 
 **YouTube, titolo:** "Mi serve un nero… ma più chiaro" 🖤 | Calì & Mel ep. 3
 
@@ -113,7 +113,7 @@ Musica: "Sneaky Snitch" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 4 — Il bianco più bianco
+## Ep. 4 — Il bianco più bianco (martedì 8 dicembre)
 
 **YouTube, titolo:** "Lo puoi fare più bianco?" 🤍 | Calì & Mel ep. 4
 
@@ -136,7 +136,7 @@ Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 5 — Minimal, ma con più cose
+## Ep. 5 — Minimal, ma con più cose (martedì 15 dicembre)
 
 **YouTube, titolo:** "Lo voglio minimal… ma con più cose" ✨ | Calì & Mel ep. 5
 
@@ -159,7 +159,7 @@ Musica: "The Builder" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 6 — Ci vuole un minuto
+## Ep. 6 — Ci vuole un minuto (martedì 5 gennaio)
 
 **YouTube, titolo:** "Ci vuole un minuto" ⏱️ (spoiler: no) | Calì & Mel ep. 6
 
@@ -181,7 +181,7 @@ Musica: "Hidden Agenda" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 7 — Hai perfettamente ragione
+## Ep. 7 — Hai perfettamente ragione (martedì 12 gennaio)
 
 **YouTube, titolo:** «Hai perfettamente ragione!» 🤖 | Calì & Mel ep. 7
 
@@ -212,7 +212,7 @@ Musica: "Sneaky Snitch" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 8 — La linea deve salire
+## Ep. 8 — La linea deve salire (martedì 19 gennaio)
 
 **YouTube, titolo:** «Lo fai andare in su?» 📈 | Calì & Mel ep. 8
 
@@ -243,7 +243,7 @@ Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
-## Ep. 9 — La Boss
+## Ep. 9 — La Boss (martedì 26 gennaio)
 
 **YouTube, titolo:** La cliente più difficile? La mia gatta 🐟 | Calì & Mel ep. 9
 
@@ -463,7 +463,7 @@ Musica: "Hidden Agenda" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 # Caroselli di dicembre e gennaio
 
-## Una dashboard, 5 lettori (giovedì 17 dicembre)
+## Una dashboard, 5 lettori (giovedì 10 dicembre)
 **Instagram:**
 ```
 Una dashboard. 5 lettori. 👀
@@ -493,7 +493,7 @@ Quante email non lette avevi al rientro? Scrivi il numero 👇
 ```
 **TikTok:** `Il rientro dopo le feste 📬 Quante email non lette avevi? 👇 #rientro #designhumor #freelance #calìemel`
 
-## Il bingo della riunione di design (giovedì 14 gennaio)
+## Il bingo della riunione di design (giovedì 17 dicembre)
 **Instagram:**
 ```
 Il bingo della riunione di design. 🎯
@@ -507,7 +507,7 @@ Quante caselle fai di solito? Tagga il collega che le fa tutte 👇
 ```
 **TikTok:** `Il bingo della riunione 🎯 Salvalo per la prossima call. Quante caselle fai? 👇 #riunioni #smartworking #designhumor #calìemel`
 
-## I livelli di «finale» (giovedì 21 gennaio)
+## I livelli di «finale» (giovedì 14 gennaio)
 **Instagram:**
 ```
 I livelli di «finale». 📁
@@ -521,7 +521,7 @@ A che livello sei adesso? Commenta con il numero 👇
 ```
 **TikTok:** `I livelli di «finale» 📁 A che livello sei? 👇 #designer #revisioni #designhumor #calìemel`
 
-## Il dizionario della Boss (giovedì 28 gennaio)
+## Il dizionario della Boss (giovedì 21 gennaio)
 **Instagram:**
 ```
 Il dizionario della Boss. 🐾
