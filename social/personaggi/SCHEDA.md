@@ -11,6 +11,8 @@ Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da que
 | Mel originale (con Calì in testa) | media `d1a26416-a594-4a92-8fa1-d35f4217d54a` | `public/assets/mel-felt.png` |
 | Stanza del sito (divano) | media `a79361b2-61b4-4b4f-9d3e-c66a9830fe0c` | `public/assets/scenes/sofa-day.jpg` |
 | Stanza del sito (giorno) | media `78de2b96-2591-4942-b55a-bf61ee04ffaf` | `public/assets/scenes/day.jpg` |
+| **Stanza in feltro: vista dall'ingresso** | `72aabc48-f88c-47f5-8756-7d3807558830` | `stanza-vista-ingresso.png` |
+| **Stanza in feltro: vista opposta** | `a5cf157e-b252-4d6c-a27d-4a3b8d57358e` | `stanza-vista-opposta.png` |
 
 ## Mel (da copiare nel prompt)
 
@@ -24,6 +26,9 @@ Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da que
 
 ## La stanza (pianta)
 
+**Regola:** ogni immagine ambientata in camera passa come terzo riferimento la vista in feltro giusta (`stanza-vista-ingresso` per scrivania, panca, TV e divano visto da dietro; `stanza-vista-opposta` per divano visto davanti, porta, ritratto della Boss e felce), con la frase «The room EXACTLY as in the third reference, same objects in the same places». Non si descrive più la stanza da zero.
+
+
 Vista dall'ingresso (la vista delle scene del sito):
 
 - **Parete di fondo, da sinistra a destra:** scrivania con la sedia blu (monitor, portatile, raccoglitori colorati, papera) · panca sotto la finestra con i cuscini arancio, a scacchi e giallo · monstera nel vaso rosa · mobile di legno con la TV.
@@ -31,9 +36,10 @@ Vista dall'ingresso (la vista delle scene del sito):
 - **Tappeto a scacchi blu e bianco** al centro.
 - **Lampada a stelo** bianca tonda vicino al divano.
 - **In basso a sinistra** (vicino all'ingresso): una **felce** in vaso.
+- **Lampada a stelo**: a destra del divano (nella vista opposta è a sinistra).
 
 Vista opposta (dal divano verso l'ingresso):
 
-- **Parete di fondo:** un quadro e, a destra, la **porta d'ingresso**.
+- **Parete di fondo:** un quadro astratto blu e rosa sopra il divano e, a destra, la **porta d'ingresso** bianca con la **felce** nel vaso di terracotta accanto.
 - **Parete di sinistra:** il **ritratto di Calì, la Boss** (quadro incorniciato).
-- Tappeto a scacchi al centro, divano in primo piano.
+- Divano verde visto davanti, a sinistra, con la lampada; tappeto a scacchi a destra.
