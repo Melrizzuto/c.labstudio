@@ -1,0 +1,39 @@
+# Scheda fissa: Mel, Calì e la stanza
+
+Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da queste descrizioni, copiate così come sono. Prima di usarla, controllare la lista «Da verificare»: se un dettaglio è sbagliato, l'immagine si rifà.
+
+## Riferimenti su Higgsfield (job ID da passare come `image_references`)
+
+| Cosa | Job / media ID | File |
+| --- | --- | --- |
+| Model sheet Mel | `5e3dfb37-8db5-4572-b2b7-2cfbdfea392a` | `model-sheet-mel.png` |
+| Model sheet Calì | `a309cca6-958d-4d93-9941-8a505d113602` | `model-sheet-cali.png` |
+| Mel originale (con Calì in testa) | media `d1a26416-a594-4a92-8fa1-d35f4217d54a` | `public/assets/mel-felt.png` |
+| Stanza del sito (divano) | media `a79361b2-61b4-4b4f-9d3e-c66a9830fe0c` | `public/assets/scenes/sofa-day.jpg` |
+| Stanza del sito (giorno) | media `78de2b96-2591-4942-b55a-bf61ee04ffaf` | `public/assets/scenes/day.jpg` |
+
+## Mel (da copiare nel prompt)
+
+> Ultra soft plushie needle-felt girl, EXACTLY as in the Mel model sheet: golden yellow knitted bob with straight bangs, big black rectangular sunglasses (always on), round pink cheeks, small red mouth, white round collar, red and cream horizontally striped sweater, small red chili pepper necklace, light blue denim shorts with frayed hem, white slouchy leg warmers, brown shoes. Nothing on her head unless the cat is lying there.
+
+## Calì, la Boss (da copiare nel prompt)
+
+> The felt cat EXACTLY as in the Calì model sheet: cream white body, two black ears, ONE black patch on the back, ONE round orange patch on the side of the body (never on the head or face), black tail, big round yellow eyes with black pupils, small pink nose, white paws. Only ONE cat in the picture.
+
+**Da verificare in ogni immagine:** una sola Calì · macchia arancione sul fianco · coda nera · occhiali di Mel sempre presenti · maglione a righe · niente testo.
+
+## La stanza (pianta)
+
+Vista dall'ingresso (la vista delle scene del sito):
+
+- **Parete di fondo, da sinistra a destra:** scrivania con la sedia blu (monitor, portatile, raccoglitori colorati, papera) · panca sotto la finestra con i cuscini arancio, a scacchi e giallo · monstera nel vaso rosa · mobile di legno con la TV.
+- **Divano verde** davanti alla TV, nella parte destra della stanza, con lo schienale verso l'ingresso. Coperta verde sul bracciolo.
+- **Tappeto a scacchi blu e bianco** al centro.
+- **Lampada a stelo** bianca tonda vicino al divano.
+- **In basso a sinistra** (vicino all'ingresso): una **felce** in vaso.
+
+Vista opposta (dal divano verso l'ingresso):
+
+- **Parete di fondo:** un quadro e, a destra, la **porta d'ingresso**.
+- **Parete di sinistra:** il **ritratto di Calì, la Boss** (quadro incorniciato).
+- Tappeto a scacchi al centro, divano in primo piano.
