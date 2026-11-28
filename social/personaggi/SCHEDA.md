@@ -12,7 +12,7 @@ Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da que
 | Stanza del sito (divano) | media `a79361b2-61b4-4b4f-9d3e-c66a9830fe0c` | `public/assets/scenes/sofa-day.jpg` |
 | Stanza del sito (giorno) | media `78de2b96-2591-4942-b55a-bf61ee04ffaf` | `public/assets/scenes/day.jpg` |
 | **Stanza in feltro: vista dall'ingresso** | `72aabc48-f88c-47f5-8756-7d3807558830` | `stanza-vista-ingresso.png` |
-| **Stanza in feltro: vista opposta** | `a5cf157e-b252-4d6c-a27d-4a3b8d57358e` | `stanza-vista-opposta.png` |
+| **Stanza in feltro: vista opposta** | `a742bf56-db5a-49d5-badd-057a328bf85b` | `stanza-vista-opposta.png` |
 
 ## Mel (da copiare nel prompt)
 
@@ -26,7 +26,7 @@ Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da que
 
 ## La stanza (pianta)
 
-**Regola:** ogni immagine ambientata in camera passa come terzo riferimento la vista in feltro giusta (`stanza-vista-ingresso` per scrivania, panca, TV e divano visto da dietro; `stanza-vista-opposta` per divano visto davanti, porta, ritratto della Boss e felce), con la frase «The room EXACTLY as in the third reference, same objects in the same places». Non si descrive più la stanza da zero.
+**Regola:** ogni immagine ambientata in camera passa come terzo riferimento la vista in feltro giusta (`stanza-vista-ingresso` per scrivania, panca, TV e divano visto da dietro; `stanza-vista-opposta` per divano visto di fronte con la parete d'ingresso dietro, porta, ritratto della Boss e felce), con la frase «The room EXACTLY as in the third reference, same objects in the same places». Non si descrive più la stanza da zero.
 
 
 Vista dall'ingresso (la vista delle scene del sito):
@@ -42,4 +42,4 @@ Vista opposta (dal divano verso l'ingresso):
 
 - **Parete di fondo:** un quadro astratto blu e rosa sopra il divano e, a destra, la **porta d'ingresso** bianca con la **felce** nel vaso di terracotta accanto.
 - **Parete di sinistra:** il **ritratto di Calì, la Boss** (quadro incorniciato).
-- Divano verde visto davanti, a sinistra, con la lampada; tappeto a scacchi a destra.
+- Il **divano verde** sta davanti alla TV, quindi qui si vede di fronte, in primo piano, con lo schienale verso la parete d'ingresso; la lampada alla sua sinistra; il tappeto a scacchi davanti.
