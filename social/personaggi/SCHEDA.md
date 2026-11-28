@@ -31,6 +31,8 @@ Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da que
 
 Vista dall'ingresso (la vista delle scene del sito):
 
+- **La parete di fondo è UNA parete dritta, senza angoli:** finestra, monstera e TV stanno tutte sullo stesso muro piatto.
+- **La panca:** seduta di legno nudo (ci si siede sul legno); solo 3 cuscini appoggiati in piedi contro la finestra: arancio, a scacchi, giallo. Niente cuscini sulla seduta.
 - **Parete di fondo, da sinistra a destra:** scrivania con la sedia blu (monitor, portatile, raccoglitori colorati, papera) · panca sotto la finestra con i cuscini arancio, a scacchi e giallo · monstera nel vaso rosa · mobile di legno con la TV.
 - **Divano verde** davanti alla TV, nella parte destra della stanza, con lo schienale verso l'ingresso. Coperta verde sul bracciolo.
 - **Tappeto a scacchi blu e bianco** al centro.
