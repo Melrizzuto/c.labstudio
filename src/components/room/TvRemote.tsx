@@ -32,11 +32,13 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
   const big = useRef<HTMLDialogElement>(null);
   const bigVideo = useRef<HTMLVideoElement>(null);
   const tvFrame = useRef<HTMLIFrameElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const soundRef = useRef(sound);
   soundRef.current = sound;
   const channel = TV_CHANNELS[ch];
-  const episode = channel.episodes[Math.min(ep, channel.episodes.length - 1)];
+  const epIdx = Math.min(ep, channel.episodes.length - 1);
+  const episode = channel.episodes[epIdx];
   const onYoutube = !!episode.yt && !episode.tv;
   const epLabel = (x: TvEpisode) => x.label?.[locale] ?? `ep. ${x.n}`;
   const label = (c: number, e: number) => {
@@ -94,6 +96,12 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ch, ep, rifatto, now]);
 
+  /* the previews follow the remote: the current episode slides to the middle of the row */
+  useEffect(() => {
+    const r = row.current, el = r?.querySelector<HTMLElement>('.on');
+    if (r && el) r.scrollTo({ left: el.offsetLeft - (r.clientWidth - el.clientWidth) / 2, behavior: 'smooth' });
+  }, [ch, epIdx, rifatto, now]);
+
   /* a channel with several episodes plays them in a row */
   useEffect(() => {
     const clip = document.querySelector<HTMLVideoElement>('#tvclip');
@@ -134,6 +142,16 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
         {TV_CHANNELS.map((c, i) => (
           <button key={c.id} type="button" role="radio" aria-checked={ch === i} className={ch === i ? 'on' : ''} onClick={() => { setCh(i); setEp(Math.max(0, c.episodes.length - 1)); }}>
             <b>{i + 1}</b> {c.name}
+          </button>
+        ))}
+      </div>
+      {/* the channel's episodes as previews: the remote's arrows move along them, a tap picks one */}
+      <div className="tv-eps" ref={row}>
+        {channel.episodes.map((x, i) => (
+          <button key={`${channel.id}-${x.yt ?? x.tv}`} type="button" className={i === epIdx ? 'tv-ep on' : 'tv-ep'} aria-pressed={i === epIdx} onClick={() => setEp(i)}>
+            <img src={x.yt ? `https://i.ytimg.com/vi/${x.yt}/mqdefault.jpg` : x.poster} alt="" loading="lazy" width={320} height={180} />
+            <small>{epLabel(x)}</small>
+            <b>{x.title[locale]}</b>
           </button>
         ))}
       </div>

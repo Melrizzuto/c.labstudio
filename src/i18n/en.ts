@@ -146,7 +146,6 @@ export const en: Dictionary = {
       { src: '/assets/tv/rifatto-cover-b.jpg', alt: 'Before, 162 words; after, 5 seconds to get the gist' },
     ],
     channel: 'Watch the channel on YouTube',
-    strip: { prev: 'Earlier videos', next: 'Later videos', short: 'Short' },
     remote: { label: 'TV remote', channels: 'Channels', prev: 'Previous episode', next: 'Next episode', soundOff: '🔇 Sound', soundOn: '🔊 Sound', big: '⤢ Watch it big', close: 'Close', note: 'The episodes are in Italian.' },
   },
   contact: {
