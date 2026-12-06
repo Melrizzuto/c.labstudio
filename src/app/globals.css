@@ -129,7 +129,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scene .tvclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;background:#000}
 .scene .tvclip.on{opacity:1}
 /* the YouTube-style chrome: title on top, red progress bar and controls at the bottom, over soft dark gradients */
-.scene .yt{position:absolute;inset:0;opacity:0;transition:opacity .5s .2s;color:#fff;font-family:Roboto,Arial,var(--body),sans-serif}
+.scene .tvyt{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;background:#000}
+.scene .yt{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .5s .2s;color:#fff;font-family:Roboto,Arial,var(--body),sans-serif}
 .scene .tvplayer:has(.tvclip.on) .yt{opacity:1}
 /* like on YouTube, the title and the controls show at the start and then fade, leaving only the thin red bar */
 .scene .tvplayer:has(.tvclip.on) .yt-top,.scene .tvplayer:has(.tvclip.on) .yt-row,.scene .tvplayer:has(.tvclip.on) .yt-bottom::before{animation:ytHide 4.2s forwards}
@@ -522,17 +523,14 @@ main.cvr h1{font-size:clamp(34px,6vw,52px);overflow-wrap:anywhere}
 .after{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:20px}
 .after h3{margin:0;font:700 20px/1.36 var(--body);color:var(--note)}
 .after p{margin:4px 0 0;font-size:16px}
-.ytstrip{margin-top:20px}
-.ys-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;padding-bottom:6px}
-.ys-card{flex:0 0 calc(50% - 5px);scroll-snap-align:start;display:grid;gap:4px;align-content:start;color:var(--ink);text-decoration:none}
-.ys-thumb{position:relative;display:block}
-.ys-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.ys-badge{position:absolute;left:6px;top:6px;padding:2px 6px;border-radius:6px;background:var(--ink);color:var(--sun);font:700 10px/1.2 var(--mono);text-transform:uppercase}
-.ys-card b{font:700 13px/1.25 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ys-card small{font:700 10px/1.2 var(--mono);opacity:.7}
-.ys-arrows{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-.ys-arrows button{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:12px;cursor:pointer}
-.ys-arrows button:disabled{opacity:.35;cursor:default}
+.tv-eps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 4px}
+.tv-eps::-webkit-scrollbar{display:none}
+.tv-ep{flex:0 0 calc(50% - 5px);scroll-snap-align:center;display:grid;gap:3px;align-content:start;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;opacity:.55;transition:opacity .2s}
+.tv-ep img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent}
+.tv-ep.on{opacity:1}
+.tv-ep.on img{border-color:currentColor}
+.tv-ep small{font:700 10px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C81D74}
+.tv-ep b{font:700 13px/1.25 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tvremote{margin-top:18px;display:grid;gap:10px}
 .tv-ch{display:flex;gap:8px}
 .tv-ch button{flex:1;padding:9px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:700 14px/1.1 var(--body);cursor:pointer;text-align:left}
@@ -549,8 +547,13 @@ main.cvr h1{font-size:clamp(34px,6vw,52px);overflow-wrap:anywhere}
 .tv-note{margin:0;font:500 13px/1.3 var(--body);opacity:.75}
 .tvbig{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
 .tvbig::backdrop{background:rgba(10,8,6,.86)}
-.tvbig video{display:block;width:min(92vw,1100px);max-height:88dvh;border-radius:14px;background:#000}
-.tvbig.vertical video{width:auto;height:min(88dvh,960px);max-width:92vw}
+.tvbig[open]::backdrop{animation:tvdim .5s ease both}
+@keyframes tvdim{from{background:rgba(10,8,6,0)}}
+/* the TV of the room, grown: its dark frame around the picture (TvRemote zooms it from the TV's place in the room) */
+.tvbig-screen{position:relative;padding:clamp(8px,1.4vw,16px);background:#16130F;border-radius:clamp(12px,1.6vw,22px);box-shadow:0 0 0 2px #2c261e,0 30px 90px rgba(0,0,0,.55);transform-origin:0 0}
+.tvbig video{display:block;width:min(88vw,1060px);max-height:82dvh;border-radius:6px;background:#000}
+.tvbig-yt{display:block;width:min(88vw,1060px,calc(82dvh * 16 / 9));aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+.tvbig.vertical video{width:auto;height:min(82dvh,960px);max-width:88vw}
 .tvbig .gb-close{position:absolute;top:-14px;right:-14px}
 /* contact card: book a call or copy the address; the address is not printed, it only appears if copying fails */
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
