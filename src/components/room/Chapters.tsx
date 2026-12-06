@@ -6,6 +6,7 @@ import { CALENDLY_URL, EMAIL, YOUTUBE_URL } from '@/config';
 import { RichText } from '../RichText';
 import { MailCopy } from '../MailCopy';
 import { TvRemote } from './TvRemote';
+import { YoutubeStrip } from './YoutubeStrip';
 
 /*
  * The six chapter cards that scroll over the pinned stage. Each `data-cam` names the camera view
@@ -115,11 +116,7 @@ export function Chapters({ t, locale }: { t: Dictionary; locale: Locale }) {
                 <RichText value={para} />
               </p>
             ))}
-            <div className="covers">
-              {t.weekend.covers.map((c) => (
-                <img key={c.src} src={c.src} alt={c.alt} loading="lazy" width={1280} height={720} />
-              ))}
-            </div>
+            <YoutubeStrip covers={t.weekend.covers} locale={locale} t={t.weekend.strip} />
             <TvRemote t={t.weekend.remote} locale={locale} />
             <div className="chips">
               <a className="chip" id="ytLink" href={YOUTUBE_URL} target="_blank" rel="noopener">
