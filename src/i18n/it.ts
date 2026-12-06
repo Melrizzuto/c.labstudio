@@ -192,7 +192,7 @@ export const it: Dictionary = {
     moodLabel: 'Il sito',
     like: 'Mi piace',
     dislike: 'Non mi convince',
-    stickerLabel: 'Sticker',
+    stickerLabel: 'Attacca uno sticker al post-it',
     stickerNone: 'Nessuno',
     stickerNames: { daisy: 'Margherita', heart: 'Cuore', star: 'Stella', bolt: 'Fulmine', cali: 'Calì', fire: 'Fuoco', wow: 'Wow', sun: 'Sole' },
     drag: 'Trascina il post-it dove vuoi',

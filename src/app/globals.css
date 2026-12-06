@@ -328,6 +328,10 @@ dialog.guest.board .gb-close{position:relative;right:auto;top:auto;pointer-event
 .bd-name{flex:1 1 180px;min-width:0;padding:4px 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;font:700 21px/1.2 var(--hand);color:var(--ink)}
 .bd-name:focus{outline:3px solid var(--sun);outline-offset:3px}
 .bd-editor .gb-stickers{flex-basis:100%}
+.bd-editor .bd-legend{float:none;display:block;width:100%;margin:0 0 4px;padding:0;font:700 12px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#C81D74}
+.bd-message{flex-basis:100%;width:100%;min-height:84px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#FFF8D9;resize:none;outline:none;font:700 22px/1.2 var(--hand);color:#16130F}
+.bd-message:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,63,209,.2)}
+.bd-note .bd-placeholder{color:rgba(22,19,15,.45)}
 .bd-editor .gb-stickers label{width:36px;height:36px}
 .bd-editor .gb-stickers label svg{width:28px;height:28px}
 .bd-editor .gb-stickers label.none{width:auto;height:32px}
@@ -341,7 +345,11 @@ dialog.guest.board .gb-close{position:relative;right:auto;top:auto;pointer-event
   .bd-tools-label,.bd-pct,.bd-sep,.bd-hint{display:none}
   .bd-swatch{width:26px;height:26px}
   .bd-zoom{width:28px;height:28px;font-size:16px}
-  .bd-editor{bottom:64px;padding:10px 12px;gap:8px}
+  .bd-editor{bottom:64px;padding:10px 12px;gap:8px;max-height:calc(100dvh - 150px);overflow:auto}
+  .bd-editor .gb-stickers{gap:6px 8px}
+  .bd-editor .gb-stickers label{width:42px;height:42px;background:#F4EEE3}
+  .bd-editor .gb-stickers label.on{background:var(--sun)}
+  .bd-editor .gb-stickers label svg{width:32px;height:32px}
 }
 @media (prefers-reduced-motion:reduce){dialog.guest.board[open],dialog.guest.board[open] .bd-title .neon-title{animation:none}}
 
