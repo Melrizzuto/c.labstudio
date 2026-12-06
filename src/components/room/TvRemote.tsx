@@ -116,24 +116,49 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
     ytCommand(tvFrame.current, sound ? 'unMute' : 'mute');
   }, [sound]);
 
+  /* "Watch it big": the camera zooms into the TV in the room, and the episode plays on that TV, grown to fill the screen */
+  const screen = useRef<HTMLDivElement>(null);
+  const zoom = (reverse: boolean) => {
+    const el = screen.current, tv = player?.getBoundingClientRect();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!el || !tv || !tv.width || still) return null;
+    const to = el.getBoundingClientRect();
+    /* on phones the room's TV can be bigger than the big view: then it simply grows a little from the middle */
+    const from = tv.width < to.width
+      ? `translate(${tv.left - to.left}px,${tv.top - to.top}px) scale(${tv.width / to.width},${tv.height / to.height})`
+      : `translate(${to.width * 0.075}px,${to.height * 0.075}px) scale(.85)`;
+    const frames = [{ transform: from, opacity: 0.6 }, { transform: 'none', opacity: 1 }];
+    return el.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 380 : 560, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+  };
   const openBig = () => {
     const d = big.current;
-    if (!d) return;
+    if (!d || d.open) return;
     document.querySelector<HTMLVideoElement>('#tvclip')?.pause();
     setBigOpen(true);
     d.showModal();
+    zoom(false);
     const v = bigVideo.current;
     if (v && !onYoutube) {
       v.src = episode.big;
       v.play()?.catch(() => {});
     }
   };
+  const closing = useRef(false);
   const closeBig = () => {
+    if (closing.current || !big.current?.open) return;
+    closing.current = true;
     bigVideo.current?.pause();
-    setBigOpen(false);
-    if (big.current?.open) big.current.close();
-    const clip = document.querySelector<HTMLVideoElement>('#tvclip');
-    if (clip?.classList.contains('on') && clip.getAttribute('src')) clip.play()?.catch(() => {});
+    const done = () => {
+      closing.current = false;
+      setBigOpen(false);
+      if (big.current?.open) big.current.close();
+      screen.current?.getAnimations().forEach((a) => a.cancel());
+      const clip = document.querySelector<HTMLVideoElement>('#tvclip');
+      if (clip?.classList.contains('on') && clip.getAttribute('src')) clip.play()?.catch(() => {});
+    };
+    const anim = zoom(true);
+    if (anim) anim.onfinish = done;
+    else done();
   };
 
   return (
@@ -148,7 +173,7 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
       {/* the channel's episodes as previews: the remote's arrows move along them, a tap picks one */}
       <div className="tv-eps" ref={row}>
         {channel.episodes.map((x, i) => (
-          <button key={`${channel.id}-${x.yt ?? x.tv}`} type="button" className={i === epIdx ? 'tv-ep on' : 'tv-ep'} aria-pressed={i === epIdx} onClick={() => setEp(i)}>
+          <button key={`${channel.id}-${x.yt ?? x.tv}`} type="button" className={i === epIdx ? 'tv-ep on' : 'tv-ep'} aria-pressed={i === epIdx} onClick={() => (i === epIdx ? openBig() : setEp(i))}>
             <img src={x.yt ? `https://i.ytimg.com/vi/${x.yt}/mqdefault.jpg` : x.poster} alt="" loading="lazy" width={320} height={180} />
             <small>{epLabel(x)}</small>
             <b>{x.title[locale]}</b>
@@ -185,13 +210,15 @@ export function TvRemote({ t, locale }: { t: Dictionary['weekend']['remote']; lo
           player,
         )}
 
-      <dialog className={episode.vertical ? 'tvbig vertical' : 'tvbig'} ref={big} aria-label={label(ch, ep)} onClose={closeBig} onClick={(e) => { if (e.target === big.current) closeBig(); }}>
-        {onYoutube ? (
-          bigOpen && <iframe className="tvbig-yt" src={ytEmbed(episode.yt!, 'autoplay=1')} title={label(ch, ep)} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
-        ) : (
-          <video ref={bigVideo} poster={episode.poster} controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsInline></video>
-        )}
-        <button type="button" className="gb-close" onClick={closeBig} aria-label={t.close}>×</button>
+      <dialog className={episode.vertical ? 'tvbig vertical' : 'tvbig'} ref={big} aria-label={label(ch, ep)} onCancel={(e) => { e.preventDefault(); closeBig(); }} onClick={(e) => { if (e.target === big.current) closeBig(); }}>
+        <div className="tvbig-screen" ref={screen}>
+          {onYoutube ? (
+            bigOpen && <iframe className="tvbig-yt" src={ytEmbed(episode.yt!, 'autoplay=1')} title={label(ch, ep)} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
+          ) : (
+            <video ref={bigVideo} poster={episode.poster} controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsInline></video>
+          )}
+          <button type="button" className="gb-close" onClick={closeBig} aria-label={t.close}>×</button>
+        </div>
       </dialog>
     </div>
   );
