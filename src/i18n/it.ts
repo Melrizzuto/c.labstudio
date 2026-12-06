@@ -146,6 +146,7 @@ export const it: Dictionary = {
       { src: '/assets/tv/rifatto-cover-b.jpg', alt: 'Prima 162 parole, dopo 5 secondi per il succo' },
     ],
     channel: 'Guarda il canale su YouTube',
+    strip: { prev: 'Video precedenti', next: 'Video successivi', short: 'Short' },
     remote: { label: 'Telecomando della TV', channels: 'Canali', prev: 'Puntata precedente', next: 'Puntata successiva', soundOff: '🔇 Audio', soundOn: '🔊 Audio', big: '⤢ Guarda grande', close: 'Chiudi', note: '' },
   },
   contact: {
