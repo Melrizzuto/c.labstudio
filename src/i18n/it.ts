@@ -136,10 +136,10 @@ export const it: Dictionary = {
     paragraphs: [
       [
         { b: 'Rifatto' },
-        ' è la mia serie su YouTube: prendo un prodotto famoso e lo riprogetto in una sera, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
+        ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in una sera, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
       ],
-      "Primo episodio: l'assistente AI di TikTok, che rispondeva con un muro di 162 parole. Dopo, il succo si capisce al volo.",
-      [{ b: 'Calì & Mel' }, " è la sitcom dello studio: io faccio la designer, Calì fa la Boss. Le richieste più assurde dei clienti, a puntate. Cambia canale col telecomando."],
+      [{ b: 'Calì & Mel' }, ' è la sitcom dello studio: io faccio la designer, Calì fa la Boss. Le richieste più assurde dei clienti, una puntata a settimana.'],
+      'Le puntate nuove arrivano qui appena escono. Cambia canale, scegli la puntata e premi «Guarda grande» per entrare nella TV.',
     ],
     covers: [
       { src: '/assets/tv/rifatto-cover-a.jpg', alt: "Copertina: ho rifatto l'AI di TikTok" },

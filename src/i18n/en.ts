@@ -136,10 +136,10 @@ export const en: Dictionary = {
     paragraphs: [
       [
         { b: 'Rifatto' },
-        ' is my YouTube series: I take a famous product and redesign it in one evening, together with Claude. Only rule: you have to get the improvement in five seconds.',
+        ' is my YouTube series: I take a famous product or brand and redesign it in one evening, together with Claude. Only rule: you have to get the improvement in five seconds.',
       ],
-      "First episode: TikTok's AI assistant, which answered with a 162-word wall of text. After, you get the gist at a glance.",
-      [{ b: 'Calì & Mel' }, ' is the studio sitcom: I play the designer, Calì plays the Boss. The wildest client requests, one episode at a time. Switch channels with the remote.'],
+      [{ b: 'Calì & Mel' }, ' is the studio sitcom: I play the designer, Calì plays the Boss. The wildest client requests, one episode a week.'],
+      'New episodes land here as soon as they are out. Switch channels, pick an episode and press “Watch it big” to step into the TV.',
     ],
     covers: [
       { src: '/assets/tv/rifatto-cover-a.jpg', alt: "Cover: I redid TikTok's AI" },
