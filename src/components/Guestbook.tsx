@@ -52,6 +52,15 @@ export function Guestbook({ t, locale, closeLabel }: { t: Dictionary['guestbook'
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [toast, setToast] = useState('');
   const [dragging, setDragging] = useState(false);
+  /* phones: the message is typed in the editor (the keyboard would hide the post-it on the board), the post-it shows it as you type */
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const on = () => setPhone(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   const fit = useCallback(() => {
     const vp = viewport.current;
@@ -261,7 +270,11 @@ export function Guestbook({ t, locale, closeLabel }: { t: Dictionary['guestbook'
               {blocked && <p className="bd-taken" role="status">{t.taken}</p>}
               <span className="bd-grip" aria-hidden="true">⠿</span>
               {draft.sticker && <Sticker k={draft.sticker} className="bd-stuck" />}
-              <textarea aria-label={t.message} placeholder={t.message} maxLength={500} value={draft.message} onChange={(e) => setDraft({ ...draft, message: e.target.value })} autoFocus />
+              {phone ? (
+                <p className={draft.message ? 'bd-msg' : 'bd-msg bd-placeholder'}>{draft.message || t.message}</p>
+              ) : (
+                <textarea aria-label={t.message} placeholder={t.message} maxLength={500} value={draft.message} onChange={(e) => setDraft({ ...draft, message: e.target.value })} autoFocus />
+              )}
             </div>
           )}
         </div>
@@ -269,6 +282,9 @@ export function Guestbook({ t, locale, closeLabel }: { t: Dictionary['guestbook'
 
       {draft && (
         <form className="bd-editor" onSubmit={send}>
+          {phone && (
+            <textarea className="bd-message" aria-label={t.message} placeholder={t.message} maxLength={500} rows={3} value={draft.message} onChange={(e) => setDraft({ ...draft, message: e.target.value })} autoFocus />
+          )}
           <input className="bd-name" type="text" maxLength={40} placeholder={t.name} aria-label={t.name} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
           <fieldset className="gb-mood-pick">
             <legend className="sr-only">{t.moodLabel}</legend>
@@ -280,7 +296,7 @@ export function Guestbook({ t, locale, closeLabel }: { t: Dictionary['guestbook'
             ))}
           </fieldset>
           <fieldset className="gb-stickers">
-            <legend className="sr-only">{t.stickerLabel}</legend>
+            <legend className="bd-legend">{t.stickerLabel}</legend>
             <label className={draft.sticker === null ? 'on none' : 'none'}>
               <input type="radio" name="sticker" value="" checked={draft.sticker === null} onChange={() => setDraft({ ...draft, sticker: null })} />
               {t.stickerNone}
