@@ -139,14 +139,14 @@ export const it: Dictionary = {
         ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in una sera, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
       ],
       [{ b: 'Calì & Mel' }, ' è la sitcom dello studio: io faccio la designer, Calì fa la Boss. Le richieste più assurde dei clienti, una puntata a settimana.'],
-      'Le puntate nuove arrivano qui appena escono. Cambia canale, scegli la puntata e premi «Guarda grande» per entrare nella TV.',
+      'Le puntate nuove arrivano qui appena escono. Cambia canale, scegli la puntata e premi «Guarda in TV».',
     ],
     covers: [
       { src: '/assets/tv/rifatto-cover-a.jpg', alt: "Copertina: ho rifatto l'AI di TikTok" },
       { src: '/assets/tv/rifatto-cover-b.jpg', alt: 'Prima 162 parole, dopo 5 secondi per il succo' },
     ],
     channel: 'Guarda il canale su YouTube',
-    remote: { label: 'Telecomando della TV', channels: 'Canali', prev: 'Puntata precedente', next: 'Puntata successiva', soundOff: '🔇 Audio', soundOn: '🔊 Audio', big: '⤢ Guarda grande', close: 'Chiudi', note: '' },
+    remote: { label: 'Telecomando della TV', channels: 'Canali', prev: 'Puntata precedente', next: 'Puntata successiva', soundOff: '🔇 Audio', soundOn: '🔊 Audio', big: '📺 Guarda in TV', close: 'Chiudi', note: '' },
   },
   contact: {
     title: 'Ci facciamo una chiacchierata?',

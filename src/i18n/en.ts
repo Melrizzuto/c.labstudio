@@ -139,14 +139,14 @@ export const en: Dictionary = {
         ' is my YouTube series: I take a famous product or brand and redesign it in one evening, together with Claude. Only rule: you have to get the improvement in five seconds.',
       ],
       [{ b: 'Calì & Mel' }, ' is the studio sitcom: I play the designer, Calì plays the Boss. The wildest client requests, one episode a week.'],
-      'New episodes land here as soon as they are out. Switch channels, pick an episode and press “Watch it big” to step into the TV.',
+      'New episodes land here as soon as they are out. Switch channels, pick an episode and press “Watch on TV”.',
     ],
     covers: [
       { src: '/assets/tv/rifatto-cover-a.jpg', alt: "Cover: I redid TikTok's AI" },
       { src: '/assets/tv/rifatto-cover-b.jpg', alt: 'Before, 162 words; after, 5 seconds to get the gist' },
     ],
     channel: 'Watch the channel on YouTube',
-    remote: { label: 'TV remote', channels: 'Channels', prev: 'Previous episode', next: 'Next episode', soundOff: '🔇 Sound', soundOn: '🔊 Sound', big: '⤢ Watch it big', close: 'Close', note: 'The episodes are in Italian.' },
+    remote: { label: 'TV remote', channels: 'Channels', prev: 'Previous episode', next: 'Next episode', soundOff: '🔇 Sound', soundOn: '🔊 Sound', big: '📺 Watch on TV', close: 'Close', note: 'The episodes are in Italian.' },
   },
   contact: {
     title: 'Fancy a chat?',

@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/types';
 
 /*
  * The TV by the sofa: two channels. "Rifatto" (redesigns) and "Calì & Mel" (the studio sitcom).
- * `tv` is the landscape file the TV in the room plays; `big` is the one "Watch it big" opens (vertical for the
+ * `tv` is the landscape file the TV in the room plays; `big` is the one "Guarda in TV" opens (vertical for the
  * sitcom); `poster` is its still. `out` is when the episode comes out on social media (Tuesdays 18:30, Rome):
  * the TV shows an episode only from then on, so the site never shows an episode before Instagram does. The sitcom files are made from social/cali-e-mel (see SERIE.md there).
  * "Rifatto" is filled in the browser from the YouTube channel (rifattoFromYoutube): every video with "rifatto" in its title is an
