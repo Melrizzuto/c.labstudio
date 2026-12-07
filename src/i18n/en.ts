@@ -22,9 +22,9 @@ export const en: Dictionary = {
   hero: {
     sticker: 'Available for new projects',
     lead: [
-      'For years I studied ',
-      { hl: 'what makes people stop' },
-      ' in front of a shop window: how to set up a store and guide their eye. Today I use that eye to design AI-powered digital tools, and then ',
+      'For seven years I set up stores: I decided where everything went and ',
+      { hl: 'which way people would walk' },
+      '. Today I design that same path into AI-powered digital tools, and then ',
       { hl: 'I engineer them' },
       '.',
     ],
@@ -102,7 +102,7 @@ export const en: Dictionary = {
   journey: {
     cv: 'Ask for my CV',
     title: "The book I'm reading is my life",
-    text: "Shop windows, product design, 3D, then code. It wasn't a straight road, but from every stop I took something I still use.",
+    text: "Stores, product design, 3D, then code. It wasn't a straight road, but I never started from scratch: from every stop I took something I still use.",
     timeline: [
       { when: '2025 – now', title: 'Witailer, Alkemy group', text: 'I design and build digital products for Amazon e-commerce.' },
       { when: '2024 – 2025', title: 'Talent Garden and Boolean', text: "Master's in UX/UI Design and master's in Full Stack Web Development." },
@@ -111,7 +111,7 @@ export const en: Dictionary = {
       {
         when: '2016 – 2023',
         title: 'H&M and Primark',
-        text: 'From shop windows in Bari to those in Calabria, where in 2022 I was named employee of the year. Then visual merchandiser manager in Milan.',
+        text: 'From stores in Bari to those in Calabria, where I set up spaces and paths and in 2022 was named employee of the year. Then visual merchandiser manager in Milan.',
       },
     ],
   },

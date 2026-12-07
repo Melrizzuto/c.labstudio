@@ -22,9 +22,9 @@ export const it: Dictionary = {
   hero: {
     sticker: 'Disponibile per nuovi progetti',
     lead: [
-      'Per molti anni ho studiato ',
-      { hl: 'cosa fa fermare le persone' },
-      " davanti a una vetrina: come allestire un negozio e guidare il loro sguardo. Oggi uso quello sguardo per disegnare strumenti digitali potenziati dall'AI, e poi ",
+      'Per sette anni ho allestito negozi: decidevo dove mettere ogni cosa e ',
+      { hl: 'che strada avrebbero fatto le persone' },
+      ". Oggi progetto lo stesso percorso negli strumenti digitali potenziati dall'AI, e poi ",
       { hl: 'li ingegnerizzo' },
       '.',
     ],
@@ -102,7 +102,7 @@ export const it: Dictionary = {
   journey: {
     cv: 'Chiedi il mio CV',
     title: 'Il libro che sto leggendo è la mia vita',
-    text: 'Vetrine, design di prodotto, 3D e poi codice. Non è stata una strada dritta, ma da ogni tappa mi sono portata via qualcosa che uso ancora.',
+    text: 'Negozi, design di prodotto, 3D e poi codice. Non è stata una strada dritta, ma non ho mai ricominciato da zero: da ogni tappa mi sono portata via qualcosa che uso ancora.',
     timeline: [
       { when: '2025 – oggi', title: 'Witailer, gruppo Alkemy', text: "Progetto e sviluppo prodotti digitali per l'e-commerce di Amazon." },
       { when: '2024 – 2025', title: 'Talent Garden e Boolean', text: 'Master in UX/UI Design e master in Full Stack Web Development.' },
@@ -111,7 +111,7 @@ export const it: Dictionary = {
       {
         when: '2016 – 2023',
         title: 'H&M e Primark',
-        text: "Dalle vetrine di Bari a quelle della Calabria, dove nel 2022 sono stata scelta come dipendente dell'anno. Poi visual merchandiser manager a Milano.",
+        text: "Dai negozi di Bari a quelli della Calabria, dove allestivo spazi e percorsi e nel 2022 sono stata scelta come dipendente dell'anno. Poi visual merchandiser manager a Milano.",
       },
     ],
   },
