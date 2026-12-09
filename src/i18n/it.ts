@@ -30,7 +30,7 @@ export const it: Dictionary = {
     ],
     sub: [
       'Sono Melania, vengo dalla Calabria e vivo a Milano da qualche anno ormai. Dopo il visual merchandising ho studiato product design, 3D, UX/UI e sviluppo full stack. In Witailer sono ',
-      { hl: 'Junior Product Engineer' },
+      { hl: 'Product Engineer & Designer' },
       ": seguo la progettazione e lo sviluppo dei prodotti digitali per l'e-commerce con un team simpaticissimo. Quando lavoro da casa, la mia collega è Calì.",
     ],
     enter: 'Entra nella mia stanza',

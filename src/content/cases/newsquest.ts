@@ -16,7 +16,7 @@ export const newsquest: Record<Locale, CaseCopy> = {
       {
         kind: "facts",
         items: [
-          { label: "Il mio ruolo", value: "Junior Product Engineer" },
+          { label: "Il mio ruolo", value: "Product Engineer & Designer" },
           { label: "Per chi", value: "La Gen Z, tra i 19 e i 29 anni" },
           { label: "Con", value: "Un gruppo di cinque tra graphic, UX/UI, set e web design, in un project work accademico: dal brief al prototipo cliccabile" },
         ],
@@ -258,7 +258,7 @@ export const newsquest: Record<Locale, CaseCopy> = {
         kind: "facts",
         items: [
           { label: "What it is", value: "A group project: from brief to clickable prototype" },
-          { label: "My role", value: "Junior Product Engineer, in a group of five across graphic, UX/UI, set and web design" },
+          { label: "My role", value: "Product Engineer & Designer, in a group of five across graphic, UX/UI, set and web design" },
           { label: "Who it's for", value: "Gen Z, aged 19 to 29" },
         ],
       },

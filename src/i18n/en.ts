@@ -30,7 +30,7 @@ export const en: Dictionary = {
     ],
     sub: [
       "I'm Melania, I'm from Calabria and I've lived in Milan for a few years now. After visual merchandising I studied product design, 3D, UX/UI and full-stack development. At Witailer I'm a ",
-      { hl: 'Junior Product Engineer' },
+      { hl: 'Product Engineer & Designer' },
       ': I design and build digital products for e-commerce with a really fun team. When I work from home, my coworker is Calì.',
     ],
     enter: 'Step into my room',
