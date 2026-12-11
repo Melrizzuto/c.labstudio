@@ -107,6 +107,7 @@ body.v .pn .crop{display:inline}
 <section class="band alt">
  <div class="wrap">
   <h2>Da decidere prima delle immagini</h2>
+  <p style="margin-bottom:18px"><b>Già deciso:</b> la latta è quella rossa disegnata per il sito del concept; nel finale, sul tavolo della narratrice c’è la prima latta di tutte.</p>
   <ul class="qs" id="qs"></ul>
   <p class="note">Concept non ufficiale, non affiliato ad Amarelli. La narratrice è un personaggio inventato: nessuna persona reale della famiglia viene messa in scena.</p>
  </div>
@@ -180,7 +181,7 @@ const P=[
   scr:'Rossano, Museo della Liquirizia'},
  {n:8,t:'38–42 s',kind:'nar',title:'La narratrice si gira',where:'Di nuovo la stanza di sera',cx:72,
   sk:()=>room(true)+tin(110,56,5)+ar(20,80,50,70,'camera fissa',22,88),
-  act:'Batte l’ultimo rigo, toglie il foglio, si gira verso la camera per la prima volta. Sul tavolo, accanto alla macchina, c’è una latta.',
+  act:'Batte l’ultimo rigo, toglie il foglio, si gira verso la camera per la prima volta. Sul tavolo, accanto alla macchina, c’è la prima latta di tutte, quella della tavola 2, consumata dagli anni.',
   cam:'Fissa. Il movimento lo fa lei.',
   vo:'«Amarelli conosce tutte le storie.»',
   aud:'L’ultimo tasto, il foglio che si strappa dal rullo, la musica si ferma.',
@@ -216,12 +217,12 @@ const cast=[
  ['Il ragazzo','12 anni nel 1952, 18 nel 1958. Stessi ricci, stesso viso: due schede della stessa persona, più una clip di prova.'],
  ['La sposa','18 anni a Napoli, 22 a Buenos Aires. Prima cappotto da viaggio, poi abito da sposa e borsetta.'],
  ['La nipote','25 anni, oggi. Giacca di jeans, stile di città: è lei che fa sentire la latta un accessorio.'],
- ['La latta','Il vero protagonista. Tre stati: nuova (1952), consumata (cassetto e museo), nuova di oggi (montaggio e packshot). Sempre stesso disegno e stessa misura.'],
+ ['La latta','Il vero protagonista: la latta rossa disegnata per il sito del concept (ovale crema, nastri, «Liquirizia dal 1731»). Tre stati: nuova (1952), consumata (cassetto, museo, tavolo della narratrice), nuova di oggi (montaggio e packshot). Sempre stesso disegno e stessa misura.','latta.jpg'],
  ['Le comparse','Tokyo, Parigi, Milano, New York: quattro persone giovani, generate una per città, solo per il montaggio veloce.']
 ];
-document.getElementById('cast').innerHTML=cast.map(c=>`<div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
+document.getElementById('cast').innerHTML=cast.map(c=>`<div>${c[2]?`<img src="${c[2]}" alt="La latta rossa del concept" style="width:100%;border-radius:6px;margin-bottom:10px">`:''}<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 
-const qs=['La latta: usiamo una foto della latta vera o quella disegnata della versione 1?','La voce: italiano con sottotitoli in inglese, o due versioni?','Il finale della narratrice: sul tavolo c’è la prima latta di tutte (la stessa della tavola 2)? Chiude il cerchio.','Il claim: «La prossima è la tua.» va bene o ne cerchiamo un altro?','Le città del montaggio: Tokyo, Parigi, Milano, New York, o altre?','Nella tavola 3 ho spostato la scena dalla nave al porto di Napoli: due navi, due destinazioni, un addio. Ti convince?'];
+const qs=['La voce: italiano con sottotitoli in inglese, o due versioni?','Il claim: «La prossima è la tua.» va bene o ne cerchiamo un altro?','Le città del montaggio: Tokyo, Parigi, Milano, New York, o altre?','Nella tavola 3 ho spostato la scena dalla nave al porto di Napoli: due navi, due destinazioni, un addio. Ti convince?'];
 document.getElementById('qs').innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join('');
 
 const b=document.getElementById('crop');
