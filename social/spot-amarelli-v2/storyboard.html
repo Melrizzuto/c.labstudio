@@ -107,7 +107,7 @@ body.v .pn .crop{display:inline}
 <section class="band alt">
  <div class="wrap">
   <h2>Da decidere prima delle immagini</h2>
-  <p style="margin-bottom:18px"><b>Già deciso:</b> la latta è quella rossa disegnata per il sito del concept; nel finale, sul tavolo della narratrice c’è la prima latta di tutte.</p>
+  <p style="margin-bottom:18px"><b>Già deciso:</b> la latta è quella rossa disegnata per il sito del concept; la voce è in italiano; nel finale, sul tavolo della narratrice c’è la prima latta di tutte.</p>
   <ul class="qs" id="qs"></ul>
   <p class="note">Concept non ufficiale, non affiliato ad Amarelli. La narratrice è un personaggio inventato: nessuna persona reale della famiglia viene messa in scena.</p>
  </div>
@@ -222,7 +222,7 @@ const cast=[
 ];
 document.getElementById('cast').innerHTML=cast.map(c=>`<div>${c[2]?`<img src="${c[2]}" alt="La latta rossa del concept" style="width:100%;border-radius:6px;margin-bottom:10px">`:''}<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 
-const qs=['La voce: italiano con sottotitoli in inglese, o due versioni?','Il claim: «La prossima è la tua.» va bene o ne cerchiamo un altro?','Le città del montaggio: Tokyo, Parigi, Milano, New York, o altre?','Nella tavola 3 ho spostato la scena dalla nave al porto di Napoli: due navi, due destinazioni, un addio. Ti convince?'];
+const qs=['Il claim: «La prossima è la tua.» va bene o ne cerchiamo un altro?','Le città del montaggio: Tokyo, Parigi, Milano, New York, o altre?','Nella tavola 3 ho spostato la scena dalla nave al porto di Napoli: due navi, due destinazioni, un addio. Ti convince?'];
 document.getElementById('qs').innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join('');
 
 const b=document.getElementById('crop');
