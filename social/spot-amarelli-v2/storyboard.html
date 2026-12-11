@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard Amarelli 45s</title>
+<meta name="claude:search" content="Storyboard di uno spot da 45 secondi per una liquirizia in latta: nove tavole con schizzi di posizione, tempi, azione, movimento di camera, voce narrante, suoni e scritte a schermo. Si possono vedere le inquadrature col riquadro del taglio verticale 9:16. Sfondo scuro come una stanza di sera, latta rossa come colore guida, testi della voce in carattere da macchina da scrivere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1210;--bg2:#251a16;--ink:#f3ebe0;--mute:#c9b9a6;--red:#d0181f;--paper:#f3ede2;--line:#2a2320;--cam:#1f6f8b;--gold:#d9a441}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,52px)/1.05 Fraunces,Georgia,serif;margin:0 0 12px}
+h2{font:600 clamp(24px,3vw,32px)/1.1 Fraunces,Georgia,serif;margin:0 0 16px}
+h3{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+.type{font-family:"Special Elite","Courier New",monospace}
+header{background:var(--red);color:#fff8ef}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+header .msg{font:400 clamp(20px,2.6vw,28px)/1.3 "Special Elite",monospace;margin:14px 0 18px}
+header dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+header dt{opacity:.8}header dd{margin:0;font-weight:600}
+.hero svg{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px #0006}
+.bar{display:flex;height:44px;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar a{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border-right:2px solid var(--bg)}
+.bar a:last-child{border-right:0}
+.bar a.nar{background:#5a4038}.bar a.sto{background:#8b1d1f}.bar a.mon{background:var(--red)}.bar a.end{background:var(--gold);color:#1a1210}
+.bar a:hover,.bar a:focus-visible{filter:brightness(1.2);outline:none}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px}
+.pn{background:var(--bg2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:16px}
+.pn .head{display:flex;align-items:baseline;gap:12px;padding:14px 16px 10px}
+.pn .n{font:600 34px/1 Fraunces,serif;color:var(--red)}
+.pn .t{margin-left:auto;font-weight:600;color:var(--gold);white-space:nowrap}
+.pn svg{display:block;width:100%;height:auto;background:var(--paper)}
+.pn .body{padding:14px 16px 18px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;font-size:15px}
+.row b{color:var(--mute);font-weight:600}
+.vo{font-family:"Special Elite",monospace;font-size:17px;color:#fff;background:#0004;border-left:3px solid var(--red);padding:8px 12px;border-radius:0 4px 4px 0}
+.crop{display:none}
+body.v .pn .crop{display:inline}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.cast div{border-top:3px solid var(--red);padding-top:10px}
+.cast p{font-size:15px;color:var(--mute)}
+.alt{background:var(--paper);color:var(--line)}
+.alt h2{color:var(--line)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 32px;padding:0;margin:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;padding-left:40px;position:relative;font-size:16px}
+.qs li::before{content:counter(q);position:absolute;left:0;top:-4px;font:600 28px Fraunces,serif;color:var(--red)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.alt .note{color:#5c4f47}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Amarelli conosce tutte le storie</h1>
+   <p class="msg">«Ogni storia comincia in una tasca.»</p>
+   <dl>
+    <dt>Durata</dt><dd>45 secondi, 9 tavole</dd>
+    <dt>Formati</dt><dd>master 16:9, taglio 9:16</dd>
+    <dt>Tono</dt><dd>commovente, nostalgico, con un finale di oggi</dd>
+    <dt>Pubblico</dt><dd>il mondo intero</dd>
+    <dt>Stato</dt><dd>bozza da approvare, nessun credito speso</dd>
+   </dl>
+  </div>
+  <div class="hero" id="hero"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>I 45 secondi in una riga</h2>
+  <nav class="bar" id="bar" aria-label="Tavole nel tempo"></nav>
+  <div class="leg"><span><i style="background:#5a4038"></i>la narratrice</span><span><i style="background:#8b1d1f"></i>le tre storie</span><span><i style="background:var(--red)"></i>il mondo oggi</span><span><i style="background:var(--gold)"></i>packshot</span></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="tools">
+   <h2 style="margin:0 12px 0 0">Le tavole</h2>
+   <button id="crop" aria-pressed="false">Mostra il taglio 9:16</button>
+  </div>
+  <div class="panels" id="panels"></div>
+  <p class="note">Gli schizzi sono di posizione: dicono dove stanno le persone, la latta (in rosso) e la camera (frecce blu). Lo stile vero arriva con le immagini di partenza. Le battute della voce sono una prima stesura.</p>
+ </div>
+</section>
+
+<section class="band" style="background:#120c0a">
+ <div class="wrap">
+  <h2>Il cast da preparare (schede prima delle clip)</h2>
+  <div class="cast" id="cast"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Da decidere prima delle immagini</h2>
+  <ul class="qs" id="qs"></ul>
+  <p class="note">Concept non ufficiale, non affiliato ad Amarelli. La narratrice è un personaggio inventato: nessuna persona reale della famiglia viene messa in scena.</p>
+ </div>
+</section>
+
+<script>
+{
+const C={line:'#2a2320',red:'#d0181f',cam:'#1f6f8b',soft:'#cdbfae',warm:'#f2c46d',night:'#33405a',sea:'#8fb6c9'};
+const fig=(x,y,h,o={})=>{const c=o.c||C.line,r=h*.13,hy=y-h+r;return `<g fill="none" stroke="${c}" stroke-width="1.1" stroke-linecap="round"><circle cx="${x}" cy="${hy}" r="${r}" fill="${o.f||'#fffaf2'}"/><path d="M${x-h*.2} ${y} L${x-h*.17} ${hy+r*1.6} Q${x} ${hy+r*1.1} ${x+h*.17} ${hy+r*1.6} L${x+h*.2} ${y}" fill="${o.b||'#e9dfd0'}"/>${o.back?`<path d="M${x-r*.9} ${hy-r*.2} Q${x} ${hy-r*1.5} ${x+r*.9} ${hy-r*.2}" fill="${c}"/>`:''}</g>`};
+const tin=(x,y,w=6,open)=>`<g><rect x="${x-w/2}" y="${y-w*.33}" width="${w}" height="${w*.66}" rx="${w*.12}" fill="${C.red}" stroke="${C.line}" stroke-width=".5"/><ellipse cx="${x}" cy="${y}" rx="${w*.28}" ry="${w*.18}" fill="#f6ead3"/>${open?`<rect x="${x-w/2}" y="${y-w*.9}" width="${w}" height="${w*.5}" rx="${w*.1}" fill="${C.red}" stroke="${C.line}" stroke-width=".5" transform="rotate(-12 ${x} ${y-w*.4})"/>`:''}</g>`;
+const ar=(x1,y1,x2,y2,l,lx,ly)=>`<g stroke="${C.cam}" stroke-width="1.2" fill="none" stroke-dasharray="3 2"><path d="M${x1} ${y1} L${x2} ${y2}" marker-end="url(#ah)"/></g>${l?`<text x="${lx??(x1+x2)/2}" y="${ly??(Math.min(y1,y2)-3)}" fill="${C.cam}" font-size="4.6" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">${l}</text>`:''}`;
+const tx=(x,y,t,s=4.2,c=C.line,a='start')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${s}" font-family="Inter,sans-serif" text-anchor="${a}">${t}</text>`;
+const ground=(y,c=C.soft)=>`<rect x="0" y="${y}" width="160" height="${90-y}" fill="${c}" opacity=".55"/>`;
+const svg=(inner,cx=80,id='')=>{const w=90*9/16,x=Math.max(0,Math.min(160-w,cx-w/2));return `<svg viewBox="0 0 160 90" role="img" ${id}><defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="${C.cam}"/></marker></defs>${inner}<g class="crop"><rect x="0" y="0" width="${x}" height="90" fill="#000" opacity=".55"/><rect x="${x+w}" y="0" width="${160-x-w}" height="90" fill="#000" opacity=".55"/><rect x="${x}" y=".5" width="${w}" height="89" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="2 1.5"/><text x="${x+w/2}" y="86" fill="#fff" font-size="4.4" text-anchor="middle" font-family="Inter,sans-serif">9:16</text></g></svg>`};
+
+const room=(face)=>`<rect width="160" height="90" fill="#efe3cf"/><rect x="18" y="10" width="34" height="38" fill="${C.night}"/><circle cx="44" cy="20" r="3.5" fill="#f3ead2"/><path d="M35 10v38M18 29h34" stroke="#efe3cf" stroke-width="1.4"/>
+ <path d="M118 22 l10 0 l5 12 l-20 0z" fill="${C.warm}" stroke="${C.line}" stroke-width=".7"/><path d="M123 34v24" stroke="${C.line}"/><ellipse cx="123" cy="38" rx="30" ry="22" fill="${C.warm}" opacity=".25"/>
+ <rect x="40" y="58" width="100" height="5" fill="#8a5a3c"/><path d="M48 63v27M132 63v27" stroke="#8a5a3c" stroke-width="2"/>
+ <rect x="88" y="48" width="22" height="10" rx="2" fill="#3a3330"/><rect x="92" y="38" width="14" height="11" fill="#fffaf2" stroke="${C.line}" stroke-width=".5"/>
+ ${face?fig(72,86,40,{c:C.line,b:'#7b6a5e'})+tx(72,51,'viso',3.6,C.line,'middle'):fig(98,86,40,{back:true,b:'#7b6a5e'})}`;
+
+const P=[
+ {n:1,t:'0–5 s',kind:'nar',title:'La narratrice',where:'Sera, una stanza con una lampada calda',cx:100,
+  sk:()=>room(false)+ar(150,80,118,62,'push-in lento',140,86),
+  act:'Una donna anziana di spalle batte a macchina. Il foglio è in primo piano dietro la sua spalla.',
+  cam:'Lento push-in da dietro la spalla fino al foglio.',
+  vo:'«Ogni storia comincia in una tasca.»',
+  aud:'Tasti della macchina, il din del carrello, una nota di pianoforte.',
+  scr:'Il rigo battuto sul foglio, leggibile.'},
+ {n:2,t:'5–11 s',kind:'sto',title:'Storia 1 · Rossano, 1952',where:'Un vicolo con il mare in fondo, luce di mattina',cx:84,
+  sk:()=>`<rect width="160" height="90" fill="#f6efe2"/><rect x="0" y="22" width="160" height="14" fill="${C.sea}" opacity=".6"/><rect x="0" y="10" width="30" height="80" fill="#e4d3bb"/><rect x="130" y="6" width="30" height="84" fill="#e4d3bb"/>${ground(66)}${fig(66,84,52,{b:'#b9a48c'})}${fig(98,84,32,{b:'#c7d2da'})}${tin(84,58,6)}${ar(84,40,84,62,'tilt dal sorriso alle mani',84,16)}${ar(100,70,104,78,'',0,0)}${tx(118,80,'tasca',4)}`,
+  act:'Il nonno mette la latta in mano al bambino. Il bambino ride e la infila nella tasca dei pantaloncini.',
+  cam:'Dal viso alle mani (tilt), poi stretto sulla tasca: è l’aggancio per il raccordo.',
+  vo:'«Dal 1731 la mia famiglia raccoglie radici. Io raccolgo storie.»',
+  aud:'Gabbiani, campane lontane, la latta che tintinna in tasca.',
+  scr:'Rossano, 1952'},
+ {n:3,t:'11–17 s',kind:'sto',title:'Il raccordo della tasca · Napoli, 1958',where:'La banchina del porto, due navi in partenza',cx:80,
+  sk:()=>`<rect width="160" height="90" fill="#f4ece0"/><rect x="0" y="40" width="160" height="12" fill="${C.sea}" opacity=".6"/><path d="M6 40 h50 l-6 -10 h-38z M104 40 h50 l-4 -12 h-40z" fill="#9aa2a8"/><rect x="20" y="22" width="4" height="8" fill="#9aa2a8"/><rect x="124" y="18" width="4" height="10" fill="#9aa2a8"/>${tx(30,36,'New York',3.8,'#fff','middle')}${tx(130,35,'Buenos Aires',3.8,'#fff','middle')}${ground(60)}${fig(64,86,46,{b:'#9b8a78'})}${fig(98,86,42,{b:'#c96d6d'})}${tin(81,62,6)}${ar(40,84,60,70,'match cut dalla tasca',36,78)}`,
+  act:'La mano del ragazzo esce dalla tasca della giacca con la latta: stesso gesto della tavola 2, sei anni dopo. Lui parte per New York, lei per Buenos Aires. Prima di salire le regala la latta.',
+  cam:'Si apre sul dettaglio della tasca (raccordo), poi mezza figura di profilo, le due navi dietro.',
+  vo:'«Passa di mano in mano, come le cose care.»',
+  aud:'Sirena della nave, folla, la musica entra piano.',
+  scr:'Napoli, 1958'},
+ {n:4,t:'17–23 s',kind:'sto',title:'Storia 2 · Buenos Aires, 1962',where:'Sera della festa di nozze, una finestra sulla città',cx:76,
+  sk:()=>`<rect width="160" height="90" fill="#efe3cf"/><rect x="92" y="8" width="52" height="50" fill="${C.night}"/><path d="M92 46 h52" stroke="${C.warm}" stroke-width="2" stroke-dasharray="1 3"/><path d="M118 8v50M92 30h52" stroke="#efe3cf" stroke-width="1.4"/>${ground(70)}${fig(76,88,58,{b:'#fffaf2',f:'#fffaf2'})}<path d="M60 88 Q76 60 92 88z" fill="#fffaf2" stroke="${C.line}" stroke-width=".6"/>${tin(76,52,6,true)}${ar(40,30,64,40,'push-in sul viso',40,24)}`,
+  act:'È lei, sposa, sola alla finestra dopo la festa. Tira fuori la latta dalla borsetta, la apre, sente il profumo di casa. Occhi lucidi, poi un sorriso.',
+  cam:'Push-in lento dal mezzo busto al primo piano.',
+  vo:'«Ha attraversato oceani, matrimoni, nostalgie.»',
+  aud:'Un tango lontano dalla festa, il clic del coperchio.',
+  scr:'Buenos Aires, 1962'},
+ {n:5,t:'23–27 s',kind:'sto',title:'Storia 3 · Oggi',where:'Una camera di oggi, luce del pomeriggio',cx:80,
+  sk:()=>`<rect width="160" height="90" fill="#f5efe6"/><rect x="40" y="24" width="80" height="50" fill="#c8a37f" stroke="${C.line}" stroke-width=".7"/><rect x="46" y="30" width="68" height="38" fill="#e9d7bf" stroke="${C.line}" stroke-width=".5"/>${tin(80,50,9)}<path d="M98 70 q8 -12 -4 -20" stroke="${C.line}" fill="#f1d4bf" stroke-width="1"/>${tx(80,84,'inquadratura dall’alto sul cassetto',4,C.cam,'middle')}${ar(126,40,108,48,'mano entra',138,36)}`,
+  act:'La nipote della sposa apre un cassetto e trova la latta, ormai consumata. Sorride e la mette nella tasca della giacca di jeans.',
+  cam:'Dall’alto sul cassetto, poi stacco sulla tasca della giacca.',
+  vo:'«Poi arriva sempre qualcuno che la ritrova.»',
+  aud:'Il cassetto di legno, la musica cambia passo.',
+  scr:'Oggi'},
+ {n:6,t:'27–33 s',kind:'mon',title:'Il mondo, oggi · montaggio veloce',where:'Quattro città, 1,5 secondi ciascuna',cx:40,
+  sk:()=>{const q=[['Tokyo','giacca'],['Parigi','borsa'],['Milano','skater'],['New York','caffè']];return `<rect width="160" height="90" fill="#f4ece0"/>`+q.map((c,i)=>{const x=(i%2)*80,y=Math.floor(i/2)*45;return `<rect x="${x+1}" y="${y+1}" width="78" height="43" fill="#fffaf2" stroke="${C.line}" stroke-width=".5"/>${fig(x+30,y+44,34,{b:['#3d4a6b','#e0b9a8','#9fb070','#b4875a'][i]})}${tin(x+46,y+27,5)}${tx(x+4,y+8,c[0]+' · '+c[1],4.2)}`}).join('')+ar(70,22,90,22,'',0,0)+ar(70,67,90,67,'',0,0)},
+  act:'Latte nuove, identiche, spuntano da una giacca a Tokyo, da una borsa a Parigi, dalla tasca di uno skater a Milano, accanto a un caffè a New York. Persone giovani, vestite bene: la latta come accessorio.',
+  cam:'Ogni stacco sullo stesso gesto (la mano che tira fuori la latta), con whip pan tra una città e l’altra.',
+  vo:'(nessuna voce: parla il ritmo)',
+  aud:'La musica sale, un whoosh a ogni stacco.',
+  scr:'I nomi delle città, piccoli, in basso'},
+ {n:7,t:'33–38 s',kind:'sto',title:'Il museo di Rossano',where:'Sala del museo della liquirizia, luce morbida',cx:80,
+  sk:()=>`<rect width="160" height="90" fill="#efe6d8"/><rect x="58" y="34" width="44" height="22" fill="#d8e7ee" stroke="${C.line}" stroke-width=".7" opacity=".9"/><rect x="62" y="56" width="36" height="30" fill="#c8a37f" stroke="${C.line}" stroke-width=".6"/>${tin(80,48,7)}${fig(122,88,54,{b:'#5f7fa3'})}${tin(132,58,5)}${ar(30,60,54,50,'attraverso il vetro',30,70)}`,
+  act:'La nipote lascia la vecchia latta al museo, in una teca. La guarda un momento, poi tira fuori dalla tasca la sua latta nuova e sorride.',
+  cam:'Ripresa attraverso il vetro della teca: in primo piano la latta vecchia, dietro il riflesso di lei.',
+  vo:'«Ogni latta torna a casa con una storia in più.»',
+  aud:'Silenzio della sala, passi, la musica si abbassa.',
+  scr:'Rossano, Museo della Liquirizia'},
+ {n:8,t:'38–42 s',kind:'nar',title:'La narratrice si gira',where:'Di nuovo la stanza di sera',cx:72,
+  sk:()=>room(true)+tin(110,56,5)+ar(20,80,50,70,'camera fissa',22,88),
+  act:'Batte l’ultimo rigo, toglie il foglio, si gira verso la camera per la prima volta. Sul tavolo, accanto alla macchina, c’è una latta.',
+  cam:'Fissa. Il movimento lo fa lei.',
+  vo:'«Amarelli conosce tutte le storie.»',
+  aud:'L’ultimo tasto, il foglio che si strappa dal rullo, la musica si ferma.',
+  scr:'Il rigo battuto, leggibile sul foglio.'},
+ {n:9,t:'42–45 s',kind:'end',title:'Packshot',where:'Fondo pulito, luce da studio',cx:80,
+  sk:()=>`<rect width="160" height="90" fill="#f1e7d6"/><ellipse cx="80" cy="66" rx="34" ry="5" fill="#000" opacity=".12"/>${tin(80,52,40,true)}${tx(80,20,'AMARELLI',7,C.line,'middle')}${tx(80,84,'La prossima è la tua.',5,C.line,'middle')}`,
+  act:'La latta si apre da sola, si vede la liquirizia. Logo e chiusura.',
+  cam:'Fissa, al centro.',
+  vo:'«La prossima è la tua.»',
+  aud:'Il clic del coperchio, un accordo finale.',
+  scr:'Logo, «La prossima è la tua.» In un angolo: concept non ufficiale, non affiliato.'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const secs=t=>{const m=t.match(/(\d+)–(\d+)/);return [+m[1],+m[2]]};
+
+document.getElementById('hero').innerHTML=svg(P[0].sk(),100);
+document.getElementById('bar').innerHTML=P.map(p=>{const [a,b]=secs(p.t);return `<a href="#t${p.n}" class="${p.kind}" style="width:${(b-a)/45*100}%" title="${esc(p.title)}">${p.n}</a>`}).join('');
+document.getElementById('panels').innerHTML=P.map(p=>`<article class="pn" id="t${p.n}">
+ <div class="head"><span class="n">${p.n}</span><h3>${esc(p.title)}</h3><span class="t">${p.t}</span></div>
+ ${svg(p.sk(),p.cx)}
+ <div class="body">
+  <div class="row"><b>Dove</b><span>${esc(p.where)}</span></div>
+  <div class="row"><b>Azione</b><span>${esc(p.act)}</span></div>
+  <div class="row"><b>Camera</b><span>${esc(p.cam)}</span></div>
+  <div class="vo">${esc(p.vo)}</div>
+  <div class="row"><b>Suono</b><span>${esc(p.aud)}</span></div>
+  <div class="row"><b>A schermo</b><span>${esc(p.scr)}</span></div>
+ </div></article>`).join('');
+
+const cast=[
+ ['La narratrice','Donna della famiglia Amarelli, inventata, sui 75 anni. Capelli bianchi raccolti, cardigan, mani che battono a macchina. Di spalle fino alla tavola 8.'],
+ ['Il ragazzo','12 anni nel 1952, 18 nel 1958. Stessi ricci, stesso viso: due schede della stessa persona, più una clip di prova.'],
+ ['La sposa','18 anni a Napoli, 22 a Buenos Aires. Prima cappotto da viaggio, poi abito da sposa e borsetta.'],
+ ['La nipote','25 anni, oggi. Giacca di jeans, stile di città: è lei che fa sentire la latta un accessorio.'],
+ ['La latta','Il vero protagonista. Tre stati: nuova (1952), consumata (cassetto e museo), nuova di oggi (montaggio e packshot). Sempre stesso disegno e stessa misura.'],
+ ['Le comparse','Tokyo, Parigi, Milano, New York: quattro persone giovani, generate una per città, solo per il montaggio veloce.']
+];
+document.getElementById('cast').innerHTML=cast.map(c=>`<div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
+
+const qs=['La latta: usiamo una foto della latta vera o quella disegnata della versione 1?','La voce: italiano con sottotitoli in inglese, o due versioni?','Il finale della narratrice: sul tavolo c’è la prima latta di tutte (la stessa della tavola 2)? Chiude il cerchio.','Il claim: «La prossima è la tua.» va bene o ne cerchiamo un altro?','Le città del montaggio: Tokyo, Parigi, Milano, New York, o altre?','Nella tavola 3 ho spostato la scena dalla nave al porto di Napoli: due navi, due destinazioni, un addio. Ti convince?'];
+document.getElementById('qs').innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join('');
+
+const b=document.getElementById('crop');
+b.addEventListener('click',()=>{const on=document.body.classList.toggle('v');b.setAttribute('aria-pressed',on);b.textContent=on?'Nascondi il taglio 9:16':'Mostra il taglio 9:16'});
+}
+</script>
+</body>
+</html>
