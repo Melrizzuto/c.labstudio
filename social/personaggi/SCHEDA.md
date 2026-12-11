@@ -2,6 +2,8 @@
 
 Ogni immagine nuova (Higgsfield) parte **sempre** da questi riferimenti e da queste descrizioni, copiate così come sono. Prima di usarla, controllare la lista «Da verificare»: se un dettaglio è sbagliato, l'immagine si rifà.
 
+Metodo completo (scheda in video, varianti, scene difficili, spot): `social/PRODUZIONE-AI.md`.
+
 ## Riferimenti su Higgsfield (job ID da passare come `image_references`)
 
 | Cosa | Job / media ID | File |
