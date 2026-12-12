@@ -14,7 +14,8 @@ LABEL, OUT = sys.argv[1], sys.argv[2]
 SCENA = sys.argv[3] if len(sys.argv) > 3 else "tre_quarti"
 STATO = sys.argv[4] if len(sys.argv) > 4 else "consumata"
 APRI = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
-WEAR = 1.0 if STATO == "consumata" else 0.12
+ANIM = len(sys.argv) > 6 and sys.argv[6] == "anim"   # coperchio che si apre in 3 s (72 fotogrammi)
+WEAR = 1.0 if STATO == "consumata" else 0.0
 
 W, D, R = 6.0, 4.5, 0.72          # larghezza, profondità, raggio angoli
 H_BODY, H_LID, LID_OVER = 1.95, 0.72, 0.09
@@ -71,7 +72,7 @@ def paint_material(name, base_socket_builder, wear=True):
     mat = bpy.data.materials.new(name); nt, N, L = nodes(mat)
     out = N.new("ShaderNodeOutputMaterial")
     paint = N.new("ShaderNodeBsdfPrincipled")
-    paint.inputs["Roughness"].default_value = 0.52
+    paint.inputs["Roughness"].default_value = 0.52 if STATO == "consumata" else 0.36
     paint.inputs["Coat Weight"].default_value = 0.0
     paint.inputs["Specular IOR Level"].default_value = 0.25
     paint.inputs["Coat Roughness"].default_value = 0.22
@@ -175,18 +176,33 @@ pivot.location = (0, D/2 + LID_OVER, H_BODY + 0.10)
 for o in (lid_side, lid_top, lid_in):
     o.parent = pivot; o.location = (0, -(D/2 + LID_OVER), -(H_BODY + 0.10))
 pivot.rotation_euler = (-math.radians(APRI), 0, 0)
-if APRI > 0:   # pastiglie di liquirizia lucide dentro
+if APRI > 0 or ANIM:   # pastiglie di liquirizia: cuscinetti lucidi, su due strati ordinati
     import random; random.seed(7)
-    mat = solid("#120a08", 0.18)
-    for i in range(95):
-        x = random.uniform(-W/2 + 0.62, W/2 - 0.62); y = random.uniform(-D/2 + 0.62, D/2 - 0.62)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.36, location=(x, y, 0.3 + (i % 4) * 0.36 + random.uniform(0, 0.1)), segments=24, ring_count=12)
-        p = bpy.context.active_object; p.scale = (1, 0.88, 0.6)
-        p.rotation_euler = (random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), random.uniform(0, 3.14))
-        p.data.materials.append(mat); bpy.ops.object.shade_smooth()
+    mat = bpy.data.materials.new("liquirizia"); nt, N, L = nodes(mat)
+    o_ = N.new("ShaderNodeOutputMaterial"); b_ = N.new("ShaderNodeBsdfPrincipled")
+    b_.inputs["Base Color"].default_value = srgb("#140c0a"); b_.inputs["Roughness"].default_value = 0.22
+    b_.inputs["Coat Weight"].default_value = 0.6; b_.inputs["Coat Roughness"].default_value = 0.08
+    nn = N.new("ShaderNodeTexNoise"); nn.inputs["Scale"].default_value = 90; bb = N.new("ShaderNodeBump"); bb.inputs["Strength"].default_value = 0.15
+    L.new(nn.outputs["Fac"], bb.inputs["Height"]); L.new(bb.outputs["Normal"], b_.inputs["Normal"]); L.new(b_.outputs[0], o_.inputs["Surface"])
+    PAST = []
+    def pastiglia(x, y, z):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z))
+        p = bpy.context.active_object; p.scale = (0.7, 0.62, 0.42)
+        m = p.modifiers.new("b", "BEVEL"); m.width = 0.2; m.segments = 6; m.limit_method = "NONE"
+        p.modifiers.new("s", "SUBSURF").levels = 2
+        p.rotation_euler = (random.uniform(-0.15, 0.15), random.uniform(-0.15, 0.15), random.uniform(-0.25, 0.25))
+        p.data.materials.append(mat); bpy.ops.object.shade_smooth(); PAST.append(p)
+    nx, ny = 7, 6
+    for layer in range(3):
+        for i in range(nx - layer):
+            for j in range(ny - layer):
+                x = -W/2 + 0.62 + (i + 0.5 * layer) * (W - 1.24) / (nx - 1) + random.uniform(-0.06, 0.06)
+                y = -D/2 + 0.6 + (j + 0.5 * layer) * (D - 1.2) / (ny - 1) + random.uniform(-0.06, 0.06)
+                if layer == 2 and random.random() < 0.45: continue
+                pastiglia(x, y, 0.3 + layer * 0.34 + random.uniform(0, 0.05))
 
 tin = bpy.data.objects.new("latta", None); sc.collection.objects.link(tin)
-for o in (body, inside, pivot, seam): o.parent = tin
+for o in (body, inside, pivot, seam) + tuple(globals().get("PAST", [])): o.parent = tin
 
 # ---------- set: carta, luci, camera ----------
 bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, 0))
@@ -210,7 +226,7 @@ def area(name, loc, size, energy, color="#fff1dc"):
     o.rotation_euler = (Vector((0, 0, 0.6)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 area("key", (-16, 2, 9), 10, 2600)
 area("fill", (14, -14, 6), 16, 700, "#ffe6c9")
-area("rim", (2, 24, 2.5), 5, 500, "#fff4e6")
+area("rim", (2, 24, 2.5) if SCENA != "packshot" else (0, 14, 14), 5, 500 if SCENA != "packshot" else 900, "#fff4e6")
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = srgb("#3a2f27"); world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
 
@@ -220,18 +236,44 @@ if SCENA == "frontale":
     cam.location = (0, -15, 13); cam_d.lens = 85; sc.render.resolution_x, sc.render.resolution_y = 1600, 1200
     tin.rotation_euler = (0, 0, 0)
 elif SCENA == "packshot":
-    cam.location = (0, -26, 15); cam_d.lens = 70; sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-    tin.rotation_euler = (0, 0, math.radians(-14))
+    cam.location = (0, -25, 15); cam_d.lens = 55; sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+    tin.rotation_euler = (0, 0, 0)
 else:  # come la foto di riferimento
     cam.location = (-1.8, -9.5, 13.5); cam_d.lens = 64; sc.render.resolution_x, sc.render.resolution_y = 1000, 1060
     tin.rotation_euler = (0, 0, math.radians(17)); tin.location = (0.2, 0.4, 0)
-target = Vector((0, 1.0, 2.0)) if SCENA == "packshot" else Vector((0, 0, 0.7))
+target = Vector((0, 0.9, 1.9)) if SCENA == "packshot" else Vector((0, 0, 0.7))
 cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam_d.dof.focus_distance = (target - cam.location).length
 
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 128
 sc.cycles.use_denoising = True
 sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast"; sc.view_settings.exposure = 0.0
-sc.render.filepath = OUT; sc.render.image_settings.file_format = "PNG"
-bpy.ops.render.render(write_still=True)
+sc.render.image_settings.file_format = "PNG"
+if ANIM:
+    sc.cycles.samples = 40
+    sc.render.fps = 24; sc.frame_start, sc.frame_end = 1, 72
+    pivot.rotation_euler = (0, 0, 0); pivot.keyframe_insert("rotation_euler", frame=12)
+    pivot.rotation_euler = (-math.radians(APRI or 100), 0, 0); pivot.keyframe_insert("rotation_euler", frame=60)
+    c0 = cam.location.copy(); cam.keyframe_insert("location", frame=1)
+    cam.location = c0 + (target - c0) * 0.10; cam.keyframe_insert("location", frame=72)
+    # il punto mirato sale col coperchio, così resta tutto in quadro
+    t0, t1 = Vector((0, 0.2, 1.3)), Vector((0, 1.0, 2.8))
+    def target_at(f):
+        k = min(max((f - 12) / 48, 0), 1); k = k * k * (3 - 2 * k)
+        return t0.lerp(t1, k)
+    import os
+    first = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+    frames = [int(x) for x in os.environ["FRAMES"].split(",")] if os.environ.get("FRAMES") else range(first, 73)
+    if os.environ.get("QUICK"): sc.render.resolution_percentage = 40; sc.cycles.samples = 8
+    for f in frames:
+        sc.frame_set(f); target = target_at(f)
+        cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam_d.dof.focus_distance = (target - cam.location).length
+        sc.render.filepath = f"{OUT}/f{f:03d}.png"
+        print("cam", f, tuple(round(v,2) for v in cam.location), tuple(round(v,2) for v in body.matrix_world.translation), tuple(round(v,2) for v in tin.scale), flush=True)
+        if os.environ.get("DRY"): continue
+        bpy.ops.render.render(write_still=True); print("frame", f, flush=True)
+else:
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
 print("ok", OUT)
