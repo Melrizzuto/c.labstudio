@@ -227,6 +227,7 @@ def area(name, loc, size, energy, color="#fff1dc"):
 area("key", (-16, 2, 9), 10, 2600)
 area("fill", (14, -14, 6), 16, 700, "#ffe6c9")
 area("rim", (2, 24, 2.5) if SCENA != "packshot" else (0, 14, 14), 5, 500 if SCENA != "packshot" else 900, "#fff4e6")
+if SCENA == "packshot": area("top", (0, -2.5, 13), 4, 260, "#fff1dc")   # luce dall'alto sulla liquirizia
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = srgb("#3a2f27"); world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
 
