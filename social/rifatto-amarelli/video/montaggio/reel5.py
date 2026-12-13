@@ -20,11 +20,29 @@ PLAN = [('own', 'hook', 8.1, None), ('own', 'ciao', 3.6, None),
         ('ep', 5, 0.6, 'PRIMA'), ('ep', 16, 0.8, 'DOPO'),
         ('ep', 7, 0.8, 'PRIMA'), ('ep', 19, 0.8, 'DOPO'),
         ('own', 'bb', 13.8, None), ('own', 'voi', 9.4, None), ('own', 'yt', 6.3, None)]
-OWN_VO = {'hook': [(0.4, Q.v7(1), Q.L7[1])], 'ciao': [(0.15, Q.seg(0)[0], Q.seg(0)[1])], 'prima': [(0.3, Q.v7(2), Q.L7[2])],
-          'dopo': [(0.15, Q.v7(3), Q.L7[3])], 'bb': [(0.0, Q.v7(4), Q.L7[4])], 'voi': [(0.1, Q.VOI, Q.LVOI)], 'yt': [(0.2, Q.v7(5), Q.L7[5])]}
-SEG = []; VO = []; t = 0.0
+OWN_VO = {'hook': [(0.4, Q.v7(1), Q.L7[1])], 'ciao': [(0.15, Q.seg(0)[0], Q.seg(0)[1])], 'bb': [(0.0, Q.v7(4), Q.L7[4])], 'voi': [(0.1, Q.VOI, Q.LVOI)], 'yt': [(0.2, Q.v7(5), Q.L7[5])]}
+# voci nuove del reel (voice9): Prima / Dopo, ognuna introdotta
+import wave as _wv
+_w9 = _wv.open('/home/claude/amarelli/ep/voice9.wav'); _sr9 = _w9.getframerate(); _v9 = np.frombuffer(_w9.readframes(_w9.getnframes()), np.int16).astype(np.float32) / 32768
+_C9 = [(0.0, 8.47), (8.93, 19.19), (19.70, 26.71), (27.12, 34.05), (34.62, 39.43), (39.84, 48.69), (49.19, 53.08), (53.43, 58.0)]
+_T9 = ["Partiamo dalla home. Oggi apri il sito e trovi una foto con una scritta, e le latte stanno in fondo, vicino al museo.",
+       "Nel sito nuovo, invece, si apre il sipario: Arlecchino apre la sua latta, arrivano le dodici latte, e se ci passi sopra, ognuna si apre.",
+       "Poi i prodotti. Oggi, nella home, la sezione dei prodotti mostra bottiglie di liquore, non le latte.",
+       "Nel sito nuovo, invece, c'è una bottega: le dodici latte in vetrina, e la latta regalo che componi tu.",
+       "La storia. Oggi quasi trecento anni stanno in un solo paragrafo.",
+       "Nel sito nuovo, invece, diventa sei quadri, dal 1731 a oggi, ognuno scritto con il carattere del suo tempo.",
+       "E il museo. Oggi clicchi e finisci su un altro sito.",
+       "Nel sito nuovo, invece, lo prenoti direttamente qui, senza uscire."]
+def _cut9(a, b):
+    x = _v9[int(a * _sr9):int(b * _sr9)].copy(); n = int(0.02 * _sr9); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
+NV = {k: (_cut9(*_C9[i]), _T9[i]) for i, k in enumerate(['prima', 'dopo', 6, 18, 5, 16, 7, 19])}
+TOPIC = {'prima': 'La home.', 'dopo': 'La home.', 6: 'I prodotti.', 18: 'I prodotti.', 5: 'La storia.', 16: 'La storia.', 7: 'Il museo.', 19: 'Il museo.'}
+SEG = []; VO = []; t = 0.0; OLD_D = {}
 for kind, ref, extra, pill in PLAN:
-    if kind == 'own': d = extra; VO += [(t + o, a, x) for o, a, x in OWN_VO[ref]]
+    if ref in NV:
+        a, x = NV[ref]; d = len(a) / SR + 0.15 + 0.6; VO.append((t + 0.15, a, x))
+        if kind == 'ep': OLD_D[ref] = Q.LEN[ref] + extra
+    elif kind == 'own': d = extra; VO += [(t + o, a, x) for o, a, x in OWN_VO[ref]]
     else: d = Q.LEN[ref] + extra; VO.append((t + 0.15, Q.seg(ref)[0], Q.seg(ref)[1]))
     SEG.append((t, d, kind, ref, pill)); t += d
 START = {g[3]: g[0] for g in SEG}
@@ -179,30 +197,33 @@ def screen(t):
     """(immagine dello schermo, camera) per i segmenti nel portatile; None per le scene a tutto schermo"""
     s0, d, kind, ref, pill = [g for g in SEG if g[0] <= t][-1]; r = t - s0; q = ease(cl(r / d))
     if kind == 'ep':
+        if ref in OLD_D: d0 = OLD_D[ref]; r = r * d0 / d; d = d0
         if ref == 16: w = Q.seq_frac('n_storia', 0, 1, r / d); return w, camlerp((1.05, 0.5, 0.5, 8, 3, 860), (1.35, 0.55, 0.5, -4, 2, 860), q)
-        w = ep_win(ref, r, NEXT[ref])
-        if ref == 6: scribble_circle(w, WWr * 0.62, WHr * 0.55, WWr * 0.22, WHr * 0.3, (r - 2.4) / 0.8, 3)
-        if ref == 5: scribble_lines(w, WWr * 0.12, WHr * 0.25, WWr * 0.88, WHr * 0.75, (r - 1.2) / 1.2)
-        if ref == 7: scribble_arrow(w, (int(WWr * 0.3), int(WHr * 0.6)), (int(748 * WWr / 1440), int(131 * WWr / 1440) + 30), (r - 1.6) / 0.6)
+        w = Q.page('storia', 470, 1.12, 760).copy() if ref == 5 else ep_win(ref, r, NEXT[ref])     # storia di oggi: inquadratura ferma, i segni restano sul testo
+        if ref == 6 and r < Q.LEN[6] + 0.4: scribble_circle(w, WWr * 0.645, WHr * 0.53, WWr * 0.16, WHr * 0.33, (r - 2.4) / 0.8, 3)
+        if ref == 5: scribble_lines(w, WWr * 0.07, WHr * 0.12, WWr * 0.92, WHr * 0.52, (r - 1.0) / 1.2)
+        if ref == 7:
+            if 0.4 < r < 1.6: scribble_arrow(w, (int(WWr * 0.3), int(WHr * 0.62)), (int(WWr * 0.49), int(WHr * 0.21)), (r - 0.4) / 0.5)
+            if r > 2.9: scribble_circle(w, WWr * 0.55, WHr * 0.46, WWr * 0.33, WHr * 0.13, (r - 2.9) / 0.6, 5)
         cams = {6: ((1.0, 0.5, 0.5, -9, 4, 860), (1.3, 0.6, 0.55, -3, 2, 860)), 18: ((1.0, 0.5, 0.5, 9, 4, 860), (1.3, 0.5, 0.45, 2, 2, 860)),
                 5: ((1.0, 0.5, 0.5, -8, 4, 860), (1.25, 0.5, 0.45, -2, 2, 860)), 7: ((1.0, 0.5, 0.5, 8, 4, 860), (1.45, 0.5, 0.2, 2, 2, 900)),
                 19: ((1.0, 0.5, 0.5, -8, 4, 860), (1.5, 0.3, 0.55, -2, 2, 860))}
         a, b = cams[ref]; return w, camlerp(a, b, q)
     if ref == 'prima':
-        if r < 4.4:
-            w = Q.page('home', 0, 1.0).copy(); scribble_circle(w, WWr * 0.5, WHr * 0.52, WWr * 0.33, WHr * 0.17, (r - 1.2) / 0.9, 1)
-            return w, camlerp((1.0, 0.5, 0.5, -10, 5, 860), (1.25, 0.5, 0.5, -3, 2, 860), ease(cl(r / 4.4)))
-        tt = r - 4.4
+        if r < 5.4:
+            w = Q.page('home', 0, 1.0).copy(); scribble_circle(w, WWr * 0.5, WHr * 0.6, WWr * 0.31, WHr * 0.13, (r - 1.9) / 0.9, 1)
+            return w, camlerp((1.0, 0.5, 0.5, -10, 5, 860), (1.25, 0.5, 0.5, -3, 2, 860), ease(cl(r / 5.4)))
+        tt = r - 5.4
         if tt < 1.3: w = Q.page('home', lerp(80, 2960, ease(cl(tt / 1.3))), 1.0).copy()
         else:
-            w = Q.page('home', 2960, 1.0).copy(); scribble_circle(w, WWr * 0.68, WHr * 0.72, WWr * 0.3, WHr * 0.22, (tt - 1.4) / 0.8, 2)
+            w = Q.page('home', 2960, 1.0).copy(); scribble_circle(w, WWr * 0.78, WHr * 0.38, WWr * 0.21, WHr * 0.3, (tt - 1.4) / 0.8, 2)
         return w, camlerp((1.25, 0.5, 0.5, -3, 2, 860), (1.45, 0.66, 0.68, 4, 2, 860), ease(cl(tt / 3.2)))
     if ref == 'dopo':
-        if r < 2.2: w = Q.hero_wait(r / 2.2)
-        elif r < 4.5: w = Q.hero((r - 2.2) * FPS / (len(Q.hero_frames()) - 1))
-        elif r < 6.5: w = Q.seq_frac('n_reveal', 0, 0.45, (r - 4.5) / 2.0)
-        else: w = Q.seq_frac('n_hover', 0, 1, (r - 6.5) / (d - 6.5))
-        cam = camlerp((1.0, 0.5, 0.5, 10, 4, 860), (1.0, 0.5, 0.5, 3, 2, 860), ease(cl(r / 4.5))) if r < 6.5 else camlerp((1.0, 0.5, 0.5, 3, 2, 860), (1.6, 0.62, 0.42, -3, 1, 880), ease(cl((r - 6.5) / 2.0)))
+        if r < 3.2: w = Q.hero_wait(r / 3.2)
+        elif r < 7.4: w = Q.hero((r - 3.2) * FPS / (len(Q.hero_frames()) - 1))
+        elif r < 8.9: w = Q.seq_frac('n_reveal', 0, 0.45, (r - 7.4) / 1.5)
+        else: w = Q.seq_frac('n_hover', 0, 1, (r - 8.9) / (d - 8.9))
+        cam = camlerp((1.0, 0.5, 0.5, 10, 4, 860), (1.0, 0.5, 0.5, 3, 2, 860), ease(cl(r / 7.4))) if r < 8.9 else camlerp((1.0, 0.5, 0.5, 3, 2, 860), (1.6, 0.62, 0.42, -3, 1, 880), ease(cl((r - 8.9) / 2.0)))
         return w, cam
     if ref == 'bb':
         if r < 1.9:
@@ -221,10 +242,10 @@ def screen(t):
 def lab_on(fr, kind, text, ok, age, y=1230):
     lb = Q.label(kind, text, ok); s = 1.25; lb = cv2.resize(lb, (int(lb.shape[1] * s), int(lb.shape[0] * s)), interpolation=cv2.INTER_AREA)
     Q.show_label(fr, lb, W // 2 - lb.shape[1] // 2, y, age)
-LABS = {'prima': [(1.3, 'UI', 'solo una foto con una scritta', False), (5.0, 'UX', 'le latte: in fondo, vicino al museo', False)],
-        'dopo': [(1.1, 'NUOVO', 'il teatro delle latte', True), (4.6, 'UI', 'arrivano le dodici latte', True), (6.7, 'UX', 'passi sopra: si apre', True)],
-        6: [(2.4, 'UX', 'bottiglie, non latte', False)], 18: [(0.6, 'UX', 'le dodici in vetrina', True)], 5: [(1.0, 'UX', '300 anni in un paragrafo', False)],
-        16: [(0.5, 'UX', 'sei quadri, dal 1731 a oggi', True)], 7: [(1.6, 'FEATURE', 'il museo è su un altro sito', False)], 19: [(0.8, 'FEATURE', 'il museo si prenota qui', True)],
+LABS = {'prima': [(1.9, 'UI', 'solo una foto con una scritta', False), (5.8, 'UX', 'le latte: in fondo, vicino al museo', False)],
+        'dopo': [(1.3, 'NUOVO', 'si apre il sipario', True), (6.6, 'UI', 'arrivano le dodici latte', True), (8.9, 'UX', 'passi sopra: si apre', True)],
+        6: [(3.4, 'UX', 'bottiglie, non latte', False)], 18: [(2.4, 'UX', 'le dodici in vetrina', True)], 5: [(1.6, 'UX', '300 anni in un paragrafo', False)],
+        16: [(1.6, 'UX', 'sei quadri, dal 1731 a oggi', True)], 7: [(1.8, 'FEATURE', 'il museo è su un altro sito', False)], 19: [(1.2, 'FEATURE', 'il museo si prenota qui', True)],
         'bb': [(0.1, 'UI', 'il brand book', True), (1.95, 'NUOVO', 'lo spot è dietro il sipario', True), (4.3, 'YOUTUBE', 'lo spot intero è su YouTube', True)]}
 
 def frame(f):

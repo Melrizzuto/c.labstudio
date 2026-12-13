@@ -151,6 +151,7 @@ def state(f):
     kc = {'PRIMA': ('PRIMA · il sito di oggi', 'prima'), 'DOPO': ('DOPO · il concept', 'dopo')}.get(pill, ('BRAND BOOK E SPOT', 'bb'))
     a, s = pop(r, 0.3)
     st.update(kick=kc[0], kickC=kc[1], kickA=a, kickS=s)
+    if ref in B.TOPIC: st.update(cap=B.TOPIC[ref], capA=ease(cl(r * 3)) if pill == 'PRIMA' else 1)
     wi = win_img(t, f); bar = 'amarelli.it · oggi' if pill == 'PRIMA' else ('amarelli · concept' if pill == 'DOPO' else 'brand book · concept')
     if ref == 'bb' and r >= 4.0: bar = 'lo spot · concept'
     _, cam = B.screen(t); zs = 1 + (cam[0] - 1) * 0.12 if cam else 1
