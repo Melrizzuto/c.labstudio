@@ -83,7 +83,7 @@ Concept non ufficiale, non affiliato né commissionato da Amarelli. Contiene imm
 
 ## Puntata YouTube (la pubblica Mel, prima del Reel)
 
-**File:** `rifatto-amarelli-youtube-16x9.mp4` (3:53).
+**File:** `rifatto-amarelli-youtube-16x9.mp4` (4:15).
 
 **Titolo (BOZZA da approvare)**
 
@@ -101,15 +101,15 @@ In questa puntata di Rifatto ripenso tutto intorno alla latta:
 – le dodici latte, una per ogni gusto, che si aprono quando ci passi sopra
 – Arlecchino, preso da una vecchia latta d'archivio, come protagonista
 – il nuovo sito e uno spot che si guarda dietro il sipario
-– gli strumenti che ho usato
+– gli strumenti che ho usato e quanto tempo ci ho messo
 
 Capitoli
 0:00 Intro
-0:36 Il sito di oggi
-1:17 Il processo: brand book, latte, Arlecchino
-1:52 Il sito nuovo
-2:36 Lo spot
-3:28 Gli strumenti
+0:38 Il sito di oggi
+1:20 Il brand book: latte, Arlecchino, caratteri
+2:05 Il sito nuovo
+2:54 Lo spot
+3:46 Gli strumenti e il tempo
 
 Secondo voi vale la pena farlo vedere ad Amarelli? Scrivetemelo nei commenti.
 

@@ -11,13 +11,14 @@ sys.argv = _a
 from PIL import Image, ImageDraw
 W, H, FPS, SR = 1080, 1920, 24, 48000
 YT = 'yt'
-ORDER = [1, 0, 3, 4, 10, 11, 13, 14, 20, 23, YT]
-GAPX = {4: 0.4, 13: 1.4, 23: 0.3}
+ORDER = [0, 1, 3, 4, 9, 10, 14, 20, 23, YT]
+GAPX = {4: 0.4, 14: 0.8, 23: 0.3}
+HERO_END = 8.0                                 # il gancio: il film di Arlecchino, solo suono e musica
 SPOT_R = 6.0                                   # secondi di spot dentro il sito
 YTA = Q.v4(2); YTL = Q.L4[2]                       # «Il video intero, con tutti gli strumenti che ho usato, è su YouTube.»
 def LEN(i): return len(YTA) / SR if i == YT else Q.LEN[i]
 def TEXT(i): return YTL if i == YT else Q.LINES[i]
-T = {}; t = 0.3
+T = {}; t = HERO_END + 0.15
 for i in ORDER:
     T[i] = t
     if i == Q.SI: t += Q.S_PLAY + SPOT_R + 0.4; continue
@@ -91,8 +92,8 @@ def spot_load():
     return np.frombuffer(p, np.uint8).reshape(-1, 1080, 1920, 3)
 
 def window(t):
-    if t < HOOK:                                    # gancio: lo spettacolo di Arlecchino
-        return Q.hero(0.03 + 0.92 * t / HOOK), None
+    if t < HERO_END:                                # gancio: lo spettacolo di Arlecchino a velocità vera
+        return Q.hero(t * FPS / (len(Q.hero_frames()) - 1)), None
     i, te = ep_time(t)
     if i == YT: return None, None
     if i == Q.SI:                                   # il teatro: sipario e spot dentro il sito
@@ -141,7 +142,8 @@ def render(path, a=0, b=None):
     enc.stdin.close(); enc.wait()
 
 def events():
-    ev = [(0.05, 'wh2'), (T[0] - 0.2, 'wh1')]
+    ev = [(0.0, 'wh2'), (1.45, 'tap'), (1.55, 'tin'), (2.95, 'riser'), (3.15, 'pop'), (3.3, 'tick'), (5.0, 'wh1'), (5.6, 'pop'), (6.4, 'tick'),
+          (HERO_END - 1.05, 'riser'), (HERO_END - 0.2, 'thump'), (T[0] - 0.1, 'pop')]
     for i in ORDER:
         if i in (Q.SI, YT): continue
         ev.append((T[i] - 0.15, 'wh1'))

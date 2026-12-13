@@ -27,6 +27,8 @@ A, B = full[:c], full[c:]
 vA, vB = voice[:c], voice[c:]
 
 mA = L.duck(L.fade(L.bed(cut), 0.8, 0), vA)
+hk = np.ones(len(mA), np.float32); e0 = int((Q.COLD - 0.3) * SR); hk[:e0] = 2.4; hk[e0:e0 + int(0.6 * SR)] = np.linspace(2.4, 1, int(0.6 * SR))
+mA = mA * hk[:, None]                                   # il gancio: la musica si sente piena sotto il film
 mB = L.spinup(L.bed(len(B) / SR))
 # la musica si spegne mentre passa lo spot e riparte dopo
 g = np.ones(len(B), np.float32)

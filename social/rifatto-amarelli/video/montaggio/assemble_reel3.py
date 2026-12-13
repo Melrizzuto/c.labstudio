@@ -21,6 +21,8 @@ s0 = int((R.T[R.Q.SI] + R.Q.S_PLAY) * SR); st = np.zeros_like(voice); st[s0:s0 +
 full = voice + sfx + st + L.roomtone(dur)[:len(voice)]
 c = int(R.HOOK * SR); A, B = full[:c], full[c:]
 mA = L.duck(L.fade(L.bed(R.HOOK), 0.2, 0), voice[:c])
+hk = np.ones(len(mA), np.float32); e0 = int((R.HERO_END - 0.3) * SR); hk[:e0] = 2.4; hk[e0:e0 + int(0.6 * SR)] = np.linspace(2.4, 1, int(0.6 * SR))
+mA = mA * hk[:, None]                                   # il gancio: la musica si sente piena sotto il film
 mB = L.spinup(L.bed(len(B) / SR + 0.1))[:len(B)]
 g = np.ones(len(B), np.float32); a0 = s0 - c - int(0.5 * SR); a1 = s0 - c; b0 = s0 - c + len(spot) - int(0.3 * SR); b1 = b0 + int(0.8 * SR)
 g[a0:a1] = np.linspace(1, 0, a1 - a0); g[a1:b0] = 0; g[b0:b1] = np.linspace(0, 1, b1 - b0)

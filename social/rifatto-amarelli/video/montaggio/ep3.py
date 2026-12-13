@@ -26,6 +26,20 @@ V2, V3, V4 = loadw(E + 'voice2.wav'), loadw(E + 'voice3.wav'), loadw(E + 'voice4
 VS4 = [[0.0, 4.73], [5.09, 8.91], [9.25, 13.66]]
 L4 = ['Gli strumenti che ho usato ve li dico alla fine. Quindi restate fino in fondo.', 'E adesso, come promesso, vi dico gli strumenti che ho usato.', 'Il video intero, con tutti gli strumenti che ho usato, è su YouTube.']
 def v4(j): a, b = VS4[j]; return V4[int(a * SR):int(b * SR)]
+# voice5: il nuovo racconto (9 frasi), voice6: «Bello, vero?»
+V5, V6 = loadw(E + 'voice5.wav'), loadw(E + 'voice6.wav')
+VS5 = [[0.0, 6.88], [7.24, 20.6], [21.01, 35.57], [35.9, 42.91], [43.23, 45.98], [46.28, 61.73], [61.98, 66.88], [67.19, 70.55], [70.8, 72.5]]
+L5 = ["Se sei curioso di sapere quali strumenti ho usato e quanto tempo ci ho messo, guarda il video fino in fondo.",
+      "Ma sul sito di oggi, in apertura, c'è solo una foto con una scritta sopra. E le latte compaiono in fondo, vicino al museo, come pezzi da esposizione. Così il sito non dà valore al prodotto.",
+      "Prima di toccare il sito, ho studiato il brand: la sua storia, le sue latte, i suoi colori. E ho fatto un brand book: il verde Amarelli come colore firma, il nero liquirizia, e l'oro solo nei dettagli.",
+      "Ho scelto i caratteri e i colori di ogni epoca, e ho riscritto la storia. Poi ho portato tutto nel sito.",
+      "Ed ecco il sito, come si presenta adesso.",
+      "Si apre il sipario: va in scena Arlecchino, apre la sua latta, e arrivano le dodici latte, negli stessi colori dei rombi del suo vestito. Ognuna, se ci passi sopra, si apre, e vedi la liquirizia che c'è dentro.",
+      "E il museo non ti manda più su un altro sito: lo prenoti direttamente qui.",
+      "E per far conoscere il prodotto, ho fatto anche uno spot.",
+      "E ci ho messo tre giorni."]
+def v5(j): a, b = VS5[j]; return V5[int(a * SR):int(b * SR)]
+BV = V6[:int(1.0 * SR)]
 VS2 = json.load(open(E + 'vseg2.json')); L2 = json.load(open(E + 'lines2.json'))
 VS3 = [[0.0, 11.3445], [13.0337, 16.8926], [18.5192, 28.456], [30.1012, 35.5357], [37.1542, 45.4245], [47.0348, 51.2808],
        [52.9063, 57.4248], [59.0152, 62.4068], [64.0349, 69.9051], [71.5072, 83.75]]
@@ -39,27 +53,28 @@ L3 = ["Prima di toccare il sito, ho deciso chi è Amarelli. Ho fatto il brand bo
       "E ogni quadro è scritto con un carattere del suo tempo.",
       "Qui diventa una bottega: le dodici latte in vetrina, e la latta regalo che componi tu.",
       "Il sito l'ho fatto con Claude. Immagini e video con Higgsfield, Kling ed ElevenLabs, le voci con ElevenLabs, il 3D con Blender, il montaggio con Hyperframe."]
-ORD = [('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 7), ('2', 10), ('2', 12),
-       ('3', 0), ('3', 1), ('3', 2), ('3', 3),
-       ('3', 4), ('3', 5), ('3', 6), ('3', 7), ('3', 8), ('2', 13), ('2', 14),
-       ('2', 15), ('3', 9), ('2', 17), ('2', 18)]
+ORD = [('2', 0), ('2', 1), ('5', 0), ('2', 3), ('5', 1), ('2', 7), ('2', 10), ('2', 12),
+       ('5', 2), ('3', 1), ('3', 2), ('3', 3), ('5', 3),
+       ('5', 4), ('5', 5), ('3', 5), ('3', 6), ('3', 7), ('3', 8), ('5', 6),
+       ('5', 7), ('3', 9), ('5', 8), ('2', 18)]
 NL = len(ORD)
-SKIP_L = {22}                                   # niente budget: tolte la promessa e la cifra
+SKIP_L = set()                                   # niente budget: tolte la promessa e la cifra
 def seg(i):
     s, j = ORD[i]
     if i in SKIP_L: return np.zeros(0, np.float32), ''
-    if i == 2: return v4(0), L4[0]
     if i == 21:                                    # «come promesso» + gli strumenti, una frase sola
-        a, t = seg_raw(21); return np.concatenate([v4(1), np.zeros(int(0.4 * SR), np.float32), a]), L4[1] + ' ' + t
+        a, t = seg_raw(21); z = lambda d: np.zeros(int(d * SR), np.float32)
+        return np.concatenate([BV, z(0.35), v4(1), z(0.4), a]), 'Bello, vero? ' + L4[1] + ' ' + t
     return seg_raw(i)
 def seg_raw(i):
     s, j = ORD[i]
     if s == '2': a, b = VS2[j]; return V2[int(a * SR):int(b * SR)], L2[j]
+    if s == '5': return v5(j), L5[j]
     a, b = VS3[j]; return V3[int(a * SR):int(b * SR)], L3[j]
 LEN = [len(seg(i)[0]) / SR for i in range(NL)]
 LINES = [seg(i)[1] for i in range(NL)]
-GAP = {0: 0.25, 1: 0.6, 2: 0.55, 3: 0.5, 4: 0.6, 5: 1.9, 6: 1.7, 7: 3.0, 8: 1.3,
-       9: 0.9, 10: 0.7, 11: 0.8, 12: 1.4, 13: 2.6, 14: 0.8, 15: 0.3, 16: 0.9, 17: 2.6, 18: 0.9, 19: 0.8}
+GAP = {0: 0.25, 1: 0.6, 2: 0.55, 3: 0.5, 4: 1.0, 5: 1.7, 6: 3.0, 7: 1.3, 8: 0.9, 9: 0.7, 10: 0.8, 11: 1.0, 12: 0.6,
+       13: 0.25, 14: 2.0, 15: 0.8, 16: 0.3, 17: 0.9, 18: 2.6, 19: 0.9}
 COLD = 8.0
 SI = 20                                            # «E ho fatto anche lo spot.»
 
@@ -207,16 +222,15 @@ def budget(k1, k2):
         row = P.text_rgba([(n, P.ARCH(38), CREAM, 70, y), (what, P.BODI(34), (180, 214, 205), 470, y + 3), (cost, P.ARCH(38), (201, 165, 90), WW - 70, y, 'ra')], WW, WH)
         P.paste_rgba(out, row, int(-40 * (1 - ease(a))), 0, a)
         cv2.line(out, (70, y + 56), (WW - 70, y + 56), (90, 165, 201), 1)
-    if False:
-        a = ease(cl(k2 * 4)); b = ease(cl((k2 - 0.42) * 4))
-        tot = P.text_rgba([('Totale: circa 55 € + abbonamento Claude', P.ARCH(40), CREAM, 70, 545)], WW, WH); P.paste_rgba(out, tot, 0, int(20 * (1 - a)), a)
+    if k2 > 0:
+        a = ease(cl(k2 * 4)); b = ease(cl((k2 - 0.05) * 4))
         if b > 0:
-            big = P.text_rgba([('3 giorni', P.BOD(110), VERDE, 70, 595), ('imparando intanto storyboard e model sheet', P.BODI(36), CREAM, 560, 655)], WW, WH)
+            big = P.text_rgba([('3 giorni', P.BOD(96), VERDE, WW - 70, 40, 'ra')], WW, WH)
             P.paste_rgba(out, big, 0, int(30 * (1 - b)), b)
     return out
 def teaser(k):
     out = np.full((WH, WW, 3), LIQ[::-1], np.uint8)
-    t = P.text_rgba([('strumenti?', P.BOD(110), CREAM, WW // 2, 300, 'mm'), ('ve li dico alla fine', P.BODI(56), VERDE, WW // 2, 430, 'mm')], WW, WH)
+    t = P.text_rgba([('strumenti? tempo?', P.BOD(100), CREAM, WW // 2, 300, 'mm'), ('guarda fino in fondo', P.BODI(56), VERDE, WW // 2, 430, 'mm')], WW, WH)
     P.paste_rgba(out, t, 0, int(-24 * (1 - ease(cl(k * 4)))), ease(cl(k * 4))); return out
 
 def museo_exit(k):
@@ -320,27 +334,25 @@ scene(L0(2), L0(3), lambda k, t: teaser(k))
 # IL SITO DI OGGI
 scene(L0(3), L0(4), lambda k, t: page('home', lerp(0, 70, ease(k)), lerp(1.0, 1.1, ease(k)), 700), 'OGGI',
       [(0.35 * LEN[3], 'TESORO', 'le latte di Amarelli', True, 40, 40)])
-M4 = L0(4) + 0.62 * (L0(5) - L0(4))
-scene(L0(4), M4, lambda k, t: page('home', lerp(0, 3300, ease(k)), 1.0), 'OGGI', [(0.25 * LEN[4], 'UX', 'le latte quasi non si vedono', False, 40, 40)])
-def s4b(k, t):
-    a = cl(k / 0.15); return cv2.addWeighted(page('home', 3300, 1.0), 1 - a, latte_grid(0.06 + 0.44 * k), a, 0)
-scene(M4, L0(5), s4b, 'NUOVO')
-def s5(k, t):
-    if k < 0.55: q = ease(cl(k / 0.5)); return page_focus('home', 720, lerp(405, 470, q), lerp(1.0, 1.6, q))
-    return scopri_montage((k - 0.55) / 0.45)
-scene(L0(5), L0(6), s5, 'OGGI', [(0.15 * LEN[5] + 0.3, 'UI', 'foto sgranata', False, 40, 40),
-                                (0.55 * (LEN[5] + 0.25) + 0.15, 'UX', '«Scopri di più» ovunque, uguale', False, 40, 120)])
-scene(L0(6), L0(7), lambda k, t: page('storia', lerp(0, 470, ease(cl(k / 0.6))), lerp(1.0, 1.12, ease(k)), 760), 'OGGI',
-      [(0.5 * LEN[6], 'UX', '300 anni in 1 paragrafo', False, 40, 40)])
-def s7(k, t):
-    tt = k * (L0(8) - L0(7))
-    if tt < LEN[7] + 0.3: return page_focus('home', 1080, 2240, lerp(1.0, 1.25, ease(cl(tt / LEN[7]))))
-    if tt < LEN[7] + 1.6: return page_focus('shop', 900, 180, 1.7)
+def s4(k, t):                                       # la foto con la scritta -> giù fino al museo e alle latte
+    tt = t - P0[4]
+    if tt < 5.2: q = ease(cl(tt / 5.0)); return page_focus('home', 720, lerp(330, 380, q), lerp(1.0, 1.25, q))
+    if tt < 8.4: q = ease(cl((tt - 5.2) / 3.0)); return page('home', lerp(80, 2960, q), 1.0)
+    q = ease(cl((tt - 8.4) / 4.0)); return page_focus('home', lerp(720, 1000, q), lerp(3320, 3300, q), lerp(1.0, 1.5, q))
+scene(L0(4), L0(5), s4, 'OGGI', [(1.6, 'UI', 'una foto con una scritta sopra', False, 40, 40),
+                                (6.4, 'UX', 'le latte: in fondo, vicino al museo', False, 40, 40),
+                                (10.6, 'UX', 'il prodotto non è valorizzato', False, 40, 40)])
+scene(L0(5), L0(6), lambda k, t: page('storia', lerp(0, 470, ease(cl(k / 0.6))), lerp(1.0, 1.12, ease(k)), 760), 'OGGI',
+      [(0.5 * LEN[5], 'UX', '300 anni in 1 paragrafo', False, 40, 40)])
+def s6(k, t):
+    tt = k * (L0(7) - L0(6))
+    if tt < LEN[6] + 0.3: return page_focus('home', 1080, 2240, lerp(1.0, 1.25, ease(cl(tt / LEN[6]))))
+    if tt < LEN[6] + 1.6: return page_focus('shop', 900, 180, 1.7)
     return page_focus('home', 330, 3250, 1.5)
-scene(L0(7), L0(8), s7, 'OGGI', [(0.55 * LEN[7], 'UX', 'bottiglie, non latte', False, 40, 40),
-                                (LEN[7] + 0.45, 'FEATURE', 'spedizione gratis: 29 € qui, 49 € più sotto', False, 40, 40),
-                                (LEN[7] + 1.75, 'FEATURE', 'regalo personalizzato solo via email', False, 40, 40)])
-scene(L0(8), END(8) + 0.25, lambda k, t: museo_exit(k), 'OGGI', [(0.78 * LEN[8], 'FEATURE', 'il museo è su un altro sito', False, 40, 40)])
+scene(L0(6), L0(7), s6, 'OGGI', [(0.55 * LEN[6], 'UX', 'bottiglie, non latte', False, 40, 40),
+                                (LEN[6] + 0.45, 'FEATURE', 'spedizione gratis: 29 € qui, 49 € più sotto', False, 40, 40),
+                                (LEN[6] + 1.75, 'FEATURE', 'regalo personalizzato solo via email', False, 40, 40)])
+scene(L0(7), END(7) + 0.25, lambda k, t: museo_exit(k), 'OGGI', [(0.78 * LEN[7], 'FEATURE', 'il museo è su un altro sito', False, 40, 40)])
 # IL PROCESSO
 STILL = {}
 def still(name, cx=640, cy=360, z=1.0):
@@ -350,11 +362,12 @@ def still(name, cx=640, cy=360, z=1.0):
     M = np.float32([[WW / (w * s), 0, -x0 * WW / w], [0, WH / (h * s), -y0 * WH / h]])
     return cv2.warpAffine(im, M, (WW, WH), flags=cv2.INTER_AREA)
 # frase 9, a tempi di voce: idea -> copertina -> colore firma -> liquirizia -> oro
-BBS = [(0.0, 'p2', (640, 300, 1.0), (640, 300, 1.08)), (3.6, 'p0', (640, 360, 1.0), (560, 330, 1.1)),
-      (5.25, 'p3', (420, 560, 1.15), (420, 560, 1.3)), (7.8, 'p3b', (960, 540, 1.9), (960, 540, 2.0)), (9.35, 'p3b', (1180, 540, 1.9), (1180, 540, 2.05))]
+BBS = [(0.0, 'p2', (640, 300, 1.0), (640, 300, 1.1)), (7.9, 'p0', (640, 360, 1.0), (580, 340, 1.06)),
+      (9.25, 'p3', (420, 560, 1.15), (420, 560, 1.28)), (10.7, 'p3b', (640, 365, 1.9), (640, 365, 2.0)), (12.2, 'p3b', (1060, 365, 1.9), (1060, 365, 2.05))]
+LB9 = 8
 def brandbook(tt):
     j = max(i for i, b in enumerate(BBS) if tt >= b[0] - 0.0001) if tt >= 0 else 0
-    t0 = BBS[j][0]; t1 = BBS[j + 1][0] if j + 1 < len(BBS) else LEN[9] + 1.0
+    t0 = BBS[j][0]; t1 = BBS[j + 1][0] if j + 1 < len(BBS) else LEN[LB9] + 1.0
     q = ease(cl((tt - t0) / (t1 - t0))); a0, a1 = BBS[j][2], BBS[j][3]
     im = still(BBS[j][1], lerp(a0[0], a1[0], q), lerp(a0[1], a1[1], q), lerp(a0[2], a1[2], q))
     if j > 0 and tt - t0 < 0.25 and BBS[j][1] != BBS[j - 1][1]:
@@ -362,40 +375,52 @@ def brandbook(tt):
     elif j > 0 and tt - t0 < 0.45 and BBS[j][1] == BBS[j - 1][1]:          # stessa pagina: pan morbido dalla liquirizia all'oro
         b = BBS[j - 1]; a = ease(cl((tt - t0) / 0.45)); im = still(b[1], lerp(b[3][0], a0[0], a), lerp(b[3][1], a0[1], a), lerp(b[3][2], a0[2], a))
     return im
-scene(END(8) + 0.25, L0(9), lambda k, t: blocks(museo_exit(1.0), brandbook(0), ease(k)))
-scene(L0(9), L0(10), lambda k, t: brandbook(t - P0[9]), 'BRAND', [(0.5, 'IDEA', 'prima il brand, poi il sito', True, 40, 40),
-                                                          (5.5, 'UI', 'il verde Amarelli come firma', True, 40, 40)])
-scene(L0(10), L0(11), lambda k, t: latte_grid(k), 'BRAND', [(0.3 * LEN[10], 'UI', 'dodici latte, dodici colori', True, 40, 40)])
-scene(L0(11), L0(12), lambda k, t: arlecchino(k), 'BRAND', [(0.32 * LEN[11], 'IDEA', 'da una latta d\'archivio', True, 40, 40),
-                                                          (0.62 * LEN[11], 'UI', 'senza volto, vestito a rombi', True, 40, 40)])
-M12 = END(12) + 0.2
-scene(L0(12), M12, lambda k, t: preprod(k), 'BRAND', [(0.35 * LEN[12], 'PRE-PRODUZIONE', 'fogli e storyboard', True, 40, 40)])
-def s12b(k, t):                                     # dal keyframe al film
-    a = ease(cl(k / 0.35)); h = hero(0.02 + 0.06 * k)
-    return cv2.addWeighted(preprod(1), 1 - a, h, a, 0)
-scene(M12, L0(13), s12b, 'NUOVO')
-# IL SITO NUOVO
-H13 = P0[13] + 2.45; R13 = P0[13] + 5.35
-scene(L0(13), H13, lambda k, t: hero((5.0 + t - L0(13)) * FPS / (len(hero_frames()) - 1)), 'NUOVO', [(0.25 * LEN[13], 'IDEA', 'si apre il sipario', True, 40, 40)])
-scene(H13, R13, lambda k, t: seq_frac('n_reveal', 0, 0.45, k), 'NUOVO', [(0.2, 'IDEA', 'Arlecchino presenta le dodici', True, 40, 40)])
-scene(R13, L0(14), lambda k, t: seq_frac('n_hover', 0, 1, k), 'NUOVO', [(0.45, 'UX', 'passi sopra: la latta si apre', True, 40, 40)])
-scene(L0(14), L0(15), lambda k, t: seq(['n_comp'], k), 'NUOVO', [(0.35 * LEN[14], 'UX', 'una latta per schermata', True, 40, 40)])
-scene(L0(15), L0(16), lambda k, t: seq_frac('n_storia', 0, 0.42, k), 'NUOVO', [(0.4 * LEN[15], 'UX', 'sei quadri, in orizzontale', True, 40, 40)])
-scene(L0(16), L0(17), lambda k, t: seq_frac('n_storia', 0.42, 1, k), 'NUOVO', [(0.3 * LEN[16], 'UI', 'un carattere per ogni epoca', True, 40, 40)])
-scene(L0(17), L0(18), lambda k, t: seq(['n_bottega', 'n_regalo'], k), 'NUOVO',
-      [(0.3 * LEN[17], 'UX', 'le dodici in vetrina', True, 40, 40), (0.75 * LEN[17] + 0.4, 'FEATURE', 'la latta regalo la componi tu', True, 40, 120)])
-scene(L0(18), L0(19), lambda k, t: seq(['n_congedo'], k), 'NUOVO', [(0.4 * LEN[18], 'FEATURE', 'prenoti senza uscire', True, 40, 40)])
-def s19(k, t):
-    p = 0.5 + 0.42 * np.sin(k * np.pi * 2.0 - np.pi / 2) * (-1)
-    return split(page('home', 0, 1.0), seq_frac('n_reveal', 1, 1, 1), 1 - p if k > 0.02 else 1.0)
-scene(L0(19), F0, s19)
+scene(END(7) + 0.25, L0(8), lambda k, t: blocks(museo_exit(1.0), brandbook(0), ease(k)))
+scene(L0(8), L0(9), lambda k, t: brandbook(t - P0[8]), 'BRAND', [(0.6, 'IDEA', 'prima si studia il brand', True, 40, 40),
+                                                         (8.2, 'UI', 'il brand book', True, 40, 40), (9.5, 'UI', 'il verde Amarelli come firma', True, 40, 40)])
+scene(L0(9), L0(10), lambda k, t: latte_grid(k), 'BRAND', [(0.3 * LEN[9], 'UI', 'dodici latte, dodici colori', True, 40, 40)])
+scene(L0(10), L0(11), lambda k, t: arlecchino(k), 'BRAND', [(0.32 * LEN[10], 'IDEA', 'da una latta d\'archivio', True, 40, 40),
+                                                          (0.62 * LEN[10], 'UI', 'senza volto, vestito a rombi', True, 40, 40)])
+scene(L0(11), L0(12), lambda k, t: preprod(k), 'BRAND', [(0.35 * LEN[11], 'PRE-PRODUZIONE', 'fogli e storyboard', True, 40, 40)])
+M12 = P0[12] + 4.75                                  # «Poi ho portato tutto nel sito.»
+scene(L0(12), M12, lambda k, t: still('p8', lerp(560, 640, ease(k)), lerp(300, 420, ease(k)), lerp(1.05, 1.3, ease(k))), 'BRAND',
+      [(0.4, 'UI', 'un carattere per ogni epoca', True, 40, 40)])
+scene(M12, L0(13), lambda k, t: blocks(still('p8', 640, 420, 1.3), hero(0), ease(k)), 'BRAND')
+# IL SITO NUOVO: il film dell'hero a velocità vera, poi le latte arrivano, i rombi, il cursore che le apre
+H14 = P0[14] + 4.75; R14 = P0[14] + 6.85; O14 = P0[14] + 9.85
+A14 = P0[14] + 1.4                                    # «va in scena Arlecchino»: parte il film, il coperchio su «apre la sua latta»
+hero_t = lambda t: hero(max(0.0, t - A14) * FPS / (len(hero_frames()) - 1))
+def hero_wait(k):
+    h = hero(0); z = lerp(1.0, 1.06, ease(k)); w, hh = int(WW / z), int(WH / z); x0, y0 = (WW - w) // 2, (WH - hh) // 2
+    return cv2.resize(h[y0:y0 + hh, x0:x0 + w], (WW, WH), interpolation=cv2.INTER_CUBIC)
+scene(L0(13), A14, lambda k, t: hero_wait(k), 'NUOVO', [(0.3, 'UI', 'l\'apertura del sito', True, 40, 40), (P0[14] - L0(13), 'NUOVO', 'si apre il sipario', True, 40, 40)])
+scene(A14, H14, lambda k, t: hero_t(t), 'NUOVO')
+scene(H14, R14, lambda k, t: seq_frac('n_reveal', 0, 0.45, k), 'NUOVO', [(0.15, 'UI', 'arrivano le dodici latte', True, 40, 40)])
+scene(R14, O14, lambda k, t: still('p9', 420, 470, lerp(1.55, 1.75, ease(k))), 'BRAND',
+      [(0.2, 'UI', 'i colori dei rombi di Arlecchino', True, 40, 40)])
+scene(O14, L0(15), lambda k, t: seq_frac('n_hover', 0, 1, k), 'NUOVO', [(0.3, 'UX', 'passi sopra: la latta si apre', True, 40, 40)])
+scene(L0(15), L0(16), lambda k, t: seq(['n_comp'], k), 'NUOVO', [(0.35 * LEN[15], 'UX', 'una latta per schermata', True, 40, 40)])
+scene(L0(16), L0(17), lambda k, t: seq_frac('n_storia', 0, 0.42, k), 'NUOVO', [(0.4 * LEN[16], 'UX', 'sei quadri, in orizzontale', True, 40, 40)])
+scene(L0(17), L0(18), lambda k, t: seq_frac('n_storia', 0.42, 1, k), 'NUOVO', [(0.3 * LEN[17], 'UI', 'un carattere per ogni epoca', True, 40, 40)])
+scene(L0(18), L0(19), lambda k, t: seq(['n_bottega', 'n_regalo'], k), 'NUOVO',
+      [(0.3 * LEN[18], 'UX', 'le dodici in vetrina', True, 40, 40), (0.75 * LEN[18] + 0.4, 'FEATURE', 'la latta regalo la componi tu', True, 40, 120)])
+scene(L0(19), F0, lambda k, t: seq(['n_congedo'], k), 'NUOVO', [(0.45 * LEN[19], 'FEATURE', 'il museo si prenota qui', True, 40, 40)])
 # F0 .. F0+S_DUR: il teatro (disegnato a parte)
-LB = len(v4(1)) / SR + 0.4
-scene(P0[SI + 1] - 0.15, P0[SI + 2] - 0.15, lambda k, t: budget(cl((t - P0[SI + 1] - LB + 0.3) / (LEN[SI + 1] - LB)), 0))
+LB = (len(BV) + len(v4(1))) / SR + 0.75                 # «Bello, vero? E adesso, come promesso…» poi la lista
+BVE = P0[SI + 1] + len(BV) / SR + 0.25
+SPOT_LAST = None
+def spot_end(k, t):                                     # «Bello, vero?» sull'ultimo fotogramma dello spot, nel sito
+    global SPOT_LAST
+    if SPOT_LAST is None:
+        fr = sp.run(['ffmpeg', '-v', 'error', '-sseof', '-0.5', '-i', SPOT, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-'], capture_output=True).stdout
+        SPOT_LAST = paste_in(im3(SEQ['n_teatro'][NCAP - 1]).copy(), np.frombuffer(fr, np.uint8).reshape(1080, 1920, 3))
+    return SPOT_LAST
+scene(P0[SI + 1] - 0.15, BVE, spot_end, 'NUOVO')
+scene(BVE, P0[SI + 2] - 0.15, lambda k, t: budget(cl((t - P0[SI + 1] - LB + 0.3) / (LEN[SI + 1] - LB)), 0))
 scene(P0[SI + 2] - 0.15, P0[SI + 3] - 0.15, lambda k, t: budget(1, k))
 scene(P0[SI + 3] - 0.15, TOTAL, lambda k, t: card('E voi?', 'scrivetemelo nei commenti', LIQ, CREAM, k))
 
-CH = [('INTRO', 0, L0(3)), ('OGGI', L0(3), END(8) + 0.25), ('PROCESSO', END(8) + 0.25, L0(13)), ('NUOVO', L0(13), F0),
+CH = [('INTRO', 0, L0(3)), ('OGGI', L0(3), END(7) + 0.25), ('BRAND BOOK', END(7) + 0.25, L0(13)), ('NUOVO', L0(13), F0),
       ('SPOT', F0, P0[SI + 1] - 0.15), ('STRUMENTI', P0[SI + 1] - 0.15, TOTAL)]
 LBLS = {n: P.text_rgba([(n, P.MONO(14), INK, 0, 0)], 120, 22) for n, _, _ in CH}
 def chapters(fr, t):
@@ -498,19 +523,21 @@ def render(out, a=0, b=None):
     enc.stdin.close(); enc.wait()
 
 def events():
-    ev = [(0.0, 'wh2'), (COLD - 0.45, 'wh1'), (L0(0) + 0.05, 'pop')]
-    ev += [(L0(3), 'wh1'), (L0(4), 'wh1'), (M4, 'wh2')]
+    ev = [(0.0, 'wh2'), (1.45, 'tap'), (1.55, 'tin'), (2.95, 'riser'), (3.15, 'pop'), (3.3, 'tick'), (5.0, 'wh1'), (5.6, 'pop'), (6.4, 'tick'),
+          (COLD - 1.05, 'riser'), (COLD - 0.45, 'thump'), (L0(0) + 0.05, 'pop')]          # il gancio: ogni azione ha il suo suono
+    ev += [(L0(3), 'wh1'), (L0(4), 'wh1'), (P0[4] + 5.2, 'wh2')]
     for s in S:
         for (tr, kind, text, ok, x, y) in s[4]: ev.append((s[0] + tr, 'pop' if not ok else 'tick'))
-    ev += [(L0(5), 'wh1'), (L0(6), 'wh1'), (L0(7), 'wh1')]
-    ev += [(L0(8) + 0.46 * (END(8) + 0.25 - L0(8)), 'tap'), (L0(8) + 0.55 * (END(8) + 0.25 - L0(8)), 'wh2')]
-    ev += [(END(8) + 0.25, 'riser'), (END(8) + 0.5, 'paper')]                 # tessere: si entra nel processo
-    ev += [(L0(10), 'wh1'), (L0(11), 'wh1'), (L0(12), 'wh1'), (M12, 'riser'), (L0(13), 'thump')]
-    ev += [(H13, 'wh2'), (L0(14), 'wh1'), (L0(15), 'wh1'), (L0(17), 'wh1'), (L0(18), 'wh1'), (L0(19), 'wh2')]
-    ev += [(F0, 'wh1'), (F0 + CLICK / FPS, 'tap'), (F0 + CLICK / FPS + 0.1, 'paper')]
+    ev += [(L0(5), 'wh1'), (L0(6), 'wh1')]
+    ev += [(L0(7) + 0.46 * (END(7) + 0.25 - L0(7)), 'tap'), (L0(7) + 0.55 * (END(7) + 0.25 - L0(7)), 'wh2')]
+    ev += [(END(7) + 0.25, 'riser'), (END(7) + 0.5, 'paper')]
+    ev += [(P0[8] + 7.85, 'wh1'), (L0(9), 'wh1'), (L0(10), 'wh1'), (L0(11), 'wh1'), (L0(12), 'wh1'), (M12, 'paper'), (L0(13), 'thump')]
+    ev += [(A14 + 1.45, 'tap'), (A14 + 1.55, 'tin'), (A14 + 3.0, 'riser'), (A14 + 3.15, 'pop'), (H14, 'wh2'), (R14, 'wh1'), (O14, 'wh1')]
+    ev += [(L0(15), 'wh1'), (L0(16), 'wh1'), (L0(18), 'wh1'), (L0(19), 'wh1')]
+    ev += [(F0, 'wh1'), (F0 + CLICK / FPS, 'tap'), (F0 + CLICK / FPS + 0.1, 'paper'), (BVE, 'wh2')]
     d = LEN[SI + 1] - LB
     for r in range(len(TOOLS)): ev.append((P0[SI + 1] + LB - 0.3 + d * r / (len(TOOLS) * 1.15) + 0.05, 'pop'))
-    ev += [(P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop')]
+    ev += [(P0[SI + 2] - 0.1, 'thump'), (P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop')]
     return ev
 
 if __name__ == '__main__':
