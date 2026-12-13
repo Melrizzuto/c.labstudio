@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amarelli — il teatro delle latte · concept non ufficiale</title>
+<meta name="description" content="Concept di redesign non ufficiale del sito Amarelli, realizzato da c.lab studio per la serie Rifatto. Non affiliato né commissionato da Amarelli.">
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-normal.woff2)format('woff2');font-weight:400}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-700-normal.woff2)format('woff2');font-weight:700}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-900-normal.woff2)format('woff2');font-weight:900}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-700-normal.woff2)format('woff2');font-weight:700}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon-script-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:FellSC;src:url(fonts/im-fell-english-sc-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Lime;src:url(fonts/limelight-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fraun;src:url(fonts/fraunces-latin-900-italic.woff2)format('woff2');font-style:italic;font-weight:900}
+@font-face{font-family:Frank;src:url(fonts/libre-franklin-latin-900-normal.woff2)format('woff2');font-weight:900}
+/* ================================================================
+   AMARELLI · IL TEATRO DELLE LATTE — vintage & luxury
+   firma: verde Amarelli · base: crema e liquirizia · oro solo nei filetti
+   ================================================================ */
+:root{--verde:#52B8A2;--verde-scuro:#256B5E;--liq:#1A1513;--carta:#F3EBDD;--carta2:#FBF6EC;--oro:#C9A55A;--oro-s:#B8893A;--ink:#1A1513;
+  --foil:linear-gradient(100deg,#8C6A2F 0%,#E6C77A 28%,#A47C36 52%,#F0D896 74%,#9C7634 100%);--navh:64px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carta) url(img/carta.jpg) center/900px;color:var(--ink);font:18px/1.55 Caslon,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--verde);color:var(--liq)}
+
+/* ---- barra e navigazione ---- */
+.bar{position:relative;z-index:61;background:var(--liq);color:#E6D3A3;text-align:center;font:700 10px/1 Bodoni;letter-spacing:.26em;text-transform:uppercase;padding:9px 12px}
+nav#nav{position:sticky;top:0;z-index:60;height:var(--navh);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 3vw;background:rgba(243,235,221,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(184,137,58,.5);box-shadow:0 1px 0 rgba(184,137,58,.25),0 3px 0 -2px rgba(184,137,58,.25)}
+nav .l,nav .r{display:flex;gap:28px;align-items:center;font:700 10.5px/1 Bodoni;letter-spacing:.24em;text-transform:uppercase}
+nav .r{justify-content:flex-end}
+nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+nav a:hover{border-bottom-color:var(--oro-s)}
+nav .logo img{height:34px}
+.bag{display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.bag b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--verde-scuro);color:var(--carta);font:700 11px Bodoni;letter-spacing:0;transition:transform .3s}
+.bag b.pop{transform:scale(1.45)}
+
+/* ---- tipografia comune ---- */
+.kick{display:inline-flex;align-items:center;gap:14px;font:700 11px/1 Bodoni;letter-spacing:.3em;text-transform:uppercase;color:var(--verde-scuro)}
+.kick::before,.kick::after{content:"";width:34px;height:1px;background:var(--oro-s)}
+h2{font:900 clamp(46px,6vw,96px)/.95 Bodoni;letter-spacing:-.02em;margin:16px 0 0}
+h2 i,h3 i{font-weight:400}
+.lead{max-width:50ch;margin:22px auto 0;font-size:19px}
+.orn{display:block;width:min(340px,60vw);margin:0 auto 26px;color:var(--oro-s)}
+.note{margin-top:46px;font:italic 14px Caslon;opacity:.6;text-align:center}
+.add{display:inline-block;cursor:pointer;background:var(--liq);color:var(--carta);border:1px solid var(--liq);box-shadow:inset 0 0 0 3px var(--liq),inset 0 0 0 4px rgba(201,165,90,.75);padding:15px 26px;font:700 11px/1 Bodoni;letter-spacing:.26em;text-transform:uppercase;transition:background .35s,border-color .35s,box-shadow .35s,color .35s}
+.add:hover{background:var(--verde-scuro);border-color:var(--verde-scuro);box-shadow:inset 0 0 0 3px var(--verde-scuro),inset 0 0 0 4px rgba(243,235,221,.6)}
+.add.gold{background:var(--oro);border-color:var(--oro);color:var(--liq);box-shadow:inset 0 0 0 3px var(--oro),inset 0 0 0 4px rgba(26,21,19,.45)}
+.add.gold:hover{background:var(--carta);border-color:var(--carta)}
+.gold-rule{position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);opacity:.85}
+
+/* =========== PROLOGO: lo spettacolo + il muro =========== */
+.muro{position:relative;min-height:calc(100vh - var(--navh) - 28px);background:var(--muro-bg,var(--verde));transition:background .6s ease;overflow:hidden;display:grid;grid-template-columns:minmax(320px,.85fr) 1.6fr;align-items:center;gap:2vw;padding:56px 12vw 56px 4vw;color:var(--muro-ink,#1A1513)}
+.muro::before{content:"";position:absolute;inset:0;background:url(img/carta.jpg) center/900px auto;mix-blend-mode:multiply;opacity:.22;pointer-events:none}
+.muro .tx{position:relative;z-index:2}
+.muro .kk{font:700 11px/1.2 Bodoni;letter-spacing:.28em;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.muro .kk::before{content:"";width:12px;height:18px;background:linear-gradient(90deg,#F3EBDD 50%,var(--liq) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.muro h1{font:900 clamp(48px,6vw,100px)/.93 Bodoni;margin:18px 0 12px;letter-spacing:-.02em}
+.muro h1 i{display:block;font-weight:400;font-size:.6em;letter-spacing:0;margin-top:.15em}
+.muro p.lede{max-width:30ch;font-size:19px;margin:0 0 28px}
+.muro .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.muro .btn{font:700 11px/1 Bodoni;letter-spacing:.24em;text-transform:uppercase;padding:17px 24px;border:1px solid var(--liq);text-decoration:none;color:var(--liq);background:transparent;transition:background .3s,color .3s}
+.muro .btn.p{background:var(--liq);color:var(--carta);box-shadow:inset 0 0 0 3px var(--liq),inset 0 0 0 4px rgba(201,165,90,.75)}
+.muro .btn:hover{background:var(--liq);color:var(--carta)}
+.muro.dark .btn{border-color:var(--carta);color:var(--carta)}.muro.dark .btn.p{background:var(--carta);color:var(--liq);box-shadow:none}
+.muro .now{margin-top:24px;font:italic 17px/1.4 Caslon;min-height:1.4em}
+.muro .again{margin-top:14px;background:none;border:0;cursor:pointer;font:700 10px/1 Bodoni;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.muro .again:hover{opacity:1}
+.wall{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,22px);perspective:1100px}
+.tl{position:relative;border:0;background:none;padding:0;cursor:pointer;aspect-ratio:4/3;display:grid;place-items:center;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:arrive .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i)*110ms)}
+@keyframes arrive{0%{opacity:0;transform:scale(.25) rotate(-18deg)}60%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1}}
+.tl img{grid-area:1/1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(26,21,19,.38));transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.tl .op{opacity:0;transform:scale(.9)}
+.tl:hover .cl,.tl:focus-visible .cl,.tl.on .cl{opacity:0;transform:scale(1.1) translateY(-10px)}
+.tl:hover .op,.tl:focus-visible .op,.tl.on .op{opacity:1;transform:scale(1.32) translateY(-12px);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1.05) translateY(-4px) rotate(-3deg)}100%{transform:scale(1.32) translateY(-12px)}}
+.tl:hover,.tl.on{z-index:5}
+.wall:hover .tl:not(:hover):not(.on) img{filter:drop-shadow(0 10px 10px rgba(26,21,19,.25)) saturate(.7) brightness(.95)}
+.tl .tn{position:absolute;left:50%;bottom:-10px;transform:translate(-50%,8px);background:var(--carta2);color:var(--liq);padding:8px 14px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(184,137,58,.7),0 8px 18px rgba(0,0,0,.2);
+  font:700 10px/1 Bodoni;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:.3s;pointer-events:none;z-index:6}
+.tl .tn i{font:italic 13px Caslon;letter-spacing:0;text-transform:none;margin-left:8px}
+.tl:hover .tn,.tl:focus-visible .tn,.tl.on .tn{opacity:1;transform:translate(-50%,0)}
+.tl:focus-visible{outline:2px solid var(--liq);outline-offset:4px}
+.rb{position:absolute;z-index:7;width:12px;height:18px;background:#1A1513;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none;animation:toss .9s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes toss{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rt));opacity:0}}
+.arle{position:absolute;z-index:3;right:1vw;bottom:0;height:min(36vh,330px);pointer-events:none;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.6deg) translateY(-4px)}}
+.muro .sc{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);font:700 10px Bodoni;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.sp{position:absolute;inset:0;z-index:20;background:#0D2A5C;transition:opacity .55s ease}
+.sp video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.sp .skip{position:absolute;left:22px;bottom:22px;font:700 10px/1 Bodoni;letter-spacing:.22em;text-transform:uppercase;color:var(--carta);background:rgba(26,21,19,.55);border:1px solid rgba(201,165,90,.7);padding:12px 16px;cursor:pointer}
+.muro.out .sp{opacity:0;pointer-events:none}
+.muro.intro .tl{animation-play-state:paused}
+.muro.intro .tx,.muro.intro .arle,.muro.intro .sc{opacity:0}
+.muro .tx,.muro .arle,.muro .sc{transition:opacity .7s ease .5s}
+
+/* =========== ATTO I: la compagnia =========== */
+.compagnia{position:relative;height:calc(13 * 100vh)}
+.cp-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));overflow:hidden;background:var(--cp,#B3262A);transition:background .7s ease;color:var(--cpi,#F3EBDD)}
+.cp-stage::before{content:"";position:absolute;inset:0;background:url(img/carta.jpg) center/900px;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
+.cp-stage::after{content:"";position:absolute;inset:14px;border:1px solid currentColor;outline:1px solid currentColor;outline-offset:5px;opacity:.28;pointer-events:none}
+.cp-hd{position:absolute;z-index:3;top:34px;left:6vw;right:6vw;display:flex;align-items:baseline;gap:22px}
+.cp-k{font:700 10px Bodoni;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.cp-hd h2{font:400 italic clamp(22px,2vw,30px)/1 Bodoni;letter-spacing:0;margin:0;flex:1}
+.cp-c{font:400 22px Fell;letter-spacing:.1em}
+.atto{position:absolute;inset:0;display:grid;grid-template-columns:.9fr 1.3fr;align-items:center;gap:3vw;padding:90px 8vw 110px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.atto.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.at-tx>*{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.atto.on .at-tx>*{opacity:1;transform:none}
+.atto.on .at-tx>:nth-child(2){transition-delay:.06s}.atto.on .at-tx>:nth-child(3){transition-delay:.12s}.atto.on .at-tx>:nth-child(4){transition-delay:.18s}.atto.on .at-tx>:nth-child(5){transition-delay:.24s}
+.at-n{display:block;font:400 clamp(18px,1.6vw,24px) Fell;letter-spacing:.14em}
+.atto h3{font:900 clamp(52px,6.6vw,112px)/.9 Bodoni;letter-spacing:-.025em;margin:12px 0 6px}
+.at-g{font:italic clamp(20px,1.8vw,28px) Caslon;opacity:.9}
+.at-b{max-width:34ch;margin:22px 0 30px;font-size:19px;line-height:1.5}
+.atto[data-dark="0"] .add{background:var(--liq)}
+.atto[data-dark="1"] .add{background:var(--carta);color:var(--liq);border-color:var(--carta);box-shadow:inset 0 0 0 3px var(--carta),inset 0 0 0 4px rgba(26,21,19,.45)}
+.at-im{position:relative;height:min(62vh,620px);display:grid;place-items:center}
+.at-im::before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent)}
+.at-im img{grid-area:1/1;max-height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35));transition:opacity .25s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.at-im .cl{transform:rotate(-6deg) scale(.9)}
+.at-im .op{opacity:0;transform:scale(.85)}
+.atto.open .at-im .cl{opacity:0;transform:rotate(-2deg) scale(1.02) translateY(-20px)}
+.atto.open .at-im .op{opacity:1;transform:none;animation:pop2 .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop2{0%{transform:scale(.92) translateY(10px) rotate(-3deg)}100%{transform:none}}
+.arle-cp{position:absolute;z-index:3;left:2.5vw;bottom:0;height:min(30vh,260px);pointer-events:none;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.cp-dots{position:absolute;z-index:4;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:10px}
+.cp-dots button{width:14px;height:20px;border:0;cursor:pointer;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.55;transition:opacity .3s,transform .3s;position:relative;box-shadow:inset 0 0 0 2px rgba(243,235,221,.6)}
+.cp-dots button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cp-dots button.on,.cp-dots button:hover{opacity:1;transform:scale(1.35)}
+.cp-dots button.on{outline:0}
+
+/* =========== ATTO II: la storia =========== */
+.storia{position:relative;background:radial-gradient(120% 80% at 50% 0,#2A211D 0,#1A1513 62%,#110D0B 100%);color:var(--carta)}
+.storia::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);opacity:.85;z-index:2}
+.st-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.st-hd{text-align:center;padding:0 6vw}
+.st-hd .orn{margin-bottom:14px}
+.st-hd .kick{color:var(--oro)}
+.st-hd h2{font-size:clamp(36px,4.2vw,64px);color:var(--carta)}
+.st-hd h2 i{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-track{display:flex;gap:4vw;padding:40px 8vw 10px;will-change:transform}
+ .qd{flex:0 0 min(64vw,820px);display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+ .qd figure{border:1px solid var(--oro);outline:1px solid rgba(201,165,90,.5);outline-offset:6px;padding:8px;background:#2A211D;aspect-ratio:4/3;overflow:hidden}
+ .qd figure img{width:100%;height:100%;object-fit:cover;filter:sepia(.15)}
+ .qd .d{display:block;font:400 clamp(56px,6vw,96px)/.9 Fell;color:var(--oro)}
+ .qd h3{font:900 clamp(24px,2.2vw,34px)/1.1 Bodoni;margin:12px 0 10px}
+ .qd p{font-size:17px;color:rgba(243,235,221,.85)}
+ .qd small{display:block;margin-top:16px;font:italic 13px Caslon;color:rgba(201,165,90,.8)}
+ .q1919 .d{font-family:Lime;font-size:clamp(50px,5.4vw,86px)}
+ .qvent .type{font:400 clamp(44px,4.6vw,72px)/1 Elite;color:var(--oro);border:1px dashed rgba(201,165,90,.6);aspect-ratio:4/3;display:grid;place-items:center}
+ .qvent h3{font-family:Elite;font-weight:400}
+ .q1978 .d{font:italic 900 clamp(56px,6vw,96px)/.9 Fraun}
+ .qny .d{font:900 clamp(44px,4.8vw,76px)/.9 Frank;text-transform:uppercase;letter-spacing:-.03em}
+ .qoggi .oggi{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;background:var(--verde);gap:4px;padding:14px}
+ .qoggi .oggi img{object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+ .qoggi .d{font-family:Bodoni;font-weight:900}
+.st-src{text-align:center;font:italic 13px Caslon;color:rgba(243,235,221,.5);margin-top:26px;padding:0 6vw}
+
+/* =========== ATTO III: la fabbrica =========== */
+.fabbrica{padding:130px 6vw 120px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1300px;margin:64px auto 0;text-align:left}
+.step .fr{border:1px solid var(--oro-s);outline:1px solid rgba(184,137,58,.5);outline-offset:5px;padding:8px;background:var(--carta2);aspect-ratio:4/3;overflow:hidden}
+.step .fr img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.step:hover .fr img{transform:scale(1.06)}
+.step .n{display:block;font:400 54px/1 Fell;color:var(--oro-s);margin:22px 0 2px}
+.step h3{font:900 26px/1.1 Bodoni;margin-bottom:8px}
+.step p{font-size:16px}
+.step:nth-child(even){margin-top:60px}
+
+/* =========== INTERVALLO: la bottega =========== */
+.bottega{position:relative;padding:130px 6vw 120px;text-align:center;background:var(--verde) url(img/carta.jpg) center/900px;background-blend-mode:multiply}
+.bottega::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);opacity:.85}
+.bottega .kick{color:var(--liq)}.bottega .kick::before,.bottega .kick::after{background:var(--liq)}
+.bottega .orn{color:var(--liq)}
+.vetrina{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;max-width:1280px;margin:64px auto 0}
+.prod{background:var(--carta2);box-shadow:0 0 0 5px var(--carta2),0 0 0 6px rgba(184,137,58,.7),0 24px 34px -24px rgba(20,40,35,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.prod:hover{transform:translateY(-8px)}
+.prod .ph{position:relative;display:grid;place-items:center;aspect-ratio:4/3;padding:18px 16px 6px}
+.prod .ph img{grid-area:1/1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(26,21,19,.3));transition:opacity .2s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.prod .ph .op{opacity:0;transform:scale(.92)}
+.prod:hover .ph .cl{opacity:0}.prod:hover .ph .op{opacity:1;transform:scale(1.08);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.prod .lb{position:relative;border-top:1px solid rgba(184,137,58,.5);padding:14px 16px 22px}
+.prod .lb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.prod .no{font:400 14px Fell;letter-spacing:.12em;color:var(--oro-s)}
+.prod h3{font:900 24px/1.05 Bodoni;margin:6px 0 2px}
+.prod .g{display:block;font:italic 16px Caslon;color:#6B5A4E}
+.prod .add{margin-top:14px;padding:11px 16px;font-size:10px}
+.regalo{max-width:1180px;margin:90px auto 0;display:grid;grid-template-columns:1.05fr 1fr;gap:4vw;align-items:center;text-align:left;background:radial-gradient(120% 90% at 30% 0,#2A211D 0,#1A1513 70%);color:var(--carta);padding:54px;box-shadow:0 0 0 1px var(--oro),0 0 0 7px #1A1513,0 0 0 8px rgba(201,165,90,.6),0 40px 60px -30px rgba(10,20,18,.7)}
+.rprev{position:relative;aspect-ratio:5/4;display:grid;place-items:center}
+.rprev::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc,#B3262A) 45%,transparent),transparent);transition:background .5s}
+.rprev img{position:relative;width:86%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));transition:opacity .25s}
+.rcard{position:absolute;right:0;bottom:2%;width:48%;background:var(--carta2);color:var(--liq);box-shadow:inset 0 0 0 1px var(--oro-s),inset 0 0 0 6px var(--carta2),inset 0 0 0 7px var(--oro-s),0 18px 26px -12px rgba(0,0,0,.6);padding:20px 18px 16px;transform:rotate(4deg);text-align:center}
+.rcard span{font:700 9px Bodoni;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.rcard p{font:clamp(22px,2.2vw,32px)/1.1 Pinyon;color:var(--verde-scuro);margin:6px 0;min-height:1.1em}
+.rcard small{font:italic 13px Fell}
+.rform .kick{color:var(--oro)}
+.rform h3{font:900 clamp(40px,4vw,62px)/.95 Bodoni;margin:14px 0 6px}
+.rform h3 i{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rq{font:700 10px Bodoni;letter-spacing:.28em;text-transform:uppercase;color:var(--oro);margin:26px 0 12px}
+.rtins{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rtins button{background:none;border:1px solid transparent;padding:6px;cursor:pointer;transition:border-color .3s,background .3s}
+.rtins button:hover{background:rgba(243,235,221,.06)}
+.rtins button.on{border-color:var(--oro);background:rgba(201,165,90,.1)}
+.rtins img{aspect-ratio:4/3;object-fit:contain}
+#rgTxt,.congedo input{width:100%;max-width:420px;font:italic 18px Caslon;padding:12px 2px;background:transparent;border:0;border-bottom:1px solid var(--oro);color:inherit;outline:0}
+#rgAdd{margin-top:26px}
+
+/* =========== ATTO IV: il teatro =========== */
+.teatro{position:relative;padding:130px 6vw 110px;text-align:center;background:radial-gradient(120% 80% at 50% 0,#2A211D 0,#1A1513 62%,#110D0B 100%);color:var(--carta)}
+.teatro::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);opacity:.85}
+.teatro .kick{color:var(--oro)}
+.teatro h2 i{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.teatro .lead{color:rgba(243,235,221,.8)}
+.boccascena{position:relative;max-width:1180px;margin:60px auto 0}
+.screen{position:relative;padding:14px;background:#0B0807;box-shadow:0 0 0 1px var(--oro),0 0 0 10px #1A1513,0 0 0 11px rgba(201,165,90,.5),0 40px 70px -30px rgba(0,0,0,.9);overflow:hidden}
+.screen video{width:100%;aspect-ratio:16/9;background:#000}
+.sip{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 1.4s cubic-bezier(.7,0,.2,1);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 26px,rgba(255,255,255,.07) 26px 30px,transparent 30px 44px),linear-gradient(#1F5A4F,#173F38);box-shadow:inset 0 -28px 0 -18px var(--oro)}
+.sip.l{left:0;transform-origin:left;box-shadow:inset -18px 0 30px rgba(0,0,0,.45),inset 0 -14px 0 -8px var(--oro)}
+.sip.r{right:0;box-shadow:inset 18px 0 30px rgba(0,0,0,.45),inset 0 -14px 0 -8px var(--oro)}
+.screen.on .sip.l{transform:translateX(-102%)}.screen.on .sip.r{transform:translateX(102%)}
+.play{position:absolute;inset:0;z-index:4;border:0;background:none;cursor:pointer;display:grid;place-items:center;transition:opacity .5s}
+.play span{display:grid;place-items:center;width:clamp(120px,13vw,170px);aspect-ratio:1;border-radius:50%;background:var(--oro);color:var(--liq);box-shadow:inset 0 0 0 4px var(--oro),inset 0 0 0 5px rgba(26,21,19,.5),0 20px 30px -12px rgba(0,0,0,.7);font:700 10px/1.3 Bodoni;letter-spacing:.2em;text-transform:uppercase;padding:20px;transition:transform .35s}
+.play:hover span{transform:scale(1.06) rotate(-4deg)}
+.screen.on .play{opacity:0;pointer-events:none}
+.arle2{position:absolute;left:-9%;bottom:-6px;height:58%;z-index:5;pointer-events:none;transform:scaleX(-1);filter:drop-shadow(10px 10px 18px rgba(0,0,0,.6));transition:opacity .5s}
+.screen.on~.arle2{opacity:0}
+.teatro .note{color:rgba(243,235,221,.55)}
+
+/* =========== ATTO V: le cartoline =========== */
+.tua{position:relative;padding:130px 6vw 120px;text-align:center}
+.slots{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+.card{width:min(310px,100%);aspect-ratio:3/2;background:var(--carta2);box-shadow:0 0 0 1px rgba(184,137,58,.7),0 18px 26px -16px rgba(40,25,15,.5);padding:22px 24px 18px;position:relative;text-align:left;display:flex;flex-direction:column;transform:rotate(-2deg);transition:transform .4s;cursor:text}
+.card:nth-child(2){transform:rotate(1.5deg)}.card:nth-child(3){transform:rotate(-1deg)}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card .stp{position:absolute;top:16px;right:16px;width:44px;height:54px;background:var(--verde-scuro);outline:2px dashed var(--carta2);outline-offset:-5px;display:grid;place-items:center;font:900 11px Bodoni;color:var(--carta2)}
+.card:nth-child(2) .stp{background:#D9A93A;color:var(--liq)}.card:nth-child(3) .stp{background:var(--liq)}
+.card .pm{position:absolute;top:30px;right:44px;width:58px;height:58px;border-radius:50%;border:1px solid rgba(35,28,25,.5);display:grid;place-items:center;font:700 7px Bodoni;letter-spacing:.18em;text-transform:uppercase;color:rgba(35,28,25,.7);transform:rotate(-14deg)}
+.card .q{font:26px/1.05 Pinyon;color:var(--verde-scuro);max-width:62%}
+.card .ln{flex:1;margin-top:10px;background:repeating-linear-gradient(transparent 0 23px,rgba(35,28,25,.3) 23px 24px);outline:none;font:italic 15px/24px Caslon;overflow:hidden}
+.card .ln:empty::before{content:"Scrivi qui la tua storia…";opacity:.45}
+.card .snd{position:absolute;right:18px;bottom:14px;background:var(--liq);color:var(--carta);border:0;padding:7px 12px;font:700 9px Bodoni;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.card small{font:700 9px Bodoni;letter-spacing:.3em;text-transform:uppercase;margin-top:8px;opacity:.7}
+.card.sent .pm{border:2px solid var(--verde-scuro);color:var(--verde-scuro)}.card.sent .snd{background:var(--verde-scuro)}
+.tag{font:clamp(34px,4vw,54px) Pinyon;color:var(--verde-scuro);margin-top:44px}
+
+/* =========== CONGEDO =========== */
+.congedo{position:relative;padding:130px 6vw 90px;background:var(--verde) url(img/carta.jpg) center/900px;background-blend-mode:multiply;overflow:hidden}
+.congedo::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro);opacity:.85}
+.cg{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cg>div{background:var(--carta2);padding:46px;box-shadow:0 0 0 1px var(--oro-s),inset 0 0 0 6px var(--carta2),inset 0 0 0 7px rgba(184,137,58,.6),0 30px 50px -30px rgba(20,40,35,.6)}
+.cg h3{font:900 clamp(34px,3.4vw,52px)/.95 Bodoni;margin:16px 0 12px}
+.cg h3 i{color:var(--verde-scuro)}
+.cg p{max-width:40ch;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.grid button{font:700 11px Bodoni;letter-spacing:.14em;padding:10px 0;background:transparent;border:1px solid var(--liq);cursor:pointer}
+.grid button.on,.grid button:hover{background:var(--liq);color:var(--carta)}
+.congedo form{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.congedo form input{flex:1;min-width:180px;border-bottom-color:var(--liq)}
+.arle-bow{position:absolute;z-index:1;right:4vw;top:28px;height:190px;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;pointer-events:none}
+.sipario{position:relative;z-index:2;text-align:center;margin-top:60px;font:italic 22px Bodoni;letter-spacing:.1em}
+
+/* ---- piè di pagina ---- */
+footer.ft{position:relative;padding:90px 8vw 50px;background:radial-gradient(120% 80% at 50% 0,#2A211D 0,#1A1513 62%,#110D0B 100%);color:var(--carta)}
+footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:4vw;max-width:1200px;margin:0 auto}
+.fbrand img{height:46px;filter:brightness(0) invert(.92) sepia(.3)}
+.fbrand p{font:italic 15px Caslon;margin-top:12px;opacity:.8}
+.ft h4{font:700 11px Bodoni;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px;color:var(--oro)}
+.ft a{display:block;text-decoration:none;font-size:16px;padding:3px 0;opacity:.85}.ft a:hover{color:var(--verde);opacity:1}
+.fbase{max-width:1200px;margin:50px auto 0;font-size:13px;line-height:1.6;opacity:.65;border-top:1px solid rgba(201,165,90,.5);padding-top:20px}
+
+/* ---- toast, volo, cursore ---- */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--liq);color:var(--carta);padding:13px 24px;font:italic 15px Caslon;box-shadow:inset 0 0 0 1px rgba(201,165,90,.7);transition:.45s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:85;pointer-events:none;object-fit:contain}
+.cur{position:fixed;left:0;top:0;width:14px;height:20px;margin:-10px 0 0 -7px;z-index:95;pointer-events:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(135deg,#5a463c,#0c0706 60%);transition:width .25s,height .25s,margin .25s;opacity:0}
+.cur.mid{width:24px;height:34px;margin:-17px 0 0 -12px;background:var(--verde-scuro)}
+@media (hover:hover) and (pointer:fine){.cur{opacity:1}}
+
+/* ---- telefono ---- */
+@media (max-width:900px){
+ :root{--navh:56px}
+ nav#nav{grid-template-columns:auto 1fr;padding:0 16px}nav .l{display:none}nav .logo img{height:28px}nav .r{gap:14px}nav .r a{display:none}
+ .muro{grid-template-columns:1fr;padding:40px 5vw 70px}.wall{grid-template-columns:repeat(3,1fr)}.arle{display:none}
+ .atto{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:80px 7vw 90px;gap:10px;align-content:start}
+ .at-im{order:-1;height:34vh}.atto h3{font-size:48px}.at-b{margin:12px 0 18px;font-size:16px}.arle-cp{display:none}
+ .cp-hd{top:24px}.cp-dots{gap:6px;bottom:22px}.cp-dots button{width:11px;height:16px}
+  .qd{flex-basis:82vw;grid-template-columns:1fr;gap:14px} .qd figure, .qvent .type{aspect-ratio:16/9} .qd p{font-size:15px} .qd .d{font-size:48px}
+ .st-hd h2{font-size:32px}.st-track{padding-top:20px}
+ .steps,.vetrina{grid-template-columns:1fr 1fr}.step:nth-child(even){margin-top:0}
+ .regalo{grid-template-columns:1fr;padding:28px}.rtins{grid-template-columns:repeat(4,1fr)}
+ .cg{grid-template-columns:1fr}.cg>div{padding:30px}.arle-bow{height:120px;top:10px}
+ .arle2{display:none}.fcols{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<div class="bar">Concept di redesign non ufficiale · non affiliato né commissionato da Amarelli</div>
+<nav id="nav">
+ <div class="l"><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#fabbrica">La fabbrica</a></div>
+ <a class="logo" href="#muro"><img src="img/logo_bordeaux.png" alt="Amarelli"></a>
+ <div class="r"><a href="#teatro">Il teatro</a><a href="#bottega">La bottega</a><button class="bag" id="bag" aria-label="Borsa">Borsa <b id="bagn">0</b></button></div>
+</nav>
+
+<!-- PROLOGO · lo spettacolo e il muro di latte -->
+<section class="muro intro" id="muro" aria-label="Le latte Amarelli">
+ <div class="sp" id="sp"><video id="hv" muted playsinline preload="auto" poster="img/hero_poster.jpg"><source src="img/hero.mp4" type="video/mp4"></video><button class="skip" id="skip">Salta lo spettacolo ↓</button></div>
+ <div class="tx">
+  <div class="kk">Fabbrica di liquirizia · Rossano, dal 1731</div>
+  <h1>Ogni latta ha una storia.<i>Questa dura dal&nbsp;1731.</i></h1>
+  <p class="lede">Dodici latte, quasi trecento anni di Calabria. Passaci sopra: ognuna si apre e ti dice chi è.</p>
+  <div class="ctas"><a class="btn p" href="#compagnia">Conosci la compagnia</a><a class="btn" href="#bottega">Entra in bottega</a></div>
+  <div class="now" id="now" aria-live="polite"></div>
+  <button class="again" id="again">▶ Rivedi lo spettacolo</button>
+ </div>
+ <div class="wall" id="wall"><button class="tl" data-c="#B3262A" data-n="Spezzatina" data-d="liquirizia pura" style="--i:0" aria-label="Spezzatina, liquirizia pura"><img class="cl" src="img/latte/spezzatina.webp" alt=""><img class="op" src="img/aperte/spezzatina.webp" alt="" loading="lazy"><span class="tn"><b>Spezzatina</b><i>liquirizia pura</i></span></button><button class="tl" data-c="#2B2622" data-n="Black Label" data-d="la più elegante" style="--i:1" aria-label="Black Label, la più elegante"><img class="cl" src="img/latte/blacklabel.webp" alt=""><img class="op" src="img/aperte/blacklabel.webp" alt="" loading="lazy"><span class="tn"><b>Black Label</b><i>la più elegante</i></span></button><button class="tl" data-c="#7FC0C3" data-n="Garantita Pura" data-d="Rossano · Calabria" style="--i:2" aria-label="Garantita Pura, Rossano · Calabria"><img class="cl" src="img/latte/pura.webp" alt=""><img class="op" src="img/aperte/pura.webp" alt="" loading="lazy"><span class="tn"><b>Garantita Pura</b><i>Rossano · Calabria</i></span></button><button class="tl" data-c="#F0CF8E" data-n="Confettini" data-d="morbidi all'anice" style="--i:3" aria-label="Confettini, morbidi all'anice"><img class="cl" src="img/latte/confettini.webp" alt=""><img class="op" src="img/aperte/confettini.webp" alt="" loading="lazy"><span class="tn"><b>Confettini</b><i>morbidi all'anice</i></span></button><button class="tl" data-c="#6A3F8F" data-n="Senatori" data-d="alla violetta" style="--i:4" aria-label="Senatori, alla violetta"><img class="cl" src="img/latte/senatori.webp" alt=""><img class="op" src="img/aperte/senatori.webp" alt="" loading="lazy"><span class="tn"><b>Senatori</b><i>alla violetta</i></span></button><button class="tl" data-c="#2F6F6F" data-n="Sassolini" data-d="all'anice" style="--i:5" aria-label="Sassolini, all'anice"><img class="cl" src="img/latte/sassolini.webp" alt=""><img class="op" src="img/aperte/sassolini.webp" alt="" loading="lazy"><span class="tn"><b>Sassolini</b><i>all'anice</i></span></button><button class="tl" data-c="#1F4FA0" data-n="Rombetti" data-d="all'anice" style="--i:6" aria-label="Rombetti, all'anice"><img class="cl" src="img/latte/rombetti.webp" alt=""><img class="op" src="img/aperte/rombetti.webp" alt="" loading="lazy"><span class="tn"><b>Rombetti</b><i>all'anice</i></span></button><button class="tl" data-c="#E8792B" data-n="Favette" data-d="alle clementine" style="--i:7" aria-label="Favette, alle clementine"><img class="cl" src="img/latte/favette.webp" alt=""><img class="op" src="img/aperte/favette.webp" alt="" loading="lazy"><span class="tn"><b>Favette</b><i>alle clementine</i></span></button><button class="tl" data-c="#A82E2E" data-n="Garantita Purissima" data-d="liquirizia di Calabria" style="--i:8" aria-label="Garantita Purissima, liquirizia di Calabria"><img class="cl" src="img/latte/purissima.webp" alt=""><img class="op" src="img/aperte/purissima.webp" alt="" loading="lazy"><span class="tn"><b>Garantita Purissima</b><i>liquirizia di Calabria</i></span></button><button class="tl" data-c="#BFDCCB" data-n="Bianconeri" data-d="alla menta" style="--i:9" aria-label="Bianconeri, alla menta"><img class="cl" src="img/latte/bianconeri.webp" alt=""><img class="op" src="img/aperte/bianconeri.webp" alt="" loading="lazy"><span class="tn"><b>Bianconeri</b><i>alla menta</i></span></button><button class="tl" data-c="#D9A93A" data-n="Spezzata" data-d="gialla come il sole" style="--i:10" aria-label="Spezzata, gialla come il sole"><img class="cl" src="img/latte/spezzata_oro.webp" alt=""><img class="op" src="img/aperte/spezzata_oro.webp" alt="" loading="lazy"><span class="tn"><b>Spezzata</b><i>gialla come il sole</i></span></button><button class="tl" data-c="#1F5E44" data-n="Menta" data-d="liquirizia alla menta" style="--i:11" aria-label="Menta, liquirizia alla menta"><img class="cl" src="img/latte/menta.webp" alt=""><img class="op" src="img/aperte/menta.webp" alt="" loading="lazy"><span class="tn"><b>Menta</b><i>liquirizia alla menta</i></span></button></div>
+ <img class="arle" src="img/arlecchino.webp" alt="">
+ <div class="sc">scorri ↓</div>
+</section>
+
+<!-- ATTO I · la compagnia -->
+<section class="compagnia" id="compagnia" aria-label="La compagnia delle dodici latte">
+ <div class="cp-stage" id="cpStage">
+  <header class="cp-hd"><span class="cp-k">Primo atto</span><h2>La compagnia</h2><span class="cp-c" id="cpCount">I / XII</span></header>
+  <div class="acts"><article class="atto" data-i="0" data-c="#B3262A" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto I</span><h3>Spezzatina</h3><p class="at-g">liquirizia pura</p><p class="at-b">«La primogenita. Pezzi irregolari, carattere deciso: non ho mai chiesto scusa per il mio gusto.»</p><button class="add" data-n="Spezzatina" data-img="img/latte/spezzatina.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/spezzatina.webp" alt="Latta Spezzatina chiusa"><img class="op" src="img/aperte/spezzatina.webp" alt="Latta Spezzatina aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="1" data-c="#2B2622" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto II</span><h3>Black Label</h3><p class="at-g">la più elegante</p><p class="at-b">«Vesto di nero e firmo in corsivo. Mi apre chi sa già cosa vuole.»</p><button class="add" data-n="Black Label" data-img="img/latte/blacklabel.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/blacklabel.webp" alt="Latta Black Label chiusa"><img class="op" src="img/aperte/blacklabel.webp" alt="Latta Black Label aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="2" data-c="#7FC0C3" data-dark="0">
+   <div class="at-tx"><span class="at-n">Atto III</span><h3>Garantita Pura</h3><p class="at-g">Rossano · Calabria</p><p class="at-b">«Azzurra come il mare di Rossano. Garantita, pura: due parole, una promessa.»</p><button class="add" data-n="Garantita Pura" data-img="img/latte/pura.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/pura.webp" alt="Latta Garantita Pura chiusa"><img class="op" src="img/aperte/pura.webp" alt="Latta Garantita Pura aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="3" data-c="#F0CF8E" data-dark="0">
+   <div class="at-tx"><span class="at-n">Atto IV</span><h3>Confettini</h3><p class="at-g">morbidi all'anice</p><p class="at-b">«Il vestito più allegro della bottega. Dentro, la liquirizia si è messa lo zucchero.»</p><button class="add" data-n="Confettini" data-img="img/latte/confettini.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/confettini.webp" alt="Latta Confettini chiusa"><img class="op" src="img/aperte/confettini.webp" alt="Latta Confettini aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="4" data-c="#6A3F8F" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto V</span><h3>Senatori</h3><p class="at-g">alla violetta</p><p class="at-b">«Profumo di violetta e modi da salotto. Una pastiglia alla volta, per favore.»</p><button class="add" data-n="Senatori" data-img="img/latte/senatori.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/senatori.webp" alt="Latta Senatori chiusa"><img class="op" src="img/aperte/senatori.webp" alt="Latta Senatori aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="5" data-c="#2F6F6F" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto VI</span><h3>Sassolini</h3><p class="at-g">all'anice</p><p class="at-b">«Bianchi fuori, neri dentro. Sembrano sassi di fiume e si sciolgono come una confidenza.»</p><button class="add" data-n="Sassolini" data-img="img/latte/sassolini.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/sassolini.webp" alt="Latta Sassolini chiusa"><img class="op" src="img/aperte/sassolini.webp" alt="Latta Sassolini aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="6" data-c="#1F4FA0" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto VII</span><h3>Rombetti</h3><p class="at-g">all'anice</p><p class="at-b">«I rombi del vestito di Arlecchino, uno per ogni toppa. All'anice, naturalmente.»</p><button class="add" data-n="Rombetti" data-img="img/latte/rombetti.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/rombetti.webp" alt="Latta Rombetti chiusa"><img class="op" src="img/aperte/rombetti.webp" alt="Latta Rombetti aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="7" data-c="#E8792B" data-dark="0">
+   <div class="at-tx"><span class="at-n">Atto VIII</span><h3>Favette</h3><p class="at-g">alle clementine</p><p class="at-b">«Arancio come le clementine di Calabria. La più solare della compagnia.»</p><button class="add" data-n="Favette" data-img="img/latte/favette.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/favette.webp" alt="Latta Favette chiusa"><img class="op" src="img/aperte/favette.webp" alt="Latta Favette aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="8" data-c="#A82E2E" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto IX</span><h3>Garantita Purissima</h3><p class="at-g">liquirizia di Calabria</p><p class="at-b">«Rossa, seria, purissima. La firma della casa, scritta in nero.»</p><button class="add" data-n="Garantita Purissima" data-img="img/latte/purissima.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/purissima.webp" alt="Latta Garantita Purissima chiusa"><img class="op" src="img/aperte/purissima.webp" alt="Latta Garantita Purissima aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="9" data-c="#BFDCCB" data-dark="0">
+   <div class="at-tx"><span class="at-n">Atto X</span><h3>Bianconeri</h3><p class="at-g">alla menta</p><p class="at-b">«Una bianca, una nera. Alla menta, per chi non riesce a scegliere.»</p><button class="add" data-n="Bianconeri" data-img="img/latte/bianconeri.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/bianconeri.webp" alt="Latta Bianconeri chiusa"><img class="op" src="img/aperte/bianconeri.webp" alt="Latta Bianconeri aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="10" data-c="#D9A93A" data-dark="0">
+   <div class="at-tx"><span class="at-n">Atto XI</span><h3>Spezzata</h3><p class="at-g">gialla come il sole</p><p class="at-b">«Gialla come il sole di Rossano. Pezzi regolari, ordine perfetto.»</p><button class="add" data-n="Spezzata" data-img="img/latte/spezzata_oro.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/spezzata_oro.webp" alt="Latta Spezzata chiusa"><img class="op" src="img/aperte/spezzata_oro.webp" alt="Latta Spezzata aperta" loading="lazy"></div>
+  </article><article class="atto" data-i="11" data-c="#1F5E44" data-dark="1">
+   <div class="at-tx"><span class="at-n">Atto XII</span><h3>Menta</h3><p class="at-g">liquirizia alla menta</p><p class="at-b">«Verde bottiglia e oro. Fresca ed elegante: chiude lo spettacolo.»</p><button class="add" data-n="Menta" data-img="img/latte/menta.webp">Aggiungi alla borsa</button></div>
+   <div class="at-im"><img class="cl" src="img/latte/menta.webp" alt="Latta Menta chiusa"><img class="op" src="img/aperte/menta.webp" alt="Latta Menta aperta" loading="lazy"></div>
+  </article></div>
+  <img class="arle-cp" src="img/arlecchino.webp" alt="">
+  <nav class="cp-dots" id="cpDots" aria-label="Scegli una latta"><button data-i="0" style="--c:#B3262A" aria-label="Spezzatina"><span>Spezzatina</span></button><button data-i="1" style="--c:#2B2622" aria-label="Black Label"><span>Black Label</span></button><button data-i="2" style="--c:#7FC0C3" aria-label="Garantita Pura"><span>Garantita Pura</span></button><button data-i="3" style="--c:#F0CF8E" aria-label="Confettini"><span>Confettini</span></button><button data-i="4" style="--c:#6A3F8F" aria-label="Senatori"><span>Senatori</span></button><button data-i="5" style="--c:#2F6F6F" aria-label="Sassolini"><span>Sassolini</span></button><button data-i="6" style="--c:#1F4FA0" aria-label="Rombetti"><span>Rombetti</span></button><button data-i="7" style="--c:#E8792B" aria-label="Favette"><span>Favette</span></button><button data-i="8" style="--c:#A82E2E" aria-label="Garantita Purissima"><span>Garantita Purissima</span></button><button data-i="9" style="--c:#BFDCCB" aria-label="Bianconeri"><span>Bianconeri</span></button><button data-i="10" style="--c:#D9A93A" aria-label="Spezzata"><span>Spezzata</span></button><button data-i="11" style="--c:#1F5E44" aria-label="Menta"><span>Menta</span></button></nav>
+ </div>
+</section>
+
+<!-- ATTO II · la storia -->
+<section class="storia" id="storia" aria-label="La storia, dal 1731 a oggi">
+ <div class="st-pin" id="stPin">
+  <header class="st-hd"><svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Secondo atto</span><h2>Quasi trecento anni,<br><i>in sei quadri.</i></h2></header>
+  <div class="st-track" id="stTrack">
+   <article class="qd q1731"><figure><img src="img/tav_1731.jpg" alt="Il concio, tavola illustrata"></figure><div><span class="d">1731</span><h3>Prima di tutto, il concio.</h3><p>A Rossano la famiglia trova il modo di estrarre il succo dalla radice e accende le caldaie. Da lì parte tutto.</p><small>carattere: IM Fell, tipi del Seicento</small></div></article>
+   <article class="qd q1919"><figure><img src="img/tav_1919.jpg" alt="Tavola illustrata del 1919"></figure><div><span class="d">1919</span><h3>La latta la inventa una donna.</h3><p>Giuseppina Amarelli vuole una scatola rivoluzionaria: piccola, da tasca, con il nome e la città stampati sopra.</p><small>carattere: Limelight, déco anni Venti</small></div></article>
+   <article class="qd qvent"><div class="type">Ventennio</div><div><h3>Messa da parte.</h3><p>Negli anni del fascismo la latta lascia il posto alla carta. Resta in un cassetto, ad aspettare.</p><small>carattere: macchina da scrivere</small></div></article>
+   <article class="qd q1978"><figure><img src="img/tav_1978.jpg" alt="Tavola illustrata del 1978"></figure><div><span class="d">1978</span><h3>Torna. E non se ne va più.</h3><p>La famiglia riporta la liquirizia nella sua scatoletta. Da allora tintinna in milioni di tasche.</p><small>carattere: Fraunces, serif morbido anni Settanta</small></div></article>
+   <article class="qd qny"><figure><img src="img/tav_ny.jpg" alt="Tavola illustrata di New York"></figure><div><span class="d">New York</span><h3>«Manda subito un carico di rosse!»</h3><p>Le latte rosse finiscono anche dall'altra parte dell'oceano. Oggi si trovano al MoMA Design Store.</p><small>carattere: Franklin Gothic, la grotesque di New York</small></div></article>
+   <article class="qd qoggi"><figure class="oggi"><img src="img/latte/rombetti.webp" alt=""><img src="img/latte/senatori.webp" alt=""><img src="img/latte/favette.webp" alt=""></figure><div><span class="d">Oggi</span><h3>Una compagnia di dodici.</h3><p>Ogni latta ha il suo colore, il suo gusto e il suo carattere. E sul palco le presenta Arlecchino.</p><small>carattere: Bodoni, il lusso che non invecchia</small></div></article>
+  </div>
+  <p class="st-src">Fonti dei quadri: Pina Amarelli in «Senza scadenza» (C. Sernagiotto), We Wealth, Gambero Rosso, Forbes Italia, Il Sole 24 Ore.</p>
+ </div>
+</section>
+
+<!-- ATTO III · la fabbrica -->
+<section class="fabbrica" id="fabbrica">
+ <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Terzo atto</span>
+ <h2>Dalla radice<br><i>alla latta.</i></h2>
+ <p class="lead">Nel concio del Settecento si fa ancora tutto qui: la radice entra da una porta, la latta esce dall'altra. Quattro passaggi, nessuna scorciatoia.</p>
+ <div class="steps">
+  <article class="step"><div class="fr"><img src="img/lav_radice.jpg" alt="Raccolta della radice di liquirizia"></div><span class="n">I.</span><h3>La radice</h3><p>Cresce spontanea lungo la costa ionica. Si raccoglie, si lava, si lascia riposare.</p></article>
+  <article class="step"><div class="fr"><img src="img/tav_1731.jpg" alt="Il concio"></div><span class="n">II.</span><h3>Il concio</h3><p>La radice viene sminuzzata e messa nelle caldaie: il succo scuro esce piano, con l'acqua e il calore.</p></article>
+  <article class="step"><div class="fr"><img src="img/tav_1978.jpg" alt="La lavorazione"></div><span class="n">III.</span><h3>La pasta</h3><p>Il succo cuoce finché diventa una pasta nera e lucida. Nient'altro dentro: solo liquirizia.</p></article>
+  <article class="step"><div class="fr"><img src="img/lav_taglio.jpg" alt="Il taglio"></div><span class="n">IV.</span><h3>Il taglio</h3><p>La pasta si stende, si taglia, si asciuga. Poi entra nella latta e il coperchio si chiude.</p></article>
+ </div>
+</section>
+
+<!-- INTERVALLO · la bottega -->
+<section class="bottega" id="bottega">
+ <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Intervallo</span>
+ <h2>La bottega.</h2>
+ <p class="lead">Le dodici sul bancone, come una volta. Passaci sopra per sbirciare dentro.</p>
+ <div class="vetrina"><div class="prod" style="--c:#B3262A"><div class="ph"><img class="cl" src="img/latte/spezzatina.webp" alt="Latta Spezzatina" loading="lazy"><img class="op" src="img/aperte/spezzatina.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° I</span><h3>Spezzatina</h3><span class="g">liquirizia pura</span><button class="add" data-n="Spezzatina" data-img="img/latte/spezzatina.webp">Aggiungi</button></div></div><div class="prod" style="--c:#2B2622"><div class="ph"><img class="cl" src="img/latte/blacklabel.webp" alt="Latta Black Label" loading="lazy"><img class="op" src="img/aperte/blacklabel.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° II</span><h3>Black Label</h3><span class="g">la più elegante</span><button class="add" data-n="Black Label" data-img="img/latte/blacklabel.webp">Aggiungi</button></div></div><div class="prod" style="--c:#7FC0C3"><div class="ph"><img class="cl" src="img/latte/pura.webp" alt="Latta Garantita Pura" loading="lazy"><img class="op" src="img/aperte/pura.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° III</span><h3>Garantita Pura</h3><span class="g">Rossano · Calabria</span><button class="add" data-n="Garantita Pura" data-img="img/latte/pura.webp">Aggiungi</button></div></div><div class="prod" style="--c:#F0CF8E"><div class="ph"><img class="cl" src="img/latte/confettini.webp" alt="Latta Confettini" loading="lazy"><img class="op" src="img/aperte/confettini.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° IV</span><h3>Confettini</h3><span class="g">morbidi all'anice</span><button class="add" data-n="Confettini" data-img="img/latte/confettini.webp">Aggiungi</button></div></div><div class="prod" style="--c:#6A3F8F"><div class="ph"><img class="cl" src="img/latte/senatori.webp" alt="Latta Senatori" loading="lazy"><img class="op" src="img/aperte/senatori.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° V</span><h3>Senatori</h3><span class="g">alla violetta</span><button class="add" data-n="Senatori" data-img="img/latte/senatori.webp">Aggiungi</button></div></div><div class="prod" style="--c:#2F6F6F"><div class="ph"><img class="cl" src="img/latte/sassolini.webp" alt="Latta Sassolini" loading="lazy"><img class="op" src="img/aperte/sassolini.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° VI</span><h3>Sassolini</h3><span class="g">all'anice</span><button class="add" data-n="Sassolini" data-img="img/latte/sassolini.webp">Aggiungi</button></div></div><div class="prod" style="--c:#1F4FA0"><div class="ph"><img class="cl" src="img/latte/rombetti.webp" alt="Latta Rombetti" loading="lazy"><img class="op" src="img/aperte/rombetti.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° VII</span><h3>Rombetti</h3><span class="g">all'anice</span><button class="add" data-n="Rombetti" data-img="img/latte/rombetti.webp">Aggiungi</button></div></div><div class="prod" style="--c:#E8792B"><div class="ph"><img class="cl" src="img/latte/favette.webp" alt="Latta Favette" loading="lazy"><img class="op" src="img/aperte/favette.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° VIII</span><h3>Favette</h3><span class="g">alle clementine</span><button class="add" data-n="Favette" data-img="img/latte/favette.webp">Aggiungi</button></div></div><div class="prod" style="--c:#A82E2E"><div class="ph"><img class="cl" src="img/latte/purissima.webp" alt="Latta Garantita Purissima" loading="lazy"><img class="op" src="img/aperte/purissima.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° IX</span><h3>Garantita Purissima</h3><span class="g">liquirizia di Calabria</span><button class="add" data-n="Garantita Purissima" data-img="img/latte/purissima.webp">Aggiungi</button></div></div><div class="prod" style="--c:#BFDCCB"><div class="ph"><img class="cl" src="img/latte/bianconeri.webp" alt="Latta Bianconeri" loading="lazy"><img class="op" src="img/aperte/bianconeri.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° X</span><h3>Bianconeri</h3><span class="g">alla menta</span><button class="add" data-n="Bianconeri" data-img="img/latte/bianconeri.webp">Aggiungi</button></div></div><div class="prod" style="--c:#D9A93A"><div class="ph"><img class="cl" src="img/latte/spezzata_oro.webp" alt="Latta Spezzata" loading="lazy"><img class="op" src="img/aperte/spezzata_oro.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° XI</span><h3>Spezzata</h3><span class="g">gialla come il sole</span><button class="add" data-n="Spezzata" data-img="img/latte/spezzata_oro.webp">Aggiungi</button></div></div><div class="prod" style="--c:#1F5E44"><div class="ph"><img class="cl" src="img/latte/menta.webp" alt="Latta Menta" loading="lazy"><img class="op" src="img/aperte/menta.webp" alt="" loading="lazy"></div><div class="lb"><span class="no">N° XII</span><h3>Menta</h3><span class="g">liquirizia alla menta</span><button class="add" data-n="Menta" data-img="img/latte/menta.webp">Aggiungi</button></div></div></div>
+ <div class="regalo" id="regalo">
+  <div class="rprev" id="rprev"><img id="rgImg" src="img/aperte/spezzatina.webp" alt="Anteprima della latta regalo"><div class="rcard"><span>per te</span><p id="rgMsg">Una latta, mille storie.</p><small id="rgIn">Spezzatina</small></div></div>
+  <div class="rform">
+   <span class="kick">La latta regalo</span>
+   <h3>Componi<br><i>la tua.</i></h3>
+   <div class="rq">1 · Scegli la latta</div>
+   <div class="rtins"><button class="on" data-k="spezzatina" data-n="Spezzatina" style="--c:#B3262A" aria-label="Spezzatina"><img src="img/latte/spezzatina.webp" alt=""></button><button data-k="blacklabel" data-n="Black Label" style="--c:#2B2622" aria-label="Black Label"><img src="img/latte/blacklabel.webp" alt=""></button><button data-k="pura" data-n="Garantita Pura" style="--c:#7FC0C3" aria-label="Garantita Pura"><img src="img/latte/pura.webp" alt=""></button><button data-k="confettini" data-n="Confettini" style="--c:#F0CF8E" aria-label="Confettini"><img src="img/latte/confettini.webp" alt=""></button><button data-k="senatori" data-n="Senatori" style="--c:#6A3F8F" aria-label="Senatori"><img src="img/latte/senatori.webp" alt=""></button><button data-k="sassolini" data-n="Sassolini" style="--c:#2F6F6F" aria-label="Sassolini"><img src="img/latte/sassolini.webp" alt=""></button><button data-k="rombetti" data-n="Rombetti" style="--c:#1F4FA0" aria-label="Rombetti"><img src="img/latte/rombetti.webp" alt=""></button><button data-k="favette" data-n="Favette" style="--c:#E8792B" aria-label="Favette"><img src="img/latte/favette.webp" alt=""></button><button data-k="purissima" data-n="Garantita Purissima" style="--c:#A82E2E" aria-label="Garantita Purissima"><img src="img/latte/purissima.webp" alt=""></button><button data-k="bianconeri" data-n="Bianconeri" style="--c:#BFDCCB" aria-label="Bianconeri"><img src="img/latte/bianconeri.webp" alt=""></button><button data-k="spezzata_oro" data-n="Spezzata" style="--c:#D9A93A" aria-label="Spezzata"><img src="img/latte/spezzata_oro.webp" alt=""></button><button data-k="menta" data-n="Menta" style="--c:#1F5E44" aria-label="Menta"><img src="img/latte/menta.webp" alt=""></button></div>
+   <div class="rq">2 · Il biglietto</div>
+   <input id="rgTxt" maxlength="60" placeholder="Una latta, mille storie." aria-label="Testo del biglietto">
+   <button class="add gold" id="rgAdd">Mettila in borsa</button>
+  </div>
+ </div>
+ <p class="note">Negozio di concept: i pulsanti mostrano l'esperienza, nessun acquisto è reale.</p>
+</section>
+
+<!-- ATTO IV · il teatro -->
+<section class="teatro" id="teatro">
+ <span class="kick">Quarto atto</span>
+ <h2>Passa di mano<br><i>in mano.</i></h2>
+ <p class="lead">Da una cucina di Rossano nel 1952 fino a oggi. Quarantasei secondi: alza il volume.</p>
+ <div class="boccascena">
+  <div class="screen" id="screen"><video id="spot" src="video/spot-amarelli.mp4" poster="img/spot_locandina.jpg" preload="metadata" playsinline></video>
+   <div class="sip l"></div><div class="sip r"></div>
+   <button class="play" id="play" aria-label="Apri il sipario e guarda lo spot"><span>Apri il sipario</span></button>
+  </div>
+  <img class="arle2" src="img/arlecchino.webp" alt="">
+ </div>
+ <p class="note">Spot di concept, non commissionato da Amarelli. Immagini e voce realizzate con l'intelligenza artificiale.</p>
+</section>
+
+<!-- ATTO V · le cartoline -->
+<section class="tua" id="cartoline">
+ <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Quinto atto</span>
+ <h2>E la tua latta,<br><i>che storia ha?</i></h2>
+ <p class="lead">Dove la tenevi? Cosa ci nascondevi dentro, quando era vuota? Scrivilo su una cartolina.</p>
+ <div class="slots"><div class="card"><span class="stp">1731</span><span class="pm">Rossano</span><div class="q">Dove mi tenevi?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>Rossano · 19__</small></div><div class="card"><span class="stp">1919</span><span class="pm">Milano</span><div class="q">Cosa ci nascondevi?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>Milano · 19__</small></div><div class="card"><span class="stp">1978</span><span class="pm">New York</span><div class="q">Chi te l'ha regalata?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>New York · 19__</small></div></div>
+ <div class="tag">#LaMiaLatta</div>
+</section>
+
+<!-- CONGEDO -->
+<section class="congedo" id="congedo">
+ <img class="arle-bow" src="img/arlecchino.webp" alt="">
+ <div class="cg">
+  <div class="museo"><span class="kick">Il museo</span><h3>Vieni a trovarci<br><i>a Rossano.</i></h3><p>Il concio, gli attrezzi e le latte di ogni epoca, una vicino all'altra.</p>
+   <div class="grid"><button>Ven</button><button class="on">Sab</button><button>Dom</button><button>Lun</button><button>10:00</button><button class="on">11:30</button><button>15:00</button><button>17:00</button></div><button class="add" id="pren">Prenota la visita</button></div>
+  <div class="posta"><span class="kick">La posta della latta</span><h3>Una lettera<br><i>al mese.</i></h3><p>Storie dall'archivio e le latte nuove prima di tutti. Niente spam: siamo latte serie.</p>
+   <form id="nlf"><input type="email" required placeholder="la tua email" aria-label="Email"><button class="add">Iscrivimi</button></form>
+   <form id="ngf" class="ng"><input placeholder="Dove trovarci: città o CAP" aria-label="Città o CAP"><button class="add">Cerca</button></form></div>
+ </div>
+ <p class="sipario">— Sipario —</p>
+</section>
+
+<footer class="ft">
+ <div class="fcols">
+  <div class="fbrand"><img src="img/logo_bordeaux.png" alt="Amarelli"><p>Fabbrica di liquirizia<br>Rossano, Calabria · dal 1731</p></div>
+  <div><h4>Lo spettacolo</h4><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#fabbrica">La fabbrica</a><a href="#teatro">Il teatro</a></div>
+  <div><h4>La bottega</h4><a href="#bottega">Le dodici latte</a><a href="#regalo">Latta regalo</a><a href="#cartoline">#LaMiaLatta</a></div>
+  <div><h4>Servizio</h4><a href="#congedo">Museo</a><a href="#congedo">Newsletter e negozi</a></div>
+ </div>
+ <div class="fbase">Concept di redesign non ufficiale, realizzato a scopo creativo da c.lab studio come caso studio per la serie Rifatto. Non affiliato né commissionato da Amarelli. Marchi e nomi appartengono ai rispettivi proprietari. Illustrazioni, latte e prodotti sono di concept.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="cur" id="cur"></div>
+<script>
+const TINS=[{"k": "spezzatina", "n": "Spezzatina", "c": "#B3262A"}, {"k": "blacklabel", "n": "Black Label", "c": "#2B2622"}, {"k": "pura", "n": "Garantita Pura", "c": "#7FC0C3"}, {"k": "confettini", "n": "Confettini", "c": "#F0CF8E"}, {"k": "senatori", "n": "Senatori", "c": "#6A3F8F"}, {"k": "sassolini", "n": "Sassolini", "c": "#2F6F6F"}, {"k": "rombetti", "n": "Rombetti", "c": "#1F4FA0"}, {"k": "favette", "n": "Favette", "c": "#E8792B"}, {"k": "purissima", "n": "Garantita Purissima", "c": "#A82E2E"}, {"k": "bianconeri", "n": "Bianconeri", "c": "#BFDCCB"}, {"k": "spezzata_oro", "n": "Spezzata", "c": "#D9A93A"}, {"k": "menta", "n": "Menta", "c": "#1F5E44"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const toast=$('#toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
+let bagN=0;const bump=()=>{bagN++;const n=$('#bagn');n.textContent=bagN;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300)};
+const tossFrom=(host,el,n,spread)=>{if(RED)return;const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();for(let k=0;k<n;k++){const e=document.createElement('i');e.className='rb';
+  e.style.left=(r.left-h.left+r.width/2)+'px';e.style.top=(r.top-h.top+r.height*.4)+'px';
+  e.style.setProperty('--dx',(Math.random()*spread*2-spread)+'px');e.style.setProperty('--dy',(-50-Math.random()*90)+'px');e.style.setProperty('--rt',(Math.random()*360)+'deg');
+  host.appendChild(e);setTimeout(()=>e.remove(),950)}};
+
+// ---- prologo: lo spettacolo, poi i rombetti diventano le 12 latte ----
+(()=>{const m=$('#muro'),v=$('#hv'),w=$('#wall');let done=false;
+const reveal=()=>{if(done)return;done=true;m.classList.add('out');m.classList.remove('intro');try{v.pause()}catch(e){}
+  w.querySelectorAll('.tl').forEach((t,i)=>setTimeout(()=>tossFrom(m,t,4,60),270+i*110))};
+const play=()=>{done=false;m.classList.remove('out');m.classList.add('intro');w.querySelectorAll('.tl').forEach(t=>{t.style.animation='none';t.offsetWidth;t.style.animation=''});
+  v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(reveal)};
+RED?reveal():play();
+v.addEventListener('ended',reveal);v.addEventListener('error',reveal);$('#skip').onclick=reveal;
+$('#again').onclick=()=>{m.scrollIntoView({behavior:'smooth'});play()};
+// il muro: la latta toccata si apre e colora lo sfondo
+const now=$('#now');
+const set=t=>{w.querySelectorAll('.tl.on').forEach(x=>x!==t&&x.classList.remove('on'));
+  if(!t){m.style.removeProperty('--muro-bg');m.classList.remove('dark');m.style.removeProperty('--muro-ink');now.textContent='';return}
+  if(t.classList.contains('on'))return;
+  t.classList.add('on');const c=t.dataset.c,d=lum(c)<.18;m.style.setProperty('--muro-bg',c);m.classList.toggle('dark',d);m.style.setProperty('--muro-ink',d?'#F3EBDD':'#1A1513');
+  now.textContent='«Sono '+t.dataset.n+', '+t.dataset.d+'.»';tossFrom(m,t,7,80)};
+w.querySelectorAll('.tl').forEach(t=>{t.onmouseenter=()=>set(t);t.onfocus=()=>set(t);t.onclick=()=>set(t)});
+w.onmouseleave=()=>set(null);
+if(!RED)m.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();w.querySelectorAll('.tl').forEach(t=>{const b=t.getBoundingClientRect();
+  t.style.setProperty('--ry',((e.clientX-(b.left+b.width/2))/r.width*20)+'deg');t.style.setProperty('--rx',(-(e.clientY-(b.top+b.height/2))/r.height*16)+'deg')})});
+})();
+
+// ---- atto I: la compagnia — una latta per schermata, si apre a metà ----
+(()=>{const sec=$('#compagnia'),st=$('#cpStage'),acts=$$('.atto'),dots=$$('#cpDots button'),cnt=$('#cpCount');
+const R='I II III IV V VI VII VIII IX X XI XII'.split(' ');let cur=-1,opened=-1;
+const show=i=>{if(i===cur)return;cur=i;acts.forEach((a,j)=>a.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+  const a=acts[i];st.style.setProperty('--cp',a.dataset.c);st.style.setProperty('--cpi',a.dataset.dark==='1'?'#F3EBDD':'#1A1513');cnt.textContent=R[i]+' / XII'};
+const tick=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight,len=sec.offsetHeight-vh;
+  const p=Math.min(Math.max(-r.top/len,0),.9999),f=p*12,i=Math.floor(f),loc=f-i;show(i);
+  const op=loc>.3||RED;const a=acts[i];
+  if(op&&!a.classList.contains('open')){a.classList.add('open');if(opened!==i){opened=i;const im=a.querySelector('.at-im');tossFrom(st,im,9,140)}}
+  if(!op&&a.classList.contains('open'))a.classList.remove('open');
+  acts.forEach((x,j)=>{if(j!==i)x.classList.remove('open')})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+dots.forEach((d,j)=>d.onclick=()=>{const vh=innerHeight,len=sec.offsetHeight-vh;scrollTo({top:sec.offsetTop+len*((j+.45)/12),behavior:'smooth'})});
+})();
+
+// ---- atto II: la storia scorre in orizzontale ----
+(()=>{const sec=$('#storia'),track=$('#stTrack');
+const size=()=>{const extra=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=(innerHeight+extra)+'px';return extra};let ex=size();
+const tick=()=>{const r=sec.getBoundingClientRect(),len=sec.offsetHeight-innerHeight;const p=len>0?Math.min(Math.max(-r.top/len,0),1):0;track.style.transform=`translateX(${-p*ex}px)`};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{ex=size();tick()});addEventListener('load',()=>{ex=size();tick()});tick();
+})();
+
+// ---- borsa: la latta vola nella borsa ----
+$$('.add[data-img]').forEach(b=>b.onclick=()=>{const src=b.closest('.atto,.prod').querySelector('img.cl'),r=src.getBoundingClientRect(),t=$('#bag').getBoundingClientRect();
+ const f=document.createElement('img');f.src=b.dataset.img;f.className='fly';Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(f);
+ f.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${t.left+t.width/2-r.left-r.width/2}px,${t.top+t.height/2-r.top-r.height/2}px) scale(.05) rotate(-30deg)`,opacity:.6}],{duration:900,easing:'cubic-bezier(.6,-0.2,.3,1)'}).onfinish=()=>{f.remove();bump()};
+ say(`${b.dataset.n} è in borsa.`)});
+$('#bag').onclick=()=>$('#bottega').scrollIntoView({behavior:'smooth'});
+
+// ---- latta regalo ----
+(()=>{let rgTin='Spezzatina';const im=$('#rgImg'),pv=$('#rprev');pv.style.setProperty('--rc',TINS[0].c);
+$$('.rtins button').forEach(b=>b.onclick=()=>{$$('.rtins button').forEach(x=>x.classList.remove('on'));b.classList.add('on');rgTin=b.dataset.n;
+  const t=TINS.find(x=>x.k===b.dataset.k);pv.style.setProperty('--rc',t.c);im.style.opacity=0;setTimeout(()=>{im.src='img/aperte/'+t.k+'.webp';im.style.opacity=1},200);$('#rgIn').textContent=t.n});
+$('#rgTxt').oninput=e=>$('#rgMsg').textContent=e.target.value||'Una latta, mille storie.';
+$('#rgAdd').onclick=()=>{bump();say(`Latta regalo (${rgTin}) è in borsa.`)};
+})();
+
+// ---- teatro: si apre il sipario ----
+(()=>{const s=$('#screen'),v=$('#spot');$('#play').onclick=()=>{s.classList.add('on');setTimeout(()=>{v.controls=true;v.currentTime=0;v.play().catch(()=>{})},RED?0:900)};
+v.addEventListener('ended',()=>{s.classList.remove('on');v.controls=false})})();
+
+// ---- cartoline ----
+$$('.card').forEach(c=>{const l=c.querySelector('.ln'),s=c.querySelector('.snd');
+ c.onclick=e=>{if(!e.target.closest('.snd')&&!c.classList.contains('sent'))l.focus()};
+ s.onclick=e=>{e.stopPropagation();if(c.classList.contains('sent'))return;if(!l.textContent.trim()){l.focus();return}
+  c.classList.add('sent');l.contentEditable='false';s.textContent='Imbucata';say('Cartolina imbucata. #LaMiaLatta')}});
+
+// ---- congedo ----
+$$('.grid button').forEach(b=>b.onclick=()=>{const g=[...b.parentNode.children],i=g.indexOf(b),row=i<4?g.slice(0,4):g.slice(4);row.forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+$('#pren').onclick=()=>say('Visita prenotata. (Nel concept non parte nessuna prenotazione.)');
+$('#nlf').onsubmit=e=>{e.preventDefault();say('Iscritto. (Nel concept non parte nessuna email.)');e.target.reset()};
+$('#ngf').onsubmit=e=>{e.preventDefault();say('Nel concept la ricerca negozi non è collegata.')};
+
+// ---- cursore a rombetto ----
+(()=>{const c=$('#cur');if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+addEventListener('mousemove',e=>{c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+$$('a,button,.tl,.prod').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('mid'));el.addEventListener('pointerleave',()=>c.classList.remove('mid'))})})();
+
+</script>
+</body>
+</html>

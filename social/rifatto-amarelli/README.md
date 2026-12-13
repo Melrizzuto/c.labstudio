@@ -26,3 +26,9 @@ Concept non ufficiale, non affiliato né commissionato da Amarelli.
 ## Costi del progetto (11–13 dicembre 2026)
 
 Higgsfield 43,85 € · Kling AI 10 € · ElevenLabs circa 1 € · Blender e Hyperframe gratis · più l'abbonamento Claude Max.
+
+## Aggiornamento 13 dicembre — il teatro delle latte
+- `sito/` — il sito ricostruito da zero (apri `sito/index.html`): prologo con lo spettacolo di Arlecchino, la compagnia delle 12 latte che si aprono, la storia in sei quadri, la fabbrica, la bottega, il teatro con il sipario, le cartoline, il congedo. Lo spot (`spot/`) non è copiato qui per peso.
+- `hero/` — film dell'hero (hero.mp4) e le due clip Kling di partenza.
+- `latte-aperte/` — le 12 latte aperte scontornate (ElevenLabs Seedream 5.5, 106 crediti l'una).
+- Crediti ElevenLabs per pre-produzione, keyframe e clip dell'hero: circa 6.050; latte aperte: 1.272.
