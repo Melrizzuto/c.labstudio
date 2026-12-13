@@ -44,19 +44,16 @@ VIZ = np.where(db > -9, 2, np.where(db > -18, 1, 0)); VIZ[(VIZ == 2) & (np.arang
 # ---------------- il palco: fondo verde, portatile, camera ----------------
 BG = np.zeros((H, W, 3), np.uint8); BG[:] = VERDE[::-1]
 grain = cv2.resize(P.carta, (W, H)).astype(np.int16); BG = np.clip(BG.astype(np.int16) + (grain - grain.mean()) * 0.35, 0, 255).astype(np.uint8)
-SW, SH_ = Q.WW, Q.WH; BZ = 34
-LW, LH = SW + 2 * BZ, SH_ + 2 * BZ + 60
-LAP = np.zeros((LH, LW, 4), np.uint8)
-cv2.rectangle(LAP, (0, 0), (LW - 1, SH_ + 2 * BZ), (28, 24, 22, 255), -1)
-cv2.rectangle(LAP, (BZ - 3, BZ - 3), (BZ + SW + 2, BZ + SH_ + 2), (12, 10, 10, 255), -1)
-base = np.int32([[-60, SH_ + 2 * BZ], [LW + 60, SH_ + 2 * BZ], [LW + 20, LH - 1], [-20, LH - 1]])
-LAPW = LW + 120; LAP2 = np.zeros((LH, LAPW, 4), np.uint8); LAP2[:, 60:60 + LW] = LAP
-cv2.fillPoly(LAP2, [base + [60, 0]], (190, 186, 180, 255), cv2.LINE_AA)
-cv2.line(LAP2, (60 + LW // 2 - 110, SH_ + 2 * BZ + 8), (60 + LW // 2 + 110, SH_ + 2 * BZ + 8), (150, 146, 140, 255), 6, cv2.LINE_AA)
-LAP = LAP2; LW = LAPW; SX0, SY0 = 60 + BZ, BZ
-SHADOW = np.zeros((LH + 200, LW + 200, 4), np.uint8); cv2.rectangle(SHADOW, (130, 160), (LW + 70, LH + 120), (20, 30, 25, 140), -1)
+SW, SH_ = Q.WW, Q.WH
+# mockup vero: MacBook Pro 14" argento (html5-device-mockups, licenza MIT), schermo trasparente
+_mb = cv2.imread('/home/claude/amarelli/ep/mockup_macbook14.png', cv2.IMREAD_UNCHANGED)
+_k = SW / (1790 - 209 + 1)
+MOCK = cv2.resize(_mb, (int(_mb.shape[1] * _k), int(_mb.shape[0] * _k)), interpolation=cv2.INTER_AREA)
+LH, LW = MOCK.shape[:2]
+SCR = (int(209 * _k), int(34 * _k), int(1790 * _k), int(1058 * _k))          # x0, y0, x1, y1 dello schermo
+SX0 = SCR[0]; SY0 = SCR[1] + ((SCR[3] - SCR[1]) - SH_) // 2
+SHADOW = np.zeros((LH + 200, LW + 200, 4), np.uint8); cv2.rectangle(SHADOW, (150, 180), (LW + 50, LH + 140), (20, 30, 25, 130), -1)
 SHADOW = cv2.GaussianBlur(SHADOW, (0, 0), 40)
-
 def cam_h(s, fx, fy, yaw, pitch, cy):
     """omografia dal portatile al fotogramma: rotazione 3D (gradi), scala, punto a fuoco (fx, fy nello schermo, 0..1) portato in (W/2, cy)"""
     f = 2600.0; cxl, cyl = LW / 2, LH / 2
@@ -81,7 +78,11 @@ def stage(win, cam):
     Hm = cam_h(s, fx, fy, yaw, pitch, cy)
     T = np.float64([[1, 0, -100], [0, 1, -100], [0, 0, 1]])
     over(fr, SHADOW, Hm @ T, None)
-    lap = LAP.copy(); lap[SY0:SY0 + SH_, SX0:SX0 + SW, :3] = win; lap[SY0:SY0 + SH_, SX0:SX0 + SW, 3] = 255
+    lap = np.zeros((LH, LW, 4), np.uint8); lap[SCR[1]:SCR[3], SCR[0]:SCR[2], 3] = 255
+    wsc = cv2.resize(win, (SCR[2] - SCR[0], SH_)) if win.shape[1] != SCR[2] - SCR[0] else win
+    lap[SY0:SY0 + SH_, SCR[0]:SCR[0] + wsc.shape[1], :3] = wsc
+    a_ = MOCK[..., 3:4].astype(np.float32) / 255; lap[..., :3] = (lap[..., :3] * (1 - a_) + MOCK[..., :3] * a_).astype(np.uint8)
+    lap[..., 3] = np.maximum(lap[..., 3], MOCK[..., 3])
     over(fr, lap, Hm, None); return fr
 def camlerp(a, b, q): return tuple(lerp(x, y, q) for x, y in zip(a, b))
 WIDE = (1.0, 0.5, 0.5, -9, 4, 860)
