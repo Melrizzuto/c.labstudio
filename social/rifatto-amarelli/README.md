@@ -29,6 +29,8 @@ Higgsfield 43,85 € · Kling AI 10 € · ElevenLabs circa 1 € · Blender e H
 
 ## Aggiornamento 13 dicembre — il teatro delle latte
 - `sito/` — il sito ricostruito da zero (apri `sito/index.html`): prologo con lo spettacolo di Arlecchino, la compagnia delle 12 latte che si aprono, la storia in sei quadri, la fabbrica, la bottega, il teatro con il sipario, le cartoline, il congedo. Lo spot (`spot/`) non è copiato qui per peso.
-- `hero/` — film dell'hero (hero.mp4) e le due clip Kling di partenza.
+- `hero/` — film dell'hero (hero.mp4) e le clip Kling di partenza. La clip 1 è stata rifatta (v2: prima si apre il coperchio, poi escono le liquirizie, 1.060 crediti); il nome «Arlecchino» sull'interno del coperchio è ritoccato in post-produzione (`ritocco-nome/`).
+- `video/` — puntata YouTube 16:9 e reel 9:16 (senza budget, solo strumenti), script di montaggio in `video/montaggio/`.
+- `Rifatto_ep04_Amarelli_Muse.md` — scheda di pubblicazione per Muse (Reel sabato 19 dicembre, 13:00) con caption, hashtag, YouTube e note sull'etichetta IA.
 - `latte-aperte/` — le 12 latte aperte scontornate (ElevenLabs Seedream 5.5, 106 crediti l'una).
 - Crediti ElevenLabs per pre-produzione, keyframe e clip dell'hero: circa 6.050; latte aperte: 1.272.
