@@ -108,7 +108,7 @@ P0[SI] = F0 + S_LINE
 P0[SI + 1] = F0 + S_DUR + 0.5
 for i in range(SI + 1, NL - 1):
     P0[i + 1] = P0[i] + LEN[i] + (0.35 if i == SI + 1 else 0.7)
-TOTAL = P0[NL - 1] + LEN[NL - 1] + 3.8                # Calì salta sulla testa di Mel e fa le fusa
+TOTAL = P0[NL - 1] + LEN[NL - 1] + 4.4                # Calì salta sulla testa di Mel e fa le fusa
 N = int(TOTAL * FPS)
 END = lambda i: P0[i] + LEN[i]
 L0 = lambda i: P0[i] - 0.15
@@ -501,13 +501,48 @@ def cali_on(fr, t, t0, hx, hy, size, fx):
     ww, hh = max(2, int(w * sx)), max(2, int(h * sy))
     im = cv2.resize(CALI_IM, (ww, hh), interpolation=cv2.INTER_AREA)
     P.paste_rgba(fr, im, int(x - ww / 2), int(y - hh))
+HUG_IM = None; STAMP_IM = None
+def _stamp():
+    """timbro «APPROVED by Calì» con la zampetta (l'identità c.lab)"""
+    from PIL import Image, ImageDraw, ImageFont
+    col = (30, 150, 80, 255); w, h = 640, 260
+    im = Image.new('RGBA', (w + 80, h + 80), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((40, 40, 40 + w, 40 + h), 28, fill=(255, 248, 234, 235), outline=col, width=12)
+    fb = ImageFont.truetype('/mnt/skills/examples/canvas-design/canvas-fonts/Outfit-Bold.ttf', 100)
+    fr_ = ImageFont.truetype('/mnt/skills/examples/canvas-design/canvas-fonts/Outfit-Bold.ttf', 50)
+    d.text((40 + w // 2, 40 + 92), 'APPROVED', font=fb, fill=col, anchor='mm')
+    d.text((40 + w // 2 - 40, 40 + 190), 'by Calì', font=fr_, fill=col, anchor='mm')
+    px, py = 40 + w // 2 + 120, 40 + 186                                       # la zampetta
+    d.ellipse((px - 22, py - 10, px + 22, py + 26), fill=col)
+    for dx, dy in ((-26, -22), (-9, -36), (9, -36), (26, -22)): d.ellipse((px + dx - 9, py + dy - 11, px + dx + 9, py + dy + 11), fill=col)
+    im = im.rotate(10, resample=Image.BICUBIC, expand=True)
+    a = np.array(im); return np.dstack([a[..., [2, 1, 0]], a[..., 3]])
+def hug_end(fr, t, t0, cx, feet, width, stamp_xy, stamp_w):
+    """finale c.lab: Mel abbraccia Calì con i cuoricini, poi il timbro «APPROVED by Calì» e le fusa"""
+    global HUG_IM, STAMP_IM
+    if t < t0: return
+    if HUG_IM is None:
+        c = cv2.imread('/home/claude/repos/c.labstudio/social/cali-e-mel/ep02-la-priorita/assets/abbraccio.png', cv2.IMREAD_UNCHANGED)
+        ys, xs = np.nonzero(c[..., 3] > 40); HUG_IM = c[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; STAMP_IM = _stamp()
+    k = t - t0; sc = 0.86 + 0.14 * ease(cl(k / 0.3)) + 0.012 * np.sin(k * 3.0)
+    w = int(width * sc); h = int(HUG_IM.shape[0] * w / HUG_IM.shape[1])
+    P.paste_rgba(fr, cv2.resize(HUG_IM, (w, h), interpolation=cv2.INTER_AREA), int(cx - w / 2), int(feet - h), ease(cl(k / 0.2)))
+    ks = k - 0.7
+    if ks > 0:
+        z = 1 + 0.5 * (1 - ease(cl(ks / 0.18))); sw = int(stamp_w * z); sh = int(STAMP_IM.shape[0] * sw / STAMP_IM.shape[1])
+        P.paste_rgba(fr, cv2.resize(STAMP_IM, (sw, sh), interpolation=cv2.INTER_AREA), int(stamp_xy[0] - sw / 2), int(stamp_xy[1] - sh / 2), cl(ks / 0.08))
 def cali(fr, t):
+    cx = (WX + WW + W) / 2; hw = int(min(P.MW * 1.25, 2 * (W - cx) - 30))
+    hug_end(fr, t, CALI_T0, cx, P.FEET, hw, (cx - hw * 0.28, P.FEET - 110), 340)
+def _cali_vecchio(fr, t):
     cali_on(fr, t, CALI_T0, P.MX + P.MW / 2 + 6, P.FEET - P.MH + 120, int(P.MW * 0.56), W + 200)
 def frame_ep(t, f, win, pill=None, subs=True):
     fr = P.frame_base.copy(); fr[WY:WY + WH, WX:WX + WW] = win
     if pill: P.paste_rgba(fr, PILLS[pill], WX + 24, WY + WH - 64)
     P.paste_rgba(fr, P.CONC, WX + WW - P.CONC.shape[1] - 20, WY + 22)
-    chapters(fr, t); mel(fr, f); cali(fr, t)
+    chapters(fr, t)
+    if t < CALI_T0: mel(fr, f)
+    cali(fr, t)
     if subs:
         for a, b, rows in SUBS:
             if a <= t < b: P.paste_rgba(fr, P.sub_img(rows), 0, WY + WH + 14); break
@@ -591,7 +626,7 @@ def events():
     ev += [(F0, 'wh1'), (F0 + CLICK / FPS, 'tap'), (F0 + CLICK / FPS + 0.1, 'paper'), (BVE, 'wh2')]
     d = LEN[SI + 1] - LB
     for r in range(len(TOOLS)): ev.append((P0[SI + 1] + LB - 0.3 + d * r / (len(TOOLS) * 1.15) + 0.05, 'pop'))
-    ev += [(P0[SI + 2] - 0.1, 'thump'), (P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop'), (CALI_T0, 'wh1'), (CALI_T0 + CALI_JUMP, 'tap'), (CALI_T0 + CALI_JUMP + 0.05, 'purr')]
+    ev += [(P0[SI + 2] - 0.1, 'thump'), (P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop'), (CALI_T0, 'wh1'), (CALI_T0 + 0.7, 'thump'), (CALI_T0 + 0.75, 'purr')]
     return ev
 
 if __name__ == '__main__':
