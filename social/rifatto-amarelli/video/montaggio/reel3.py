@@ -14,10 +14,7 @@ YT = 'yt'
 ORDER = [1, 0, 3, 4, 10, 11, 13, 14, 20, 23, YT]
 GAPX = {4: 0.4, 13: 1.4, 23: 0.3}
 SPOT_R = 6.0                                   # secondi di spot dentro il sito
-a2, b2 = Q.VS2[19]; _y = Q.V2[int(a2 * SR):int(b2 * SR)]          # «Il video intero, [con budget e strumenti,] è su YouTube.»
-_A, _B = _y[:int(1.10 * SR)].copy(), _y[int(2.74 * SR):].copy(); _f = int(0.03 * SR)
-_A[-_f:] *= np.linspace(1, 0, _f); _B[:_f] *= np.linspace(0, 1, _f)
-YTA = np.concatenate([_A, np.zeros(int(0.14 * SR), np.float32), _B]); YTL = 'Il video intero è su YouTube.'
+YTA = Q.v4(2); YTL = Q.L4[2]                       # «Il video intero, con tutti gli strumenti che ho usato, è su YouTube.»
 def LEN(i): return len(YTA) / SR if i == YT else Q.LEN[i]
 def TEXT(i): return YTL if i == YT else Q.LINES[i]
 T = {}; t = 0.3

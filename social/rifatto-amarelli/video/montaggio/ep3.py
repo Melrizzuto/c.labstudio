@@ -21,7 +21,11 @@ def lerp(a, b, t): return a + (b - a) * t
 def loadw(p):
     b = sp.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     return np.frombuffer(b, np.float32)
-V2, V3 = loadw(E + 'voice2.wav'), loadw(E + 'voice3.wav')
+V2, V3, V4 = loadw(E + 'voice2.wav'), loadw(E + 'voice3.wav'), loadw(E + 'voice4.wav')
+# voice4: [promessa all'inizio, 'come promesso' prima degli strumenti, rimando a YouTube del reel]
+VS4 = [[0.0, 4.73], [5.09, 8.91], [9.25, 13.66]]
+L4 = ['Gli strumenti che ho usato ve li dico alla fine. Quindi restate fino in fondo.', 'E adesso, come promesso, vi dico gli strumenti che ho usato.', 'Il video intero, con tutti gli strumenti che ho usato, è su YouTube.']
+def v4(j): a, b = VS4[j]; return V4[int(a * SR):int(b * SR)]
 VS2 = json.load(open(E + 'vseg2.json')); L2 = json.load(open(E + 'lines2.json'))
 VS3 = [[0.0, 11.3445], [13.0337, 16.8926], [18.5192, 28.456], [30.1012, 35.5357], [37.1542, 45.4245], [47.0348, 51.2808],
        [52.9063, 57.4248], [59.0152, 62.4068], [64.0349, 69.9051], [71.5072, 83.75]]
@@ -40,15 +44,21 @@ ORD = [('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 7), ('2
        ('3', 4), ('3', 5), ('3', 6), ('3', 7), ('3', 8), ('2', 13), ('2', 14),
        ('2', 15), ('3', 9), ('2', 17), ('2', 18)]
 NL = len(ORD)
-SKIP_L = {2, 22}                                   # niente budget: tolte la promessa e la cifra
+SKIP_L = {22}                                   # niente budget: tolte la promessa e la cifra
 def seg(i):
     s, j = ORD[i]
     if i in SKIP_L: return np.zeros(0, np.float32), ''
+    if i == 2: return v4(0), L4[0]
+    if i == 21:                                    # «come promesso» + gli strumenti, una frase sola
+        a, t = seg_raw(21); return np.concatenate([v4(1), np.zeros(int(0.4 * SR), np.float32), a]), L4[1] + ' ' + t
+    return seg_raw(i)
+def seg_raw(i):
+    s, j = ORD[i]
     if s == '2': a, b = VS2[j]; return V2[int(a * SR):int(b * SR)], L2[j]
     a, b = VS3[j]; return V3[int(a * SR):int(b * SR)], L3[j]
 LEN = [len(seg(i)[0]) / SR for i in range(NL)]
 LINES = [seg(i)[1] for i in range(NL)]
-GAP = {0: 0.25, 1: 0.6, 2: 0.0, 3: 0.5, 4: 0.6, 5: 1.9, 6: 1.7, 7: 3.0, 8: 1.3,
+GAP = {0: 0.25, 1: 0.6, 2: 0.55, 3: 0.5, 4: 0.6, 5: 1.9, 6: 1.7, 7: 3.0, 8: 1.3,
        9: 0.9, 10: 0.7, 11: 0.8, 12: 1.4, 13: 2.6, 14: 0.8, 15: 0.3, 16: 0.9, 17: 2.6, 18: 0.9, 19: 0.8}
 COLD = 8.0
 SI = 20                                            # «E ho fatto anche lo spot.»
@@ -206,7 +216,7 @@ def budget(k1, k2):
     return out
 def teaser(k):
     out = np.full((WH, WW, 3), LIQ[::-1], np.uint8)
-    t = P.text_rgba([('€ ? · strumenti ?', P.BOD(110), CREAM, WW // 2, 300, 'mm'), ('ve lo dico alla fine', P.BODI(56), VERDE, WW // 2, 430, 'mm')], WW, WH)
+    t = P.text_rgba([('strumenti?', P.BOD(110), CREAM, WW // 2, 300, 'mm'), ('ve li dico alla fine', P.BODI(56), VERDE, WW // 2, 430, 'mm')], WW, WH)
     P.paste_rgba(out, t, 0, int(-24 * (1 - ease(cl(k * 4)))), ease(cl(k * 4))); return out
 
 def museo_exit(k):
@@ -380,7 +390,8 @@ def s19(k, t):
     return split(page('home', 0, 1.0), seq_frac('n_reveal', 1, 1, 1), 1 - p if k > 0.02 else 1.0)
 scene(L0(19), F0, s19)
 # F0 .. F0+S_DUR: il teatro (disegnato a parte)
-scene(P0[SI + 1] - 0.15, P0[SI + 2] - 0.15, lambda k, t: budget(cl(k * 1.05), 0))
+LB = len(v4(1)) / SR + 0.4
+scene(P0[SI + 1] - 0.15, P0[SI + 2] - 0.15, lambda k, t: budget(cl((t - P0[SI + 1] - LB + 0.3) / (LEN[SI + 1] - LB)), 0))
 scene(P0[SI + 2] - 0.15, P0[SI + 3] - 0.15, lambda k, t: budget(1, k))
 scene(P0[SI + 3] - 0.15, TOTAL, lambda k, t: card('E voi?', 'scrivetemelo nei commenti', LIQ, CREAM, k))
 
@@ -497,8 +508,8 @@ def events():
     ev += [(L0(10), 'wh1'), (L0(11), 'wh1'), (L0(12), 'wh1'), (M12, 'riser'), (L0(13), 'thump')]
     ev += [(H13, 'wh2'), (L0(14), 'wh1'), (L0(15), 'wh1'), (L0(17), 'wh1'), (L0(18), 'wh1'), (L0(19), 'wh2')]
     ev += [(F0, 'wh1'), (F0 + CLICK / FPS, 'tap'), (F0 + CLICK / FPS + 0.1, 'paper')]
-    d = P0[SI + 2] - P0[SI + 1]
-    for r in range(len(TOOLS)): ev.append((P0[SI + 1] - 0.15 + d * r / (len(TOOLS) * 1.15) / 1.05 + 0.05, 'pop'))
+    d = LEN[SI + 1] - LB
+    for r in range(len(TOOLS)): ev.append((P0[SI + 1] + LB - 0.3 + d * r / (len(TOOLS) * 1.15) + 0.05, 'pop'))
     ev += [(P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop')]
     return ev
 
