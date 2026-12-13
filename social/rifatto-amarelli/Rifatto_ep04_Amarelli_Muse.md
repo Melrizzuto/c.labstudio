@@ -3,7 +3,7 @@
 - **Account:** @c.labstudio.milano (Instagram). Mai @melnovecento90due.
 - **Protagonisti:** Mel (voce e personaggio) e il progetto Amarelli «Il teatro delle latte».
 - **Formato:** Reel Rifatto del sabato, collegato alla puntata intera su YouTube.
-- **Uscita:** sabato 19 dicembre 2026, ore 13:00.
+- **Uscita:** domenica 13 dicembre 2026, subito (pubblicazione straordinaria, fuori dal sabato).
 
 ## Appuntamento fisso
 
@@ -14,14 +14,14 @@
 
 | Data | Ora | Formato | Tema | Stato |
 | --- | --- | --- | --- | --- |
-| sab 19 dic 2026 | 13:00 | Reel Rifatto (9:16) | ep.04 Amarelli, il teatro delle latte | bozza caption |
-| sab 19 dic 2026 | prima delle 13:00 | Video YouTube (16:9) | ep.04 Amarelli, puntata intera | pubblicazione a cura di Mel |
+| dom 13 dic 2026 | subito, dopo YouTube | Reel Rifatto (9:16) | ep.04 Amarelli, il teatro delle latte | bozza caption |
+| dom 13 dic 2026 | subito, per primo | Video YouTube (16:9) | ep.04 Amarelli, puntata intera | pubblicazione a cura di Mel |
 
 ---
 
-### Settimana del 14 dicembre — 20 dicembre 2026
+### Settimana del 7 dicembre — 13 dicembre 2026
 
-#### Sabato 19 dicembre · 13:00 · Reel Rifatto
+#### Domenica 13 dicembre · subito · Reel Rifatto
 
 **Titolo / tema:** Rifatto ep.04 · Amarelli. Il sito della liquirizia di Rossano ripensato intorno alle sue latte: brand book, dodici latte, Arlecchino come protagonista e uno spot che si apre dietro il sipario.
 
