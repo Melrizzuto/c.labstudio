@@ -33,7 +33,8 @@ CSS_EXTRA = '''
 #yt small{display:block;margin-top:6px;font-size:18px;opacity:.85}
 #series{position:absolute;left:60px;top:58px;font:900 52px/1 "Outfit",sans-serif;letter-spacing:-.03em;z-index:40}
 #series small{display:block;margin-top:6px;font:700 22px/1 "Space Mono",monospace;letter-spacing:.04em}
-#sub{position:absolute;left:70px;right:70px;top:1560px;text-align:center;z-index:30}
+#sub{position:absolute;left:50px;right:370px;top:1560px;text-align:left;z-index:30}
+#q{position:absolute;font:900 170px/1 "Outfit",sans-serif;color:var(--red);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;z-index:26}
 #sub span{display:inline;padding:6px 16px;line-height:1.55;background:var(--ink);color:#fff8ea;font:800 50px/1.55 "Figtree",sans-serif;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:12px}
 #conc{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:700 20px/1 "Space Mono",monospace;color:rgba(22,19,15,.65);z-index:40}
 #mel{position:absolute;width:300px;height:600px;z-index:20}
@@ -62,6 +63,7 @@ BODY = '''
   <div class="stamp" id="stamp">Approved<small>by Calì 🐾</small></div>
 </div>
 <div id="mel"><img id="melimg" src="assets/mel_v0.png"></div>
+<div id="q">?</div>
 <div id="series">Rifatto.<small>EP.04 · AMARELLI</small></div>
 <div id="yt">▶ puntata intera su YouTube<small>strumenti e tempo nel video intero</small></div>
 <div id="sub"></div>
@@ -82,6 +84,7 @@ window.S = (st) => {
   show('endep', !!st.endep, st.endA); if (st.endep) { $('endep').innerHTML = st.endep; $('endep').style.cssText += ';position:absolute;left:94px;top:780px;font:700 32px/1.45 "Space Mono",monospace;color:#ffc21a'; }
   show('hug', !!st.hug, st.hugA, `scale(${st.hugS ?? 1})`); show('stamp', !!st.stamp, st.stampA, `rotate(-11deg) scale(${st.stampS ?? 1})`);
   show('mel', !!st.mel, 1); if (st.mel) { $('melimg').src = st.mel; $('mel').style.left = st.melX + 'px'; $('mel').style.top = st.melY + 'px'; $('mel').style.width = st.melW + 'px'; $('mel').style.height = st.melH + 'px'; }
+  show('q', !!st.q, st.qA, `rotate(14deg) scale(${st.qS ?? 1})`); if (st.q) { $('q').style.left = st.qX + 'px'; $('q').style.top = st.qY + 'px'; }
   show('yt', !!st.yt, st.ytA); show('series', !!st.series); show('conc', !!st.conc);
   $('sub').innerHTML = st.sub ? '<span>' + st.sub + '</span>' : '';
   const imgs = [...document.images].filter(i => i.offsetParent !== null);
@@ -105,7 +108,7 @@ def sub_at(t):
     for t0, a, text in VO:
         ln = len(a) / Q.SR if hasattr(Q, 'SR') else len(a) / 48000
         if t0 <= t < t0 + ln + 0.15:
-            rows = P.wrap(text, B.SUBF, 900); ch = [rows[k:k + 2] for k in range(0, len(rows), 2)]
+            rows = P.wrap(text, B.SUBF, 640); ch = [rows[k:k + 2] for k in range(0, len(rows), 2)]
             L = sum(len(' '.join(c)) for c in ch); tt = t0
             for c in ch:
                 dt = ln * len(' '.join(c)) / max(1, L)
@@ -114,6 +117,18 @@ def sub_at(t):
     return ''
 
 TAGS = {k: v for k, v in B.LABS.items()}
+sys.path.insert(0, '/home/claude/amarelli/mel'); import rig
+_env = np.clip((20 * np.log10(np.array([np.sqrt((vt[f * 2000:(f + 1) * 2000] ** 2).mean() + 1e-12) for f in range(N)]) + 1e-9) + 42) / 30, 0, 1)
+_pt = [g[0] + ta for g in SEG if g[4] == 'PRIMA' for (ta, kd, tx, ok) in B.LABS.get(g[3], []) if not ok]
+PERP = rig.perp_env(_pt, N)
+POSE = rig.pose_track(rig.lipsync(vt[:int(TOTAL * 48000)], 48000, N, tag='reel'), _env, PERP)
+os.makedirs(D + 'mf', exist_ok=True)
+def MP(f, h):
+    m, hd, br, sw, nd = POSE[min(f, N - 1)]
+    im = rig.mel_frame(m, hd, br, sw, nd, h=int(h)); p = f'{D}mf/{f % 8}_{int(h)}.png'; cv2.imwrite(p, im); return f'mf/{f % 8}_{int(h)}.png?{f}'
+def QM(st, f):
+    p = PERP[min(f, N - 1)]
+    if p > 0.02 and st.get('mel'): st.update(q=True, qA=min(1, p * 2), qS=0.6 + 0.4 * p, qX=st['melX'] + st['melW'] * 0.72, qY=st['melY'] - 60)
 WARR = {}
 def win_img(t, f):
     w, cam = B.screen(t)
@@ -130,18 +145,18 @@ def state(f):
         h = Q.hero(r * FPS / (len(Q.hero_frames()) - 1)); p = f'{D}wf/{f % 8}.jpg'; cv2.imwrite(p, cv2.resize(h, (966, 543), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 90])
         a, s = pop(r - 0.1, 0.45)
         st.update(win=f'wf/{f % 8}.jpg?{f}', bar='amarelli · lo spettacolo', winS=s, winY=lerp(60, 0, ease(cl(r / 0.5))), winR=-1.5)
-        st.update(mel=f'assets/mel_v{v}.png', melX=700, melY=1080, melW=330, melH=660)
+        st.update(mel=MP(f, 660), melX=700, melY=1080, melW=330, melH=660)
         return st
     if ref == 'ciao':
-        st.update(world='react', face=f'assets/mel_v{v}.png', band='Ciao, sono Mel.<br>Questo è <em>Rifatto.</em>', bandA=ease(cl(r * 4)), bandY=lerp(40, 0, ease(cl(r * 4))), sub='')
+        st.update(world='react', face=MP(f, 1400), band='Ciao, sono Mel.<br>Questo è <em>Rifatto.</em>', bandA=ease(cl(r * 4)), bandY=lerp(40, 0, ease(cl(r * 4))), sub='')
         return st
     if ref == 'voi':
         a, s = pop(r - 0.2, 0.4)
-        st.update(world='react', face=f'assets/mel_v{v}.png', band='E voi cosa ne pensate?<br>Vale la pena farlo vedere <em>ad Amarelli?</em><small>👍 lasciate un like · 💬 scrivetelo nei commenti</small>', bandA=a, bandY=lerp(40, 0, ease(cl(r * 3))), sub='')
+        st.update(world='react', face=MP(f, 1400), band='E voi cosa ne pensate?<br>Vale la pena farlo vedere <em>ad Amarelli?</em><small>👍 lasciate un like · 💬 scrivetelo nei commenti</small>', bandA=a, bandY=lerp(40, 0, ease(cl(r * 3))), sub='')
         return st
     if ref == 'yt':
         st.update(world='end', yt=False, series=False, endh='Strumenti e tempo?<br>Nel video intero,<br><em>su YouTube.</em>', endep='Rifatto · ep.04 · Amarelli<br>E voi? Like o commento 👇', endA=ease(cl(r * 3)))
-        if t < CALI_T0: st.update(mel=f'assets/mel_v{v}.png', melX=620, melY=1040, melW=380, melH=760)
+        if t < CALI_T0: st.update(mel=MP(f, 760), melX=620, melY=1040, melW=380, melH=760)
         else:
             k = t - CALI_T0; st.update(hug=True, hugA=ease(cl(k / 0.25)), hugS=lerp(0.86, 1, ease(cl(k / 0.3))) + 0.012 * np.sin(k * 3))
             a, s = pop(k - 0.7, 0.22); st.update(stamp=a > 0, stampA=a, stampS=lerp(1.5, 1, ease(cl((k - 0.7) / 0.18))))
@@ -160,9 +175,9 @@ def state(f):
     cur = [l for l in labs if r >= l[0]]
     if cur:
         ta, kd, tx, ok = cur[-1]; a, s = pop(r - ta, 0.3)
-        st.update(tag=tx, tagC='ok' if ok else 'no', tagA=a, tagS=s, tagX=80 if ok else 90, tagY=1110, tagR=-2.5 if ok else 2.5)
+        st.update(tag=tx, tagC='ok' if ok else 'no', tagA=a, tagS=s, tagX=80 if ok else 90, tagY=990, tagR=-2.5 if ok else 2.5)
         if kd == 'YOUTUBE': st.update(tagC='yt')
-    st.update(mel=f'assets/mel_v{v}.png', melX=760, melY=1150, melW=250, melH=500)
+    st.update(mel=MP(f, 620), melX=750, melY=1080, melW=310, melH=620); QM(st, f)
     return st
 
 async def render_async(path, a, b):

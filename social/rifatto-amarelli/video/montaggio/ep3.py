@@ -473,13 +473,28 @@ for i in range(NL):
 PILLS = {'OGGI': P.pill('OGGI · amarelli.it', INK, CREAM, P.ARCH(24)), 'NUOVO': P.pill('NUOVO · concept', RED, CREAM, P.ARCH(24)),
          'BRAND': P.pill('BRAND BOOK · concept', (37, 107, 94), CREAM, P.ARCH(24))}
 
+_RIG = {}
+def _rig_init():
+    import sys as _s; _s.path.insert(0, '/home/claude/amarelli/mel'); import rig
+    env = np.clip((db + 42 - 0) / 30, 0, 1) if False else np.clip((20 * np.log10(rms + 1e-9) - np.percentile(20 * np.log10(rms[rms > 1e-4] + 1e-9), 97) + 30) / 30, 0, 1)
+    pt = [sc[0] + l[0] for sc in S for l in sc[4] if not l[3]]
+    perp = rig.perp_env(pt, N)
+    _RIG.update(rig=rig, perp=perp, pose=rig.pose_track(rig.lipsync(vtrack[:int(TOTAL * SR)], SR, N, tag='yt'), env, perp))
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    q = _I.new('RGBA', (220, 240), (0, 0, 0, 0)); d = _D.Draw(q)
+    d.text((40, 10), '?', font=_F.truetype('/mnt/skills/examples/canvas-design/canvas-fonts/Outfit-Bold.ttf', 190), fill=(224, 48, 30, 255), stroke_width=7, stroke_fill=(22, 19, 15, 255))
+    _RIG['q'] = cv2.cvtColor(np.array(q.rotate(-14, resample=_I.BICUBIC)), cv2.COLOR_RGBA2BGRA)
 def mel(fr, f):
-    t = f / FPS; v = VIZ[f] if f < N else 0; im = P.VIS[v]; MW, MH = P.MW, P.MH
-    talk = VIZ[max(0, f - 6):f + 1].mean() if f < N else 0
-    ang = 0.9 * np.sin(t * 1.3) + 0.6 * talk * np.sin(t * 4.1); sy = 1 + 0.006 * np.sin(t * 2.2)
-    M = cv2.getRotationMatrix2D((MW / 2, MH), ang, 1.0); M[1] *= sy; pad = 30; M[:, 2] += pad
-    w = cv2.warpAffine(im, M, (MW + 2 * pad, MH + pad), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-    P.paste_rgba(fr, P.SH, P.MX - 30, P.FEET - 14); P.paste_rgba(fr, w, P.MX - pad, P.FEET - MH - pad + int(MH * (1 - sy)))
+    if not _RIG: _rig_init()
+    rig = _RIG['rig']; m, hd, br, sw, nd = _RIG['pose'][min(f, N - 1)]
+    h = int(P.MH * (rig.FH + rig.PADT) / rig.FH); k = h / (rig.FH + rig.PADT)
+    w = rig.mel_frame(m, hd, br, sw, nd, h=h)
+    P.paste_rgba(fr, P.SH, P.MX - 30, P.FEET - 14); P.paste_rgba(fr, w, int(P.MX - rig.PADX * k), P.FEET - h)
+    p = _RIG['perp'][min(f, N - 1)]
+    if p > 0.02:
+        q = _RIG['q']; s_ = 0.45 * (0.6 + 0.4 * p); q = cv2.resize(q, (int(q.shape[1] * s_), int(q.shape[0] * s_)), interpolation=cv2.INTER_AREA)
+        q = q.copy(); q[..., 3] = (q[..., 3] * min(1, p * 2)).astype(np.uint8)
+        P.paste_rgba(fr, q, int(P.MX + P.MW * 0.7), P.FEET - P.MH - 70)
 
 CALI_IM = None
 CALI_T0 = END(NL - 1) + 0.35; CALI_JUMP = 0.5
