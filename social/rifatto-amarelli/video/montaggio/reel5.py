@@ -48,11 +48,12 @@ SW, SH_ = Q.WW, Q.WH
 # mockup vero: MacBook Pro 14" argento (html5-device-mockups, licenza MIT), schermo trasparente
 _mb = cv2.imread('/home/claude/amarelli/ep/mockup_macbook14.png', cv2.IMREAD_UNCHANGED)
 _k = SW / (1790 - 209 + 1)
+_mb = _mb[:1112]                                                     # solo lo schermo: via la tastiera
 MOCK = cv2.resize(_mb, (int(_mb.shape[1] * _k), int(_mb.shape[0] * _k)), interpolation=cv2.INTER_AREA)
 LH, LW = MOCK.shape[:2]
 SCR = (int(209 * _k), int(34 * _k), int(1790 * _k), int(1058 * _k))          # x0, y0, x1, y1 dello schermo
 SX0 = SCR[0]; SY0 = SCR[1] + ((SCR[3] - SCR[1]) - SH_) // 2
-SHADOW = np.zeros((LH + 200, LW + 200, 4), np.uint8); cv2.rectangle(SHADOW, (150, 180), (LW + 50, LH + 140), (20, 30, 25, 130), -1)
+SHADOW = np.zeros((LH + 200, LW + 200, 4), np.uint8); cv2.rectangle(SHADOW, (170, 230), (LW + 30, LH + 130), (20, 40, 30, 70), -1)
 SHADOW = cv2.GaussianBlur(SHADOW, (0, 0), 40)
 def cam_h(s, fx, fy, yaw, pitch, cy):
     """omografia dal portatile al fotogramma: rotazione 3D (gradi), scala, punto a fuoco (fx, fy nello schermo, 0..1) portato in (W/2, cy)"""
@@ -63,7 +64,7 @@ def cam_h(s, fx, fy, yaw, pitch, cy):
         X, Z = X * math.cos(ya) + Z * math.sin(ya), -X * math.sin(ya) + Z * math.cos(ya)
         Y, Z = Y * math.cos(pa) - Z * math.sin(pa), Y * math.sin(pa) + Z * math.cos(pa)
         return X * f / (f + Z), Y * f / (f + Z)
-    k = s * (W * 0.94) / LW
+    k = s * (W * 0.92) / LW
     fpx = proj(SX0 + fx * SW, SY0 + fy * SH_)
     src = np.float32([[0, 0], [LW, 0], [LW, LH], [0, LH]])
     dst = np.float32([[W / 2 + (px - fpx[0]) * k, cy + (py - fpx[1]) * k] for px, py in (proj(*p) for p in src)])
@@ -74,7 +75,9 @@ def over(dst, rgba, Hm, size):
     a = w[..., 3:4].astype(np.float32) / 255; dst[:] = (dst * (1 - a) + w[..., :3] * a).astype(np.uint8)
 
 def stage(win, cam):
-    fr = BG.copy(); s, fx, fy, yaw, pitch, cy = cam; s *= 1.1; cy -= 70
+    fr = BG.copy(); s, fx, fy, yaw, pitch, cy = cam
+    # inquadrature calme e pulite: push-in leggero, inclinazione appena accennata, mai fuori quadro
+    s = min(1.16, 1 + (s - 1) * 0.35); yaw *= 0.25; pitch *= 0.2; fx = 0.5 + (fx - 0.5) * 0.45; fy = 0.5 + (fy - 0.5) * 0.45; cy = 800
     Hm = cam_h(s, fx, fy, yaw, pitch, cy)
     T = np.float64([[1, 0, -100], [0, 1, -100], [0, 0, 1]])
     over(fr, SHADOW, Hm @ T, None)
