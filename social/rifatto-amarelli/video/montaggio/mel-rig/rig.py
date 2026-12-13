@@ -39,6 +39,19 @@ MOUTH = {}
 for k, (p, c, sx, sy, ang, dy) in SPEC.items():
     im = BASE.copy(); _put(im, p, MC, sx, sy, ang, 7 if k == 'P' else 0, dy); MOUTH[k] = im
 
+# testa e capelli come pezzo rigido: maschera (sopra il collo + tutto il caschetto giallo), poi sfuma solo nel maglione
+def _headw():
+    v = V[0]; a = v[..., 3] > 40; r = v[..., :3].astype(int)
+    hair = a & (r[..., 2] > 170) & (r[..., 1] > 120) & (r[..., 0] < 120) & (r[..., 2] - r[..., 0] > 90)
+    hair[NECK[1] + 160:] = False
+    n, lab, st, _ = cv2.connectedComponentsWithStats(hair.astype(np.uint8)); k = 1 + np.argmax(st[1:, 4]); hair = lab == k
+    yy = np.arange(FH)[:, None]; m = ((yy < NECK[1] - 10) & a) | hair
+    m = cv2.morphologyEx(m.astype(np.uint8) * 255, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    d = cv2.distanceTransform(255 - m, cv2.DIST_L2, 5)
+    w = np.exp(-(d / 34.0) ** 2); w[m > 0] = 1
+    w = np.pad(w, ((PADT, 0), (PADX, PADX)), mode='edge')
+    return w.astype(np.float32)
+HEADW_FULL = _headw()
 # --- deformazione (mesh warp): testa sul collo, respiro, ondeggiamento ---
 _GRID = {}
 def _grid(h):
@@ -46,7 +59,7 @@ def _grid(h):
         k = h / (FH + PADT); w = int(round((FW + 2 * PADX) * k))
         xs, ys = np.meshgrid(np.arange(w, dtype=np.float32) / k - PADX, np.arange(h, dtype=np.float32) / k - PADT)
         ss = lambda a, b, y: np.clip((y - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((y - a) / (b - a), 0, 1))
-        wh = 1 - ss(NECK[1] - 30, NECK[1] + 70, ys)                     # peso testa
+        wh = cv2.remap(HEADW_FULL, (xs + PADX).astype(np.float32), (ys + PADT).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)   # peso testa (testa + capelli rigidi)
         wb = 1 - ss(640, 1260, ys)                                       # peso respiro (spalle e petto)
         wc = np.exp(-((ys - 850) / 260) ** 2)                            # allargamento del petto
         _GRID[h] = (xs, ys, wh.astype(np.float32), wb.astype(np.float32), wc.astype(np.float32), k)
@@ -83,7 +96,7 @@ def pose_track(S, env, perp, fps=24):
             if f + j < n: nod[f + j] = max(nod[f + j], 7 * np.sin(np.pi * j / 8))
     for f in range(n):
         t = f / fps; p = perp[f]
-        head = 1.6 * np.sin(t * 0.9) + 0.9 * np.sin(t * 2.3 + 1) + 2.2 * env[f] * np.sin(t * 3.1) + 11.0 * p
+        head = 1.6 * np.sin(t * 0.9) + 0.9 * np.sin(t * 2.3 + 1) + 2.2 * env[f] * np.sin(t * 3.1) + 7.5 * p
         breath = np.sin(2 * np.pi * t / 3.4)
         sway = 0.7 * np.sin(t * 0.6 + 0.5) - 1.6 * p
         m = S[f]

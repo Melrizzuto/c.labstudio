@@ -17,6 +17,8 @@ def lufs(x):
 spot = L.load(R.Q.SPOT)[int(R.Q.SKIP / 24 * SR):int((R.Q.SKIP / 24 + R.SPOT_LEN) * SR)]
 spot *= 10 ** ((lufs(voice[voice.any(1)]) - lufs(spot)) / 20) * 0.55       # lo spot si sente, sotto la voce
 spot = L.fade(spot, 0.05, 0.5)
+_k = np.ones(len(spot), np.float32); _a = int((R.T_BB + 9.0 - 0.3 - R.SPOT_T0) * SR); _b = int((R.T_BB + 9.0 + 4.3 - R.SPOT_T0) * SR)
+_k[_a:_b] = 0.35; _k[_a - int(0.3 * SR):_a] = np.linspace(1, 0.35, int(0.3 * SR)); spot = spot * _k[:, None]   # lo spot scende sotto «lo spot intero…»
 s0 = int(R.SPOT_T0 * SR); st = np.zeros_like(voice); st[s0:s0 + len(spot)] = spot[:len(voice) - s0]
 full = voice + sfx + st + L.roomtone(dur)[:len(voice)]
 c = int(R.HOOK * SR); A, B = full[:c], full[c:]

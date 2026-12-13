@@ -20,7 +20,10 @@ PLAN = [('own', 'hook', 8.1, None), ('own', 'ciao', 3.6, None),
         ('ep', 5, 0.6, 'PRIMA'), ('ep', 16, 0.8, 'DOPO'),
         ('ep', 7, 0.8, 'PRIMA'), ('ep', 19, 0.8, 'DOPO'),
         ('own', 'bb', 13.8, None), ('own', 'voi', 9.4, None), ('own', 'yt', 6.3, None)]
-OWN_VO = {'hook': [(0.4, Q.v7(1), Q.L7[1])], 'ciao': [(0.15, Q.seg(0)[0], Q.seg(0)[1])], 'bb': [(0.0, Q.v7(4), Q.L7[4])], 'voi': [(0.1, Q.VOI, Q.LVOI)], 'yt': [(0.2, Q.v7(5), Q.L7[5])]}
+import wave as _wv0
+_w10 = _wv0.open('/home/claude/amarelli/ep/voice10.wav'); _V10 = np.frombuffer(_w10.readframes(_w10.getnframes()), np.int16).astype(np.float32) / 32768
+_V10 = _V10[int(0.05 * 48000):]
+OWN_VO = {'hook': [(0.4, Q.v7(1), Q.L7[1])], 'ciao': [(0.15, Q.seg(0)[0], Q.seg(0)[1])], 'bb': [(0.0, Q.v7(4), Q.L7[4]), (9.0, _V10, 'Lo spot intero lo vedi su YouTube, nella puntata integrale.')], 'voi': [(0.1, Q.VOI, Q.LVOI)], 'yt': [(0.2, Q.v7(5), Q.L7[5])]}
 # voci nuove del reel (voice9): Prima / Dopo, ognuna introdotta
 import wave as _wv
 _w9 = _wv.open('/home/claude/amarelli/ep/voice9.wav'); _sr9 = _w9.getframerate(); _v9 = np.frombuffer(_w9.readframes(_w9.getnframes()), np.int16).astype(np.float32) / 32768
@@ -127,6 +130,28 @@ def scribble_arrow(win, p0, p1, prog):
         for a in (2.6, -2.6):
             r = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]) @ d
             cv2.line(win, pe, (int(pe[0] + r[0] * 34), int(pe[1] + r[1] * 34)), ROSSO[::-1], 7, cv2.LINE_AA)
+_TL = {}
+def text_lines(win, key):
+    """righe di testo vere della pagina (profilo orizzontale dei pixel scuri)"""
+    if key not in _TL:
+        g = cv2.cvtColor(win, cv2.COLOR_BGR2GRAY); h, W_ = g.shape; x0, x1, y0, y1 = int(W_ * .05), int(W_ * .95), int(h * .08), int(h * .6)
+        m = g[y0:y1, x0:x1] < 130; rows = m.sum(1) > W_ * 0.02; runs = []; st = None
+        for i, v in enumerate(list(rows) + [False]):
+            if v and st is None: st = i
+            if not v and st is not None:
+                if runs and st - runs[-1][1] <= 3: runs[-1] = (runs[-1][0], i)
+                elif i - st >= 6: runs.append((st, i))
+                st = None
+        _TL[key] = [(b + y0, *(lambda xs: (xs.min() + x0, xs.max() + x0))(np.nonzero(m[a:b].any(0))[0])) for a, b in runs]
+    return _TL[key]
+def underline_lines(win, key, prog):
+    L = text_lines(win, key); n = len(L)
+    for i, (yb, xa, xb) in enumerate(L):
+        q = cl(prog * n - i)
+        if q <= 0: break
+        xs = np.linspace(xa, lerp(xa, xb, q), 40); rng = np.random.RandomState(i)
+        ys = yb + 4 + 1.2 * np.sin(xs / 37 + i) + rng.uniform(-0.4, 0.4)
+        cv2.polylines(win, [np.stack([xs, ys], 1).astype(np.int32)], False, ROSSO[::-1], 4, cv2.LINE_AA)
 def scribble_lines(win, x0, y0, x1, y1, prog):
     for i in range(5):
         q = cl(prog * 5 - i)
@@ -201,7 +226,7 @@ def screen(t):
         if ref == 16: w = Q.seq_frac('n_storia', 0, 1, r / d); return w, camlerp((1.05, 0.5, 0.5, 8, 3, 860), (1.35, 0.55, 0.5, -4, 2, 860), q)
         w = Q.page('storia', 470, 1.12, 760).copy() if ref == 5 else ep_win(ref, r, NEXT[ref])     # storia di oggi: inquadratura ferma, i segni restano sul testo
         if ref == 6 and r < Q.LEN[6] + 0.4: scribble_circle(w, WWr * 0.645, WHr * 0.53, WWr * 0.16, WHr * 0.33, (r - 2.4) / 0.8, 3)
-        if ref == 5: scribble_lines(w, WWr * 0.07, WHr * 0.12, WWr * 0.92, WHr * 0.52, (r - 1.0) / 1.2)
+        if ref == 5: underline_lines(w, 'storia', (r - 1.0) / 1.6)
         if ref == 7:
             if 0.4 < r < 1.6: scribble_arrow(w, (int(WWr * 0.3), int(WHr * 0.62)), (int(WWr * 0.49), int(WHr * 0.21)), (r - 0.4) / 0.5)
             if r > 2.9: scribble_circle(w, WWr * 0.55, WHr * 0.46, WWr * 0.33, WHr * 0.13, (r - 2.9) / 0.6, 5)
