@@ -35,7 +35,7 @@ Sul sito di oggi però quasi non si vedono.
 
 Così ho ripensato tutto intorno alla latta: un brand book, dodici latte che si aprono, Arlecchino come protagonista e uno spot dietro il sipario.
 
-Secondo voi vale la pena farlo vedere ad Amarelli? Scrivetemelo nei commenti 👇
+E voi, cosa ne pensate? Vale la pena farlo vedere ad Amarelli? Lasciate un like se siete d'accordo, o scrivetemelo nei commenti 👇
 
 ▶️ Il video intero, con strumenti e processo creativo, è su YouTube (link in bio).
 
@@ -71,7 +71,7 @@ Voi quale latta aprireste per prima? 🖤 Io la Spezzatina.
 **Caption (BOZZA da approvare)**
 
 ```
-Ho ripensato il sito di Amarelli intorno alle sue latte di liquirizia 🖤 Secondo voi vale la pena farlo vedere ad Amarelli? Video intero su YouTube, link in bio.
+Ho ripensato il sito di Amarelli intorno alle sue latte di liquirizia 🖤 Vale la pena farlo vedere ad Amarelli? Like o commento 👇 Strumenti e tempo nel video intero su YouTube, link in bio.
 Concept non ufficiale, non affiliato né commissionato da Amarelli. Contiene immagini generate con l'IA.
 
 #rifatto #amarelli #liquirizia #calabria #webdesign #designtok #aidesign
@@ -83,7 +83,7 @@ Concept non ufficiale, non affiliato né commissionato da Amarelli. Contiene imm
 
 ## Puntata YouTube (la pubblica Mel, prima del Reel)
 
-**File:** `rifatto-amarelli-youtube-16x9.mp4` (4:15).
+**File:** `rifatto-amarelli-youtube-16x9.mp4` (4:26).
 
 **Titolo (BOZZA da approvare)**
 
@@ -108,10 +108,10 @@ Capitoli
 0:38 Il sito di oggi
 1:20 Il brand book: latte, Arlecchino, caratteri
 2:05 Il sito nuovo
-2:54 Lo spot
-3:46 Gli strumenti e il tempo
+3:00 Lo spot
+3:52 Gli strumenti e il tempo
 
-Secondo voi vale la pena farlo vedere ad Amarelli? Scrivetemelo nei commenti.
+E voi, cosa ne pensate? Vale la pena farlo vedere ad Amarelli? Lasciate un like se siete d'accordo, o scrivetemelo nei commenti.
 
 Concept non ufficiale, non affiliato né commissionato da Amarelli. Marchio e latte appartengono ai rispettivi proprietari. Il video contiene immagini e uno spot generati con l'IA.
 

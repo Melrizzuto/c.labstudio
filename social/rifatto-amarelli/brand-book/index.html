@@ -182,6 +182,12 @@ h2 i,h3 i{font-weight:400}
  .tins{grid-template-columns:repeat(3,1fr)}.sw,.eras{grid-template-columns:1fr 1fr}.pri,.moves,.kit,.strip,.sheets,.vid{grid-template-columns:1fr}.idx{columns:1}.pair,.voice>div{grid-template-columns:1fr}.ar-hero{height:44vh}.toc{display:none}.rombi{grid-template-columns:repeat(8,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.val{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2vw 3vw;margin-top:7vh}
+.val span{display:block;font:400 34px/1 Fell;color:var(--oro-s,#B8893A);margin-bottom:8px}.val b{display:block;font:900 22px/1.15 Bodoni;margin-bottom:6px}.val p{font-size:16px}
+.rad{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+.radl{list-style:none;margin-top:4vh;display:grid;gap:14px;max-width:560px}.radl li{padding-top:12px;border-top:1px solid rgba(26,21,19,.35)}
+.radmap{margin:0;background:#FBF6EC;border:1px solid #1A1513;outline:1px solid rgba(26,21,19,.4);outline-offset:6px;padding:16px}.radmap svg{display:block;width:100%;height:auto}
+@media (max-width:900px){.val{grid-template-columns:1fr 1fr}.rad{grid-template-columns:1fr}}
 </style></head><body>
 
 <nav class="toc" id="toc"></nav>
@@ -202,12 +208,19 @@ h2 i,h3 i{font-weight:400}
  <span class="cap rv">Programma di sala</span>
  <h2 class="rv d1">Il programma<br><i>della serata.</i></h2>
  <ol class="idx rv d2">
-  <li><span>I</span><a href="#p2">L'idea</a></li><li><span>II</span><a href="#p3">Il colore firma</a></li>
-  <li><span>III</span><a href="#p4">La compagnia</a></li><li><span>IV</span><a href="#p5">La latta</a></li>
-  <li><span>V</span><a href="#p6">Arlecchino</a></li><li><span>VI</span><a href="#p7">Il palco</a></li>
-  <li><span>VII</span><a href="#p8">I caratteri</a></li><li><span>VIII</span><a href="#p9">Il segno</a></li>
-  <li><span>IX</span><a href="#p10">La voce</a></li><li><span>X</span><a href="#p11">Il movimento</a></li>
-  <li><span>XI</span><a href="#p12">In scena</a></li>
+  <li><span>I</span><a href="#p2">L'idea</a></li>
+  <li><span>II</span><a href="#p2v">I valori</a></li>
+  <li><span>III</span><a href="#p2r">Le radici</a></li>
+  <li><span>IV</span><a href="#p3">Il colore firma</a></li>
+  <li><span>V</span><a href="#p4">La compagnia</a></li>
+  <li><span>VI</span><a href="#p5">La latta</a></li>
+  <li><span>VII</span><a href="#p6">Arlecchino</a></li>
+  <li><span>VIII</span><a href="#p7">Il palco</a></li>
+  <li><span>IX</span><a href="#p8">I caratteri</a></li>
+  <li><span>X</span><a href="#p9">Il segno</a></li>
+  <li><span>XI</span><a href="#p10">La voce</a></li>
+  <li><span>XII</span><a href="#p11">Il movimento</a></li>
+  <li><span>XIII</span><a href="#p12">In scena</a></li>
  </ol>
 </section>
 
@@ -222,8 +235,58 @@ h2 i,h3 i{font-weight:400}
  </div>
 </section>
 
+<section class="pg" id="p2v">
+ <div class="folio"><span>II · I valori</span><span>Quello che la casa custodisce</span></div>
+ <span class="cap rv">I valori</span>
+ <h2 class="rv d1">Una maison che sa chi è,<br><i>e per questo può giocare.</i></h2>
+ <div class="val">
+  <div class="rv"><span>I.</span><b>Memoria.</b><p>Trecento anni raccontati senza cambiare il logo né le latte. Si rispetta quello che c'è.</p></div>
+  <div class="rv d1"><span>II.</span><b>Radici.</b><p>Calabria, costa ionica, Rossano. La liquirizia viene da qui, e lo dice.</p></div>
+  <div class="rv d2"><span>III.</span><b>Saper fare.</b><p>Un mastro liquiriziaio decide ancora quando la pasta è pronta. Non una macchina.</p></div>
+  <div class="rv d3"><span>IV.</span><b>Purezza.</b><p>La radice calabrese è dolce di suo: nella liquirizia pura, niente aromi aggiunti.</p></div>
+  <div class="rv"><span>V.</span><b>Cura del dettaglio.</b><p>L'oro solo nei filetti, i caratteri classici, ogni latta con il suo nome.</p></div>
+  <div class="rv d1"><span>VI.</span><b>Il prodotto al centro.</b><p>Parla la latta, non il marchio. Il colore lo portano solo le latte.</p></div>
+  <div class="rv d2"><span>VII.</span><b>Gioco.</b><p>Una casa storica che va in scena e non si prende troppo sul serio.</p></div>
+  <div class="rv d3"><span>VIII.</span><b>Ospitalità.</b><p>«Vieni a trovarci», non «compra»: il museo si prenota nel sito, la latta regalo la componi tu.</p></div>
+ </div>
+ <p class="lead rv" style="margin-top:7vh"><b>E domani:</b> la stessa radice, raccontata a chi non la conosce ancora.</p>
+</section>
+
+<section class="pg vd rule" id="p2r">
+ <div class="folio"><span>III · Le radici</span><span>Calabria, costa ionica</span></div>
+ <div class="rad">
+  <div>
+   <span class="cap rv">Le radici</span>
+   <h2 class="rv d1">Prima della latta,<br><i>una pianta.</i></h2>
+   <p class="lead rv d2">La <i>Glycyrrhiza glabra</i>, «radice dolce». Lungo la costa ionica, tra il mare e la Sila, cresce più dolce che altrove. Il brand lo deve far sentire: nelle immagini, nelle parole, nella mappa.</p>
+   <ul class="radl rv d2">
+    <li><b>Dal Cinquecento</b> gli Amarelli commerciano la radice a Rossano; nel 1731 nasce il concio.</li>
+    <li><b>Più dolce, per questo pura:</b> nella liquirizia pura non servono aromi aggiunti.</li>
+    <li><b>Contrada Amarelli,</b> statale 106: fabbrica, museo e famiglia nello stesso posto.</li>
+   </ul>
+   <p class="mini rv" style="margin-top:4vh">Regola: la mappa si disegna sempre così, filetto d'oro, costa ionica a puntini, un rombo di liquirizia su Rossano.</p>
+  </div>
+  <figure class="radmap rv d1"><svg viewBox="0 0 560 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La Calabria: la costa ionica e Rossano">
+<path d="M116.9,145.0 L119.3,172.0 L154.2,259.0 L177.6,307.0 L186.9,376.0 L214.9,451.0 L205.5,496.0 L144.9,511.0 L128.6,529.0 L144.9,589.0 L102.9,640.0 L86.6,682.0 L109.9,739.0 L182.2,739.0 L203.2,688.0 L228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0 L214.9,124.0 L163.6,130.0 L116.9,145.0 Z" fill="#F3EBDD" stroke="#B8893A" stroke-width="1.6"/>
+<path d="M116.9,145.0 L119.3,172.0 L154.2,259.0 L177.6,307.0 L186.9,376.0 L214.9,451.0 L205.5,496.0 L144.9,511.0 L128.6,529.0 L144.9,589.0 L102.9,640.0 L86.6,682.0 L109.9,739.0 L182.2,739.0 L203.2,688.0 L228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0 L214.9,124.0 L163.6,130.0 L116.9,145.0 Z" fill="none" stroke="#B8893A" stroke-width=".7" transform="translate(5 5)" opacity=".55"/>
+<path d="M228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0" fill="none" stroke="#1A1513" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+<path d="M270.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M283.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M296.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M309.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M165.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M178.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M191.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M204.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/>
+<circle cx="315.1" cy="235.0" r="30" fill="none" stroke="#B8893A" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M315.1,220.0 L326.1,235.0 L315.1,250.0 L304.1,235.0 Z" fill="#1A1513" stroke="#B8893A" stroke-width="1.5"/>
+<text x="345.1" y="195.0" style="font-family:Bodoni,serif;font-weight:900;font-size:26px" fill="#1A1513">Rossano</text>
+<text x="345.1" y="217.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:16px" fill="#1A1513">Contrada Amarelli, dal 1731</text>
+<text x="389.7" y="670.0" style="font-family:Bodoni,serif;font-weight:700;letter-spacing:.28em;font-size:12px" fill="#B8893A">MAR IONIO</text>
+<text x="33.0" y="430.0" style="font-family:Bodoni,serif;font-weight:700;letter-spacing:.28em;font-size:12px" fill="#B8893A">MAR TIRRENO</text>
+<text x="278.5" y="351.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:14px" fill="#1A1513">Sila</text>
+<text x="153.5" y="666.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:14px" fill="#1A1513">Aspromonte</text>
+<text x="389.7" y="524.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:15px" fill="#1A1513">la costa ionica,</text>
+<text x="389.7" y="544.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:15px" fill="#1A1513">dove cresce la radice</text>
+</svg></figure>
+ </div>
+</section>
+
 <section class="firma" id="p3">
- <div class="big"><span class="cap" style="color:var(--liq)">II · Il colore firma</span><div class="hex rv">#52B8A2</div><p class="lead rv d1">Il verde Amarelli. Come certi azzurri e certi arancioni del lusso, deve bastare da solo a dire il nome della casa, anche da lontano.</p></div>
+ <div class="big"><span class="cap" style="color:var(--liq)">IV · Il colore firma</span><div class="hex rv">#52B8A2</div><p class="lead rv d1">Il verde Amarelli. Come certi azzurri e certi arancioni del lusso, deve bastare da solo a dire il nome della casa, anche da lontano.</p></div>
  <div class="side"><span class="cap">Le proporzioni</span><h3>Molta carta,<br><i>un po' di notte.</i></h3>
   <p>Per ogni pagina: la carta crema fa da fondo, il verde firma le parti importanti, il nero liquirizia dà profondità, l'oro solo nei filetti.</p>
   <div class="bar"><div style="flex:48;background:#F3EBDD;color:#1A1513">Carta 48</div><div style="flex:24;background:#52B8A2;color:#1A1513">Verde 24</div><div style="flex:18;background:#1A1513;color:#C9A55A;box-shadow:inset 0 0 0 1px #3a302b">Liquirizia 18</div><div style="flex:6;background:linear-gradient(100deg,#8C6A2F,#E6C77A,#9C7634)"></div><div style="flex:4;display:flex;padding:0"><span style="flex:1;background:#B3262A"></span><span style="flex:1;background:#2B2622"></span><span style="flex:1;background:#7FC0C3"></span><span style="flex:1;background:#F0CF8E"></span><span style="flex:1;background:#6A3F8F"></span><span style="flex:1;background:#2F6F6F"></span></div></div>
@@ -244,7 +307,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg dk rule" id="p4">
- <div class="folio"><span>III · La compagnia</span><span>Dodici personaggi</span></div>
+ <div class="folio"><span>V · La compagnia</span><span>Dodici personaggi</span></div>
  <span class="cap rv">La compagnia</span>
  <h2 class="rv d1">Dodici latte,<br><i>dodici caratteri.</i></h2>
  <p class="lead rv d2" style="color:rgba(243,235,221,.8)">Ogni latta ha un colore suo, un gusto e una personalità. Sono gli unici colori forti del sistema. Passa sopra: si aprono.</p>
@@ -252,7 +315,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg" id="p5">
- <div class="folio"><span>IV · La latta</span><span>Regole della forma</span></div>
+ <div class="folio"><span>VI · La latta</span><span>Regole della forma</span></div>
  <div class="two">
   <div><span class="cap rv">La latta</span><h2 class="rv d1">Sempre piatta.<br><i>Sempre la stessa.</i></h2>
    <ul class="rules rv d2">
@@ -268,7 +331,7 @@ h2 i,h3 i{font-weight:400}
 
 <section class="pg nt" id="p6">
  <div class="moon"></div><div class="stars" id="stars"></div>
- <div class="folio"><span>V · Arlecchino</span><span>Il presentatore</span></div>
+ <div class="folio"><span>VII · Arlecchino</span><span>Il presentatore</span></div>
  <div class="ar-grid">
   <img class="ar-hero rv" src="img/arlecchino.webp" alt="Arlecchino, posa frontale">
   <div><span class="cap rv">Il protagonista</span><h2 class="rv d1">Arlecchino,<br><i>senza volto.</i></h2>
@@ -284,7 +347,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg dk rule" id="p7">
- <div class="folio"><span>VI · Il palco</span><span>Pre-produzione</span></div>
+ <div class="folio"><span>VIII · Il palco</span><span>Pre-produzione</span></div>
  <span class="cap rv">Il palco</span>
  <h2 class="rv d1">Prima del film,<br><i>come nel cinema.</i></h2>
  <p class="lead rv d2" style="color:rgba(243,235,221,.8)">Un palco all'aperto, di notte, sotto la luna. Ogni elemento ha il suo foglio di riferimento, poi lo storyboard, poi le scene animate.</p>
@@ -293,7 +356,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg" id="p8">
- <div class="folio"><span>VII · I caratteri</span><span>Tipografia</span></div>
+ <div class="folio"><span>IX · I caratteri</span><span>Tipografia</span></div>
  <span class="cap rv">I caratteri</span>
  <div class="spec">
   <div class="aa rv">Aa<i>a</i></div>
@@ -310,7 +373,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg vd rule" id="p9">
- <div class="folio"><span>VIII · Il segno</span><span>Il rombo</span></div>
+ <div class="folio"><span>X · Il segno</span><span>Il rombo</span></div>
  <span class="cap rv">Il segno</span>
  <h2 class="rv d1">Un rombo<br><i>di liquirizia.</i></h2>
  <p class="lead rv d2">È la toppa del vestito di Arlecchino ed è un rombetto Amarelli. Fa da cursore, da indice, da ornamento. Da solo, nero; in gruppo, nei colori delle latte.</p>
@@ -323,7 +386,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg" id="p10">
- <div class="folio"><span>IX · La voce</span><span>Come parla</span></div>
+ <div class="folio"><span>XI · La voce</span><span>Come parla</span></div>
  <span class="cap rv">La voce</span>
  <h2 class="rv d1">Parla la latta.<br><i>In prima persona.</i></h2>
  <p class="lead rv d2">Frasi corte, un po' di ironia, mai pubblicità. La latta racconta, non vende.</p>
@@ -335,7 +398,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg dk rule" id="p11">
- <div class="folio"><span>X · Il movimento</span><span>Come si muove</span></div>
+ <div class="folio"><span>XII · Il movimento</span><span>Come si muove</span></div>
  <span class="cap rv">Il movimento</span>
  <h2 class="rv d1">Tutto si muove<br><i>come a teatro.</i></h2>
  <div class="moves" style="color:var(--carta)">
@@ -348,7 +411,7 @@ h2 i,h3 i{font-weight:400}
 </section>
 
 <section class="pg" id="p12">
- <div class="folio"><span>XI · In scena</span><span>Applicazioni</span></div>
+ <div class="folio"><span>XIII · In scena</span><span>Applicazioni</span></div>
  <span class="cap rv">In scena</span>
  <h2 class="rv d1">Il sito,<br><i>il teatro delle latte.</i></h2>
  <div class="apps"><div class="brw rv"><div class="sl" id="sl"><img class="on" src="img/sito/muro.jpg" alt=""><img src="img/sito/compagnia.jpg" alt=""><img src="img/sito/storia.jpg" alt=""><img src="img/sito/bottega.jpg" alt=""><img src="img/sito/teatro.jpg" alt=""></div></div><div class="phone rv d1"><img src="img/sito/mobile.jpg" alt=""></div></div>

@@ -40,6 +40,17 @@ L5 = ["Se sei curioso di sapere quali strumenti ho usato e quanto tempo ci ho me
       "E ci ho messo tre giorni."]
 def v5(j): a, b = VS5[j]; return V5[int(a * SR):int(b * SR)]
 BV = V6[:int(1.0 * SR)]
+V7, V8 = loadw(E + 'voice7.wav'), loadw(E + 'voice8.wav')       # storia + frasi del reel | «E voi, cosa ne pensate?…»
+VS7 = [[0.05, 13.98], [14.4, 18.11], [18.46, 25.31], [25.67, 34.67], [35.04, 42.52], [42.88, 48.6]]
+L7 = ["E la storia, che oggi sta in un solo paragrafo, qui diventa sei quadri, dal 1731 a oggi: ognuno con le sue immagini, il suo anno, e scritto con il carattere del suo tempo.",
+      "Guarda cosa ho fatto per Amarelli, la liquirizia di Rossano.",
+      "Prima: sul sito di oggi c'è una foto con una scritta, e le latte stanno in fondo, vicino al museo.",
+      "Dopo: un teatro. Arlecchino apre il sipario, arrivano le dodici latte, e ognuna, se ci passi sopra, si apre.",
+      "Ho fatto anche il brand book, e uno spot che si guarda dietro il sipario. Come li ho fatti, lo vedi nel video intero.",
+      "Quali strumenti ho usato, e quanto ci ho messo? Te lo dico nel video intero, su YouTube."]
+def v7(j): a, b = VS7[j]; return V7[int(a * SR):int(b * SR)]
+VOI = V8[:int(8.75 * SR)]; LVOI = "E voi, cosa ne pensate? Vale la pena mostrarlo ad Amarelli? Lasciate un like se siete d'accordo, o scrivetemelo nei commenti."
+
 VS2 = json.load(open(E + 'vseg2.json')); L2 = json.load(open(E + 'lines2.json'))
 VS3 = [[0.0, 11.3445], [13.0337, 16.8926], [18.5192, 28.456], [30.1012, 35.5357], [37.1542, 45.4245], [47.0348, 51.2808],
        [52.9063, 57.4248], [59.0152, 62.4068], [64.0349, 69.9051], [71.5072, 83.75]]
@@ -55,10 +66,10 @@ L3 = ["Prima di toccare il sito, ho deciso chi è Amarelli. Ho fatto il brand bo
       "Il sito l'ho fatto con Claude. Immagini e video con Higgsfield, Kling ed ElevenLabs, le voci con ElevenLabs, il 3D con Blender, il montaggio con Hyperframe."]
 ORD = [('2', 0), ('2', 1), ('5', 0), ('2', 3), ('5', 1), ('2', 7), ('2', 10), ('2', 12),
        ('5', 2), ('3', 1), ('3', 2), ('3', 3), ('5', 3),
-       ('5', 4), ('5', 5), ('3', 5), ('3', 6), ('3', 7), ('3', 8), ('5', 6),
-       ('5', 7), ('3', 9), ('5', 8), ('2', 18)]
+       ('5', 4), ('5', 5), ('3', 5), ('7', 0), ('3', 7), ('3', 8), ('5', 6),
+       ('5', 7), ('3', 9), ('5', 8), ('8', 0)]
 NL = len(ORD)
-SKIP_L = set()                                   # niente budget: tolte la promessa e la cifra
+SKIP_L = {17}                                   # niente budget: tolte la promessa e la cifra
 def seg(i):
     s, j = ORD[i]
     if i in SKIP_L: return np.zeros(0, np.float32), ''
@@ -70,11 +81,13 @@ def seg_raw(i):
     s, j = ORD[i]
     if s == '2': a, b = VS2[j]; return V2[int(a * SR):int(b * SR)], L2[j]
     if s == '5': return v5(j), L5[j]
+    if s == '7': return v7(j), L7[j]
+    if s == '8': return VOI, LVOI
     a, b = VS3[j]; return V3[int(a * SR):int(b * SR)], L3[j]
 LEN = [len(seg(i)[0]) / SR for i in range(NL)]
 LINES = [seg(i)[1] for i in range(NL)]
 GAP = {0: 0.25, 1: 0.6, 2: 0.55, 3: 0.5, 4: 1.0, 5: 1.7, 6: 3.0, 7: 1.3, 8: 0.9, 9: 0.7, 10: 0.8, 11: 1.0, 12: 0.6,
-       13: 0.25, 14: 2.0, 15: 0.8, 16: 0.3, 17: 0.9, 18: 2.6, 19: 0.9}
+       13: 0.25, 14: 2.0, 15: 0.8, 16: 0.9, 17: 0.0, 18: 2.6, 19: 0.9}
 COLD = 8.0
 SI = 20                                            # «E ho fatto anche lo spot.»
 
@@ -95,7 +108,7 @@ P0[SI] = F0 + S_LINE
 P0[SI + 1] = F0 + S_DUR + 0.5
 for i in range(SI + 1, NL - 1):
     P0[i + 1] = P0[i] + LEN[i] + (0.35 if i == SI + 1 else 0.7)
-TOTAL = P0[NL - 1] + LEN[NL - 1] + 2.6
+TOTAL = P0[NL - 1] + LEN[NL - 1] + 3.8                # Calì salta sulla testa di Mel e fa le fusa
 N = int(TOTAL * FPS)
 END = lambda i: P0[i] + LEN[i]
 L0 = lambda i: P0[i] - 0.15
@@ -204,6 +217,21 @@ def blocks(old, new, p, nx=8, ny=5):
             cv2.rectangle(out, (x0, y0), (x0 + tw - 1, y0 + th - 1), CREAM[::-1], 3)
     return out
 
+def voi_card(tt):
+    out = np.full((WH, WW, 3), LIQ[::-1], np.uint8)
+    for i, (txt, fnt, col, y) in enumerate([('E voi cosa ne pensate?', P.BOD(86), CREAM, 220), ('Vale la pena farlo vedere ad Amarelli?', P.BODI(50), VERDE, 330),
+                                            ('lasciate un like  ·  scrivetelo nei commenti', P.ARCH(40), CREAM, 470)]):
+        a = ease(cl((tt - 0.25 * i) * 3)); t_ = P.text_rgba([(txt, fnt, col, WW // 2, y, 'mm')], WW, WH); P.paste_rgba(out, t_, 0, int(20 * (1 - a)), a)
+    a = ease(cl((tt - 0.5) * 3))
+    if a > 0:                                                                    # cuore e fumetto disegnati, niente emoji
+        from PIL import ImageDraw, Image as _I
+        tw = ImageDraw.Draw(_I.new('RGB', (1, 1))).textlength('lasciate un like  ·  scrivetelo nei commenti', font=P.ARCH(40))
+        cx, cy = int(WW // 2 - tw / 2 - 42), 472
+        cv2.circle(out, (cx - 9, cy - 6), 11, (60, 60, 200), -1, cv2.LINE_AA); cv2.circle(out, (cx + 9, cy - 6), 11, (60, 60, 200), -1, cv2.LINE_AA)
+        cv2.fillPoly(out, [np.int32([[cx - 20, cy - 2], [cx + 20, cy - 2], [cx, cy + 20]])], (60, 60, 200), cv2.LINE_AA)
+        bx = int(WW // 2 + tw / 2 + 44); cv2.ellipse(out, (bx, cy - 2), (24, 17), 0, 0, 360, CREAM[::-1], 3, cv2.LINE_AA)
+        cv2.fillPoly(out, [np.int32([[bx - 14, cy + 10], [bx - 22, cy + 24], [bx - 4, cy + 14]])], CREAM[::-1], cv2.LINE_AA)
+    return out
 def card(t1, t2, bg, fg, k):
     out = np.full((WH, WW, 3), bg[::-1], np.uint8); a = ease(cl(k * 4))
     t = P.text_rgba([(t1, P.BOD(120), fg, WW // 2, WH // 2 - 40, 'mm'), (t2, P.BODI(48), fg, WW // 2, WH // 2 + 70, 'mm')], WW, WH)
@@ -400,8 +428,12 @@ scene(R14, O14, lambda k, t: still('p9', 420, 470, lerp(1.55, 1.75, ease(k))), '
       [(0.2, 'UI', 'i colori dei rombi di Arlecchino', True, 40, 40)])
 scene(O14, L0(15), lambda k, t: seq_frac('n_hover', 0, 1, k), 'NUOVO', [(0.3, 'UX', 'passi sopra: la latta si apre', True, 40, 40)])
 scene(L0(15), L0(16), lambda k, t: seq(['n_comp'], k), 'NUOVO', [(0.35 * LEN[15], 'UX', 'una latta per schermata', True, 40, 40)])
-scene(L0(16), L0(17), lambda k, t: seq_frac('n_storia', 0, 0.42, k), 'NUOVO', [(0.4 * LEN[16], 'UX', 'sei quadri, in orizzontale', True, 40, 40)])
-scene(L0(17), L0(18), lambda k, t: seq_frac('n_storia', 0.42, 1, k), 'NUOVO', [(0.3 * LEN[17], 'UI', 'un carattere per ogni epoca', True, 40, 40)])
+def s16(k, t):
+    tt = t - P0[16]
+    if tt < 3.0: return page('storia', 470, 1.12, 760)                       # «che oggi sta in un solo paragrafo»
+    return seq_frac('n_storia', 0, 1, (t - P0[16] - 3.0) / (L0(18) - P0[16] - 3.0))
+scene(L0(16), L0(18), s16, 'NUOVO', [(0.9, 'UX', 'oggi: un solo paragrafo', False, 40, 40), (3.2, 'UX', 'qui: sei quadri, dal 1731 a oggi', True, 40, 40),
+                                    (8.1, 'UI', 'un anno e le immagini per ogni quadro', True, 40, 40), (11.3, 'UI', 'il carattere del suo tempo', True, 40, 40)])
 scene(L0(18), L0(19), lambda k, t: seq(['n_bottega', 'n_regalo'], k), 'NUOVO',
       [(0.3 * LEN[18], 'UX', 'le dodici in vetrina', True, 40, 40), (0.75 * LEN[18] + 0.4, 'FEATURE', 'la latta regalo la componi tu', True, 40, 120)])
 scene(L0(19), F0, lambda k, t: seq(['n_congedo'], k), 'NUOVO', [(0.45 * LEN[19], 'FEATURE', 'il museo si prenota qui', True, 40, 40)])
@@ -418,7 +450,7 @@ def spot_end(k, t):                                     # «Bello, vero?» sull'
 scene(P0[SI + 1] - 0.15, BVE, spot_end, 'NUOVO')
 scene(BVE, P0[SI + 2] - 0.15, lambda k, t: budget(cl((t - P0[SI + 1] - LB + 0.3) / (LEN[SI + 1] - LB)), 0))
 scene(P0[SI + 2] - 0.15, P0[SI + 3] - 0.15, lambda k, t: budget(1, k))
-scene(P0[SI + 3] - 0.15, TOTAL, lambda k, t: card('E voi?', 'scrivetemelo nei commenti', LIQ, CREAM, k))
+scene(P0[SI + 3] - 0.15, TOTAL, lambda k, t: voi_card(t - P0[SI + 3] + 0.15))
 
 CH = [('INTRO', 0, L0(3)), ('OGGI', L0(3), END(7) + 0.25), ('BRAND BOOK', END(7) + 0.25, L0(13)), ('NUOVO', L0(13), F0),
       ('SPOT', F0, P0[SI + 1] - 0.15), ('STRUMENTI', P0[SI + 1] - 0.15, TOTAL)]
@@ -449,11 +481,33 @@ def mel(fr, f):
     w = cv2.warpAffine(im, M, (MW + 2 * pad, MH + pad), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     P.paste_rgba(fr, P.SH, P.MX - 30, P.FEET - 14); P.paste_rgba(fr, w, P.MX - pad, P.FEET - MH - pad + int(MH * (1 - sy)))
 
+CALI_IM = None
+CALI_T0 = END(NL - 1) + 0.35; CALI_JUMP = 0.5
+def cali_on(fr, t, t0, hx, hy, size, fx):
+    """Calì entra da destra, salta e si accoccola sulla testa (hx, hy = centro della cima della testa)"""
+    global CALI_IM
+    if t < t0: return
+    if CALI_IM is None:
+        c = cv2.imread('/home/claude/repos/c.labstudio/social/cali-e-mel/speciale-natale-il-biglietto/assets/cali-fusa.png', cv2.IMREAD_UNCHANGED)
+        ys, xs = np.nonzero(c[..., 3] > 40); CALI_IM = c[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    k = (t - t0) / CALI_JUMP
+    w = size; h = int(CALI_IM.shape[0] * w / CALI_IM.shape[1]); sx, sy = 1.0, 1.0
+    if k < 1:
+        q = ease(k); x = lerp(fx, hx, q); y = lerp(hy - 80, hy, q) - 260 * 4 * q * (1 - q)
+    else:
+        x, y = hx, hy; e = t - t0 - CALI_JUMP
+        if e < 0.22: d = np.sin(e / 0.22 * np.pi); sx, sy = 1 + 0.12 * d, 1 - 0.14 * d        # atterra: si schiaccia un po'
+        else: sy = 1 + 0.012 * np.sin((e - 0.22) * 5.0)                                    # respira, fa le fusa
+    ww, hh = max(2, int(w * sx)), max(2, int(h * sy))
+    im = cv2.resize(CALI_IM, (ww, hh), interpolation=cv2.INTER_AREA)
+    P.paste_rgba(fr, im, int(x - ww / 2), int(y - hh))
+def cali(fr, t):
+    cali_on(fr, t, CALI_T0, P.MX + P.MW / 2 + 6, P.FEET - P.MH + 120, int(P.MW * 0.56), W + 200)
 def frame_ep(t, f, win, pill=None, subs=True):
     fr = P.frame_base.copy(); fr[WY:WY + WH, WX:WX + WW] = win
     if pill: P.paste_rgba(fr, PILLS[pill], WX + 24, WY + WH - 64)
     P.paste_rgba(fr, P.CONC, WX + WW - P.CONC.shape[1] - 20, WY + 22)
-    chapters(fr, t); mel(fr, f)
+    chapters(fr, t); mel(fr, f); cali(fr, t)
     if subs:
         for a, b, rows in SUBS:
             if a <= t < b: P.paste_rgba(fr, P.sub_img(rows), 0, WY + WH + 14); break
@@ -537,7 +591,7 @@ def events():
     ev += [(F0, 'wh1'), (F0 + CLICK / FPS, 'tap'), (F0 + CLICK / FPS + 0.1, 'paper'), (BVE, 'wh2')]
     d = LEN[SI + 1] - LB
     for r in range(len(TOOLS)): ev.append((P0[SI + 1] + LB - 0.3 + d * r / (len(TOOLS) * 1.15) + 0.05, 'pop'))
-    ev += [(P0[SI + 2] - 0.1, 'thump'), (P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop')]
+    ev += [(P0[SI + 2] - 0.1, 'thump'), (P0[SI + 3] - 0.35, 'wh2'), (P0[SI + 3], 'pop'), (CALI_T0, 'wh1'), (CALI_T0 + CALI_JUMP, 'tap'), (CALI_T0 + CALI_JUMP + 0.05, 'purr')]
     return ev
 
 if __name__ == '__main__':

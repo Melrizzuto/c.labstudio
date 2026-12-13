@@ -6,21 +6,6 @@
 <title>Amarelli — il teatro delle latte · concept non ufficiale</title>
 <meta name="description" content="Concept di redesign non ufficiale del sito Amarelli, realizzato da c.lab studio per la serie Rifatto. Non affiliato né commissionato da Amarelli.">
 <style>
-@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-normal.woff2)format('woff2');font-weight:400}
-@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-700-normal.woff2)format('woff2');font-weight:700}
-@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-900-normal.woff2)format('woff2');font-weight:900}
-@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-italic.woff2)format('woff2');font-style:italic}
-@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-700-normal.woff2)format('woff2');font-weight:700}
-@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-italic.woff2)format('woff2');font-style:italic}
-@font-face{font-family:Pinyon;src:url(fonts/pinyon-script-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-italic.woff2)format('woff2');font-style:italic}
-@font-face{font-family:FellSC;src:url(fonts/im-fell-english-sc-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Lime;src:url(fonts/limelight-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)format('woff2')}
-@font-face{font-family:Fraun;src:url(fonts/fraunces-latin-900-italic.woff2)format('woff2');font-style:italic;font-weight:900}
-@font-face{font-family:Frank;src:url(fonts/libre-franklin-latin-900-normal.woff2)format('woff2');font-weight:900}
 /* ================================================================
    AMARELLI · IL TEATRO DELLE LATTE — vintage & luxury
    firma: verde Amarelli · base: crema e liquirizia · oro solo nei filetti
@@ -172,7 +157,7 @@ h2 i,h3 i{font-weight:400}
 
 /* =========== ATTO III: la fabbrica =========== */
 .fabbrica{padding:130px 6vw 120px;text-align:center}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1300px;margin:64px auto 0;text-align:left}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;max-width:1300px;margin:64px auto 0;text-align:left}
 .step .fr{border:1px solid var(--oro-s);outline:1px solid rgba(184,137,58,.5);outline-offset:5px;padding:8px;background:var(--carta2);aspect-ratio:4/3;overflow:hidden}
 .step .fr img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .step:hover .fr img{transform:scale(1.06)}
@@ -309,12 +294,47 @@ footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;b
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* ATTO III · le radici */
+.radici{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;padding:130px 8vw 120px;background:var(--verde);color:var(--liq)}
+.radici::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-top:1px solid var(--liq);border-bottom:1px solid var(--liq);opacity:.5}
+.radici .orn{margin:0 0 22px;color:var(--liq)}
+.radici .kick{color:var(--liq)}.radici .kick::before,.radici .kick::after{background:var(--liq)}
+.radici h2{font:900 clamp(40px,4.6vw,72px)/1.02 Bodoni;margin:18px 0 22px}.radici h2 i{font-weight:400}
+.radici .lead{font-size:20px;max-width:560px}
+.rd-punti{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:26px;max-width:600px}
+.rd-punti li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding-top:22px;border-top:1px solid rgba(26,21,19,.35)}
+.rd-punti .n{font:400 44px/1 Fell;color:var(--liq)}
+.rd-punti h3{font:900 24px/1.15 Bodoni;margin:4px 0 6px}
+.rd-punti p{font-size:17px}
+.rd-src{margin-top:34px;font:italic 13px Caslon;opacity:.7}
+.rd-map{margin:0;background:var(--carta2);border:1px solid var(--liq);outline:1px solid rgba(26,21,19,.4);outline-offset:6px;padding:18px;box-shadow:0 30px 60px rgba(26,21,19,.18)}
+.rd-map svg{display:block;width:100%;height:auto}
+.step.mastro .mf{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--liq);color:var(--oro);font:italic 15px Caslon}
+.step.mastro .mf svg{width:44%;height:auto}
+.fabbrica .rd-src{text-align:center;margin-top:50px}
+@media (max-width:900px){.radici{grid-template-columns:1fr;padding:90px 6vw}.steps{grid-template-columns:1fr 1fr}}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-normal.woff2)format('woff2');font-weight:400}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-700-normal.woff2)format('woff2');font-weight:700}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-900-normal.woff2)format('woff2');font-weight:900}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-700-normal.woff2)format('woff2');font-weight:700}
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-text-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon-script-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-italic.woff2)format('woff2');font-style:italic}
+@font-face{font-family:FellSC;src:url(fonts/im-fell-english-sc-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Lime;src:url(fonts/limelight-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Fraun;src:url(fonts/fraunces-latin-900-italic.woff2)format('woff2');font-style:italic;font-weight:900}
+@font-face{font-family:Frank;src:url(fonts/libre-franklin-latin-900-normal.woff2)format('woff2');font-weight:900}
+
 </style>
 </head>
 <body>
 <div class="bar">Concept di redesign non ufficiale · non affiliato né commissionato da Amarelli</div>
 <nav id="nav">
- <div class="l"><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#fabbrica">La fabbrica</a></div>
+ <div class="l"><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#radici">Le radici</a><a href="#fabbrica">La fabbrica</a></div>
  <a class="logo" href="#muro"><img src="img/logo_bordeaux.png" alt="Amarelli"></a>
  <div class="r"><a href="#teatro">Il teatro</a><a href="#bottega">La bottega</a><button class="bag" id="bag" aria-label="Borsa">Borsa <b id="bagn">0</b></button></div>
 </nav>
@@ -397,17 +417,50 @@ footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;b
  </div>
 </section>
 
-<!-- ATTO III · la fabbrica -->
-<section class="fabbrica" id="fabbrica">
- <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Terzo atto</span>
- <h2>Dalla radice<br><i>alla latta.</i></h2>
- <p class="lead">Nel concio del Settecento si fa ancora tutto qui: la radice entra da una porta, la latta esce dall'altra. Quattro passaggi, nessuna scorciatoia.</p>
- <div class="steps">
-  <article class="step"><div class="fr"><img src="img/lav_radice.jpg" alt="Raccolta della radice di liquirizia"></div><span class="n">I.</span><h3>La radice</h3><p>Cresce spontanea lungo la costa ionica. Si raccoglie, si lava, si lascia riposare.</p></article>
-  <article class="step"><div class="fr"><img src="img/tav_1731.jpg" alt="Il concio"></div><span class="n">II.</span><h3>Il concio</h3><p>La radice viene sminuzzata e messa nelle caldaie: il succo scuro esce piano, con l'acqua e il calore.</p></article>
-  <article class="step"><div class="fr"><img src="img/tav_1978.jpg" alt="La lavorazione"></div><span class="n">III.</span><h3>La pasta</h3><p>Il succo cuoce finché diventa una pasta nera e lucida. Nient'altro dentro: solo liquirizia.</p></article>
-  <article class="step"><div class="fr"><img src="img/lav_taglio.jpg" alt="Il taglio"></div><span class="n">IV.</span><h3>Il taglio</h3><p>La pasta si stende, si taglia, si asciuga. Poi entra nella latta e il coperchio si chiude.</p></article>
+<!-- ATTO III · le radici -->
+<section class="radici" id="radici" aria-label="Le radici: la Calabria e la costa ionica">
+ <div class="rd-txt">
+  <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Terzo atto</span>
+  <h2>Le radici.<br><i>Calabria, costa ionica.</i></h2>
+  <p class="lead">Prima della latta c'è una pianta: la <i>Glycyrrhiza glabra</i>, che vuol dire «radice dolce». Lungo la costa ionica, tra il mare e la Sila, cresce più dolce che altrove.</p>
+  <ol class="rd-punti">
+   <li><span class="n">I.</span><div><h3>Prima della fabbrica, la terra.</h3><p>Già nel Cinquecento gli Amarelli commerciavano a Rossano la radice di liquirizia. Nel 1731 accendono il concio, e la radice diventa succo.</p></div></li>
+   <li><span class="n">II.</span><div><h3>Più dolce, per questo pura.</h3><p>La radice calabrese ha una dolcezza tutta sua: per questo la liquirizia pura può restare così, senza aromi aggiunti.</p></div></li>
+   <li><span class="n">III.</span><div><h3>Un luogo, un nome.</h3><p>Contrada Amarelli, a Rossano, sulla statale 106: la fabbrica, il museo e la famiglia, da dodici generazioni nello stesso posto.</p></div></li>
+  </ol>
+  <p class="rd-src">Fonti: Gambero Rosso, Il Fatto Alimentare, Idealista, Fortune Italia.</p>
  </div>
+ <figure class="rd-map"><svg viewBox="0 0 560 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La Calabria: la costa ionica e Rossano">
+<path d="M116.9,145.0 L119.3,172.0 L154.2,259.0 L177.6,307.0 L186.9,376.0 L214.9,451.0 L205.5,496.0 L144.9,511.0 L128.6,529.0 L144.9,589.0 L102.9,640.0 L86.6,682.0 L109.9,739.0 L182.2,739.0 L203.2,688.0 L228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0 L214.9,124.0 L163.6,130.0 L116.9,145.0 Z" fill="#F3EBDD" stroke="#B8893A" stroke-width="1.6"/>
+<path d="M116.9,145.0 L119.3,172.0 L154.2,259.0 L177.6,307.0 L186.9,376.0 L214.9,451.0 L205.5,496.0 L144.9,511.0 L128.6,529.0 L144.9,589.0 L102.9,640.0 L86.6,682.0 L109.9,739.0 L182.2,739.0 L203.2,688.0 L228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0 L214.9,124.0 L163.6,130.0 L116.9,145.0 Z" fill="none" stroke="#B8893A" stroke-width=".7" transform="translate(5 5)" opacity=".55"/>
+<path d="M228.8,643.0 L261.5,619.0 L301.1,580.0 L296.5,508.0 L312.8,469.0 L368.7,433.0 L406.0,442.0 L424.7,439.0 L448.0,406.0 L431.7,391.0 L438.7,295.0 L431.7,304.0 L413.0,295.0 L389.7,265.0 L324.4,226.0 L296.5,220.0 L280.1,190.0 L291.8,154.0 L303.5,82.0" fill="none" stroke="#1A1513" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+<path d="M270.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M283.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M296.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M309.5,331.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M165.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M178.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M191.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/><path d="M204.5,646.0 q 6.5,-12 13,0" fill="none" stroke="#B8893A" stroke-width="1.3"/>
+<circle cx="315.1" cy="235.0" r="30" fill="none" stroke="#B8893A" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M315.1,220.0 L326.1,235.0 L315.1,250.0 L304.1,235.0 Z" fill="#1A1513" stroke="#B8893A" stroke-width="1.5"/>
+<text x="345.1" y="195.0" style="font-family:Bodoni,serif;font-weight:900;font-size:26px" fill="#1A1513">Rossano</text>
+<text x="345.1" y="217.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:16px" fill="#1A1513">Contrada Amarelli, dal 1731</text>
+<text x="389.7" y="670.0" style="font-family:Bodoni,serif;font-weight:700;letter-spacing:.28em;font-size:12px" fill="#B8893A">MAR IONIO</text>
+<text x="33.0" y="430.0" style="font-family:Bodoni,serif;font-weight:700;letter-spacing:.28em;font-size:12px" fill="#B8893A">MAR TIRRENO</text>
+<text x="278.5" y="351.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:14px" fill="#1A1513">Sila</text>
+<text x="153.5" y="666.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:14px" fill="#1A1513">Aspromonte</text>
+<text x="389.7" y="524.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:15px" fill="#1A1513">la costa ionica,</text>
+<text x="389.7" y="544.0" style="font-family:Caslon,Georgia,serif;font-style:italic;font-size:15px" fill="#1A1513">dove cresce la radice</text>
+</svg></figure>
+</section>
+
+<!-- ATTO IV · la fabbrica -->
+<section class="fabbrica" id="fabbrica">
+ <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Quarto atto</span>
+ <h2>Dalla radice<br><i>alla latta.</i></h2>
+ <p class="lead">Il metodo è cambiato con il tempo, la cura no: ancora oggi è un mastro liquiriziaio a decidere quando la pasta è pronta. Cinque passaggi, nessuna scorciatoia.</p>
+ <div class="steps">
+  <article class="step"><div class="fr"><img src="img/lav_radice.jpg" alt="Raccolta della radice di liquirizia"></div><span class="n">I.</span><h3>La radice</h3><p>Si raccoglie lungo la costa ionica, si lava e si sminuzza.</p></article>
+  <article class="step"><div class="fr"><img src="img/tav_1731.jpg" alt="Il concio"></div><span class="n">II.</span><h3>Il succo</h3><p>Dal 1731 il succo si estrae dalla radice con acqua e calore. Dagli anni Sessanta, con un sistema brevettato.</p></article>
+  <article class="step"><div class="fr"><img src="img/tav_1978.jpg" alt="La lavorazione"></div><span class="n">III.</span><h3>La pasta</h3><p>Il succo si concentra fino a diventare una pasta nera. Nella liquirizia pura, nient'altro dentro.</p></article>
+  <article class="step mastro"><div class="fr"><div class="mf"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 6"/><path d="M60 28 L80 60 L60 92 L40 60 Z" fill="#1A1513" stroke="currentColor" stroke-width="1.5"/><path d="M60 16 V8 M60 112 V104 M16 60 H8 M112 60 H104" stroke="currentColor" stroke-width="1.5"/></svg><span>il punto giusto</span></div></div><span class="n">IV.</span><h3>Il mastro liquiriziaio</h3><p>Controlla il momento esatto in cui la pasta si solidifica. Questo, ancora oggi, non lo decide una macchina.</p></article>
+  <article class="step"><div class="fr"><img src="img/lav_taglio.jpg" alt="Il taglio"></div><span class="n">V.</span><h3>Vapore e taglio</h3><p>La pasta si lucida con il vapore, si trafila e si taglia nelle forme di ogni latta. Poi il coperchio si chiude.</p></article>
+ </div>
+ <p class="rd-src">Fonti: Il Fatto Alimentare, Idealista, Gambero Rosso.</p>
 </section>
 
 <!-- INTERVALLO · la bottega -->
@@ -433,7 +486,7 @@ footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;b
 
 <!-- ATTO IV · il teatro -->
 <section class="teatro" id="teatro">
- <span class="kick">Quarto atto</span>
+ <span class="kick">Quinto atto</span>
  <h2>Passa di mano<br><i>in mano.</i></h2>
  <p class="lead">Da una cucina di Rossano nel 1952 fino a oggi. Quarantasei secondi: alza il volume.</p>
  <div class="boccascena">
@@ -448,7 +501,7 @@ footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;b
 
 <!-- ATTO V · le cartoline -->
 <section class="tua" id="cartoline">
- <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Quinto atto</span>
+ <svg class="orn" viewBox="0 0 420 40" aria-hidden="true"><path d="M10 20 H170 M250 20 H410" stroke="currentColor"/><path d="M170 20 C185 4 200 4 210 20 C220 36 235 36 250 20 C235 4 220 4 210 20 C200 36 185 36 170 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M210 11 L216 20 L210 29 L204 20 Z" fill="currentColor"/></svg><span class="kick">Sesto atto</span>
  <h2>E la tua latta,<br><i>che storia ha?</i></h2>
  <p class="lead">Dove la tenevi? Cosa ci nascondevi dentro, quando era vuota? Scrivilo su una cartolina.</p>
  <div class="slots"><div class="card"><span class="stp">1731</span><span class="pm">Rossano</span><div class="q">Dove mi tenevi?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>Rossano · 19__</small></div><div class="card"><span class="stp">1919</span><span class="pm">Milano</span><div class="q">Cosa ci nascondevi?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>Milano · 19__</small></div><div class="card"><span class="stp">1978</span><span class="pm">New York</span><div class="q">Chi te l'ha regalata?</div><div class="ln" contenteditable="true" spellcheck="false"></div><button class="snd">Imbuca</button><small>New York · 19__</small></div></div>
@@ -471,7 +524,7 @@ footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;b
 <footer class="ft">
  <div class="fcols">
   <div class="fbrand"><img src="img/logo_bordeaux.png" alt="Amarelli"><p>Fabbrica di liquirizia<br>Rossano, Calabria · dal 1731</p></div>
-  <div><h4>Lo spettacolo</h4><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#fabbrica">La fabbrica</a><a href="#teatro">Il teatro</a></div>
+  <div><h4>Lo spettacolo</h4><a href="#compagnia">La compagnia</a><a href="#storia">La storia</a><a href="#radici">Le radici</a><a href="#fabbrica">La fabbrica</a><a href="#teatro">Il teatro</a></div>
   <div><h4>La bottega</h4><a href="#bottega">Le dodici latte</a><a href="#regalo">Latta regalo</a><a href="#cartoline">#LaMiaLatta</a></div>
   <div><h4>Servizio</h4><a href="#congedo">Museo</a><a href="#congedo">Newsletter e negozi</a></div>
  </div>
