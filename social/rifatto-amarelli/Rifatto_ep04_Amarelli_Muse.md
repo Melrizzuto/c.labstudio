@@ -33,7 +33,7 @@ Rifatto ep.04 · Amarelli 🖤
 Le latte di liquirizia Amarelli sono tra le confezioni più belle mai fatte in Italia. Sono perfino al MoMA di New York.
 Sul sito di oggi però quasi non si vedono.
 
-Così ho ripensato tutto intorno alla latta: un brand book, dodici latte che si aprono, Arlecchino come protagonista e uno spot dietro il sipario.
+Così ho ripensato tutto intorno alla latta. Prima e dopo: la home, i prodotti, la storia, il museo. Più un brand book, dodici latte che si aprono, Arlecchino come protagonista e uno spot dietro il sipario.
 
 E voi, cosa ne pensate? Vale la pena farlo vedere ad Amarelli? Lasciate un like se siete d'accordo, o scrivetemelo nei commenti 👇
 
@@ -54,7 +54,7 @@ Concept non ufficiale, non affiliato né commissionato da Amarelli. Contiene imm
 Voi quale latta aprireste per prima? 🖤 Io la Spezzatina.
 ```
 
-**File video:** `rifatto-amarelli-reel-9x16.mp4` (da fornire in chat).
+**File video:** `rifatto-amarelli-reel-9x16.mp4` (1:57, 9:16, da fornire in chat).
 
 **Link YouTube:** da fornire (Mel lo aggiunge dopo aver pubblicato la puntata).
 
@@ -63,7 +63,8 @@ Voi quale latta aprireste per prima? 🖤 Io la Spezzatina.
 - **Etichetta IA obbligatoria:** al momento della pubblicazione attivare l'etichetta «Creato con IA» / «Informazioni IA». Lo spot dentro il video mostra persone realistiche generate con l'IA.
 - **Mai togliere** la frase «Concept non ufficiale, non affiliato né commissionato da Amarelli».
 - **Niente call to action commerciale:** nessun «scrivimi per un preventivo» o simili. L'unica domanda è quella della caption.
-- **Musica:** già nel video (originale). Non aggiungere musica di Instagram sopra.
+- **Musica:** già nel video (originale, con la sigla del reel intera). Non aggiungere musica di Instagram sopra.
+- **Sottotitoli:** già nel video. Non attivare i sottotitoli automatici sopra.
 - **Copertina del Reel:** usare il fotogramma con Arlecchino sul palco (primi secondi). Se serve un file a parte, va fornito come `rifatto-amarelli-copertina.jpg`.
 
 #### Stesso giorno · TikTok (se Muse non lo gestisce, lo pubblica Mel a mano)
@@ -130,6 +131,7 @@ c.lab studio · Milano · @c.labstudio.milano
 - **Higgsfield:** immagini e video.
 - **Kling AI:** video.
 - **ElevenLabs:** voci, latte, Arlecchino, video.
+- **Rhubarb Lip Sync (gratis):** labbra di Mel a tempo con la voce.
 - **Blender:** 3D.
 - **Hyperframe:** montaggio dello spot.
 
