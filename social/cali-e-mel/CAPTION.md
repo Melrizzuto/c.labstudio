@@ -136,6 +136,8 @@ Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ---
 
+> **Musica (da ep. 5 in poi):** i video sono senza musica di sottofondo. Aggiungila nell'app dalla libreria (♪ Audio), con audio originale a 100 e musica a 10–15, così si sente il «toc toc». Non scrivere la riga «Musica:» nella caption.
+
 ## Ep. 5 — Minimal, ma con più cose (martedì 15 dicembre)
 
 **YouTube, titolo:** "Lo voglio minimal… ma con più cose" ✨ | Calì & Mel ep. 5
@@ -152,7 +154,6 @@ Indovina com'è finita. 😐
 La richiesta più contraddittoria che hai ricevuto? 👇
 
 Calì & Mel · ep. 5
-Musica: "The Builder" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #webdesign #uxdesign #uidesign #minimal #clienti #freelance #vitadadesigner #designhumor #gatti #calìemel
 ```
@@ -174,7 +175,6 @@ E domattina? 👀
 Quanto dura il TUO "minuto"? 👇
 
 Calì & Mel · ep. 6
-Musica: "Hidden Agenda" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #designer #graphicdesign #freelance #clienti #deadline #vitadadesigner #designhumor #revisioni #gatti #calìemel
 ```
@@ -198,7 +198,6 @@ Per fortuna c'è ancora qualcuno che mi dice di no. 🐾
 Anche la tua AI ti dà sempre ragione? 👇
 
 Calì & Mel · ep. 7
-Musica: "Sneaky Snitch" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #designer #uxdesign #ai #claude #intelligenzaartificiale #designhumor #vitadadesigner #productdesign #gatti #calìemel
 ```
@@ -206,7 +205,6 @@ Musica: "Sneaky Snitch" Kevin MacLeod (incompetech.com), CC BY 4.0
 **TikTok:**
 ```
 La mia AI mi dà sempre ragione 🤖 Per fortuna c'è Calì 🐾 Anche la tua? 👇
-Musica: "Sneaky Snitch" Kevin MacLeod (incompetech.com), CC BY 4.0
 #designer #ai #designhumor #claude #calìemel
 ```
 
@@ -229,7 +227,6 @@ Indovina quale è finita nella slide del board. 😐
 Il grafico più «creativo» che ti hanno chiesto? 👇
 
 Calì & Mel · ep. 8
-Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #dashboard #dataviz #uxdesign #uidesign #kpi #productdesign #designhumor #vitadadesigner #gatti #calìemel
 ```
@@ -237,7 +234,6 @@ Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 **TikTok:**
 ```
 «Lo fai andare in su?» 📈 Il grafico. Non le vendite. Il tuo grafico più creativo? 👇
-Musica: "Investigations" Kevin MacLeod (incompetech.com), CC BY 4.0
 #dashboard #dataviz #designhumor #uxdesign #calìemel
 ```
 
@@ -261,7 +257,6 @@ Non il mio progetto. 📦
 Anche il tuo capo è così? Taggalo 👇
 
 Calì & Mel · ep. 9
-Musica: "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #gatti #catsofinstagram #designer #designhumor #packagingdesign #vitadadesigner #capo #calìemel
 ```
@@ -269,7 +264,6 @@ Musica: "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com), CC BY 4.0
 **TikTok:**
 ```
 La mia cliente più difficile: la mia gatta 🐟 47 versioni, e alla fine ha approvato… la scatola 📦 Il tuo capo è così? 👇
-Musica: "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com), CC BY 4.0
 #gatti #designer #designhumor #catsoftiktok #calìemel
 ```
 
@@ -308,7 +302,6 @@ Buon Natale da c.lab studio (e dalla Boss).
 Anche il tuo gatto gioca con le palline dell'albero? 👇
 
 Calì & Mel · speciale Natale
-Musica: "Deck the Halls B" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #natale #gatti #catsofinstagram #designer #designhumor #buonnatale #vitadadesigner #calìemel
 ```
@@ -316,7 +309,6 @@ Musica: "Deck the Halls B" Kevin MacLeod (incompetech.com), CC BY 4.0
 **TikTok:**
 ```
 Il biglietto di Natale per la Boss 🎄 9 versioni… «chi se ne frega, qui ci sono le palline!» Il tuo gatto è così? 👇
-Musica: "Deck the Halls B" Kevin MacLeod (incompetech.com), CC BY 4.0
 #natale #gatti #designhumor #catsoftiktok #calìemel
 ```
 
@@ -350,7 +342,6 @@ E alle 00:00:01 arriva un messaggio. 👀
 Il tuo buon proposito per il 2027? 👇
 
 Calì & Mel · speciale Capodanno
-Musica: "Fluffing a Duck" Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #capodanno #buonipropositi #designer #freelance #designhumor #gatti #vitadadesigner #calìemel
 ```
@@ -358,7 +349,6 @@ Musica: "Fluffing a Duck" Kevin MacLeod (incompetech.com), CC BY 4.0
 **TikTok:**
 ```
 Buoni propositi 2027 🥂 poi alle 00:00:01 arriva il cliente 👀 Il tuo proposito? 👇
-Musica: "Fluffing a Duck" Kevin MacLeod (incompetech.com), CC BY 4.0
 #capodanno #freelance #designhumor #gatti #calìemel
 ```
 
