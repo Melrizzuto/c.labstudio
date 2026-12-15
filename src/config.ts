@@ -3,7 +3,7 @@
 export const SITE_URL = 'https://clabstudiomilano.com';
 export const YOUTUBE_URL = 'https://www.youtube.com/@c.labstudio.milano';
 export const GITHUB_URL = 'https://github.com/Melrizzuto';
-export const EMAIL = 'melrizzuto4@gmail.com';
+export const EMAIL = 'ciao@clabstudiomilano.com';
 /** a free 30-minute call, booked on Calendly (the free plan: no payments, no prices) */
 export const CALENDLY_URL = 'https://calendly.com/melrizzuto4/30min';
 /** Melania's profiles, in the order of the footer pills (Instagram handle: @c.labstudio.milano) */
