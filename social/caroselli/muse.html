@@ -97,6 +97,15 @@ section.board::after{mix-blend-mode:screen;opacity:.1}
 .chalk{position:absolute;left:84px;right:84px;bottom:52px;height:16px;background:#c9a36b;border-radius:8px;z-index:3}
 .lesson{position:absolute;left:84px;top:150px;font:700 34px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
 section.pink,section.ink{background-image:none}
+section.aula{background:#f6d58e}
+section.aula::after{opacity:.07}
+.chalkt{filter:url(#chalk);z-index:5}
+.h2 em,.title em{position:relative;z-index:0}
+.h2 em::after{content:"";position:absolute;left:-8px;right:-8px;bottom:4px;height:34px;background:#ffd23f;filter:url(#wax);z-index:-1;opacity:.9}
+.ink .h2 em::after{background:#2f6fd8}
+.chat .msg b{background:none;position:relative;z-index:0}
+.chat .msg b::after{content:"";position:absolute;left:-4px;right:-4px;top:4px;bottom:0;background:#ffe36b;filter:url(#wax);z-index:-1}
+section.pink::before{opacity:.3}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
@@ -111,14 +120,123 @@ section.pink,section.ink{background-image:none}
     <feComposite in="rough" in2="mask" operator="in" />
   </filter></defs></svg>
 
-<section class="board">
-  <div class="frame"></div><div class="chalk"></div>
-  <p class="kick" style="top:90px;left:100px">Calì &amp; Mel a scuola</p><p class="num" style="top:90px;right:100px">01/09</p>
-  <p class="lesson" style="top:170px;left:100px">lezione 1 · intelligenza artificiale</p>
-  <h1 class="title" style="top:250px;left:100px;right:100px">Muse, l'IA di Meta: come usarla per <em>Instagram</em></h1>
-  <p class="sub" style="top:880px;left:104px;right:440px">Con le frasi esatte da scrivergli. Prendete appunti ✏️</p>
-  <img class="mel" src="assets/mel-felt.png" style="left:640px;top:760px;width:340px;z-index:4" alt="" />
-  <p class="handle" style="left:100px;bottom:100px;z-index:4">@c.labstudio.milano</p><span class="swipe" style="right:100px;bottom:100px;z-index:4">scorri →</span>
+<section class="aula">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
+<defs>
+  <!-- wax crayon: wobbly edge + waxy grain with paper showing through -->
+  <filter id="wax" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.16" numOctaves="3" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="wax2" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.12 1.1" numOctaves="3" seed="2" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.95" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="smudge"><feGaussianBlur stdDeviation="14"/></filter>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+    <path d="M0 7 H14" stroke="#000" stroke-width="3" opacity=".14"/></pattern>
+  <pattern id="hatch2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(62)">
+    <path d="M0 5 H10" stroke="#000" stroke-width="2.4" opacity=".12"/></pattern>
+</defs>
+
+<!-- WALL -->
+<g filter="url(#wax)"><rect x="-20" y="-20" width="1120" height="1110" fill="#f6d58e"/></g>
+<rect x="0" y="0" width="1080" height="1090" fill="url(#hatch)" filter="url(#wax2)" opacity=".7"/>
+<!-- wainscot -->
+<g filter="url(#wax2)">
+  <rect x="-20" y="1000" width="1120" height="170" fill="#e0866a"/>
+  <rect x="-20" y="990" width="1120" height="22" fill="#b4563d"/>
+  <g stroke="#b4563d" stroke-width="6">
+    <path d="M60 1030 V1160"/><path d="M200 1030 V1160"/><path d="M340 1030 V1160"/><path d="M480 1030 V1160"/><path d="M620 1030 V1160"/><path d="M760 1030 V1160"/><path d="M900 1030 V1160"/><path d="M1040 1030 V1160"/></g>
+</g>
+<!-- FLOOR -->
+<g filter="url(#wax)">
+  <rect x="-20" y="1160" width="1120" height="210" fill="#b8733f"/>
+  <g stroke="#8a4f26" stroke-width="5"><path d="M-20 1215 H1100"/><path d="M-20 1275 H1100"/><path d="M-20 1335 H1100"/>
+  <path d="M150 1160 V1215"/><path d="M520 1160 V1215"/><path d="M880 1160 V1215"/><path d="M330 1215 V1275"/><path d="M700 1215 V1275"/><path d="M90 1275 V1335"/><path d="M610 1275 V1335"/><path d="M980 1275 V1335"/></g>
+</g>
+
+<!-- BLACKBOARD -->
+<g filter="url(#wax2)">
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="#9a5f2e"/>
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="url(#hatch2)"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="92" y="130" width="896" height="596" rx="8" fill="#2d5a47"/>
+</g>
+<!-- old wiped chalk -->
+<g filter="url(#smudge)" opacity=".22" fill="none" stroke="#e8efe6" stroke-width="40" stroke-linecap="round">
+  <path d="M150 640 C 300 600, 420 690, 560 630 S 820 600, 930 660"/>
+  <path d="M700 200 C 780 240, 860 190, 940 230"/>
+</g>
+<!-- frame inner shadow line -->
+<g filter="url(#wax2)" fill="none" stroke="#6e3f1b" stroke-width="8"><rect x="92" y="130" width="896" height="596" rx="8"/></g>
+<!-- chalk tray -->
+<g filter="url(#wax2)">
+  <rect x="40" y="752" width="1000" height="34" rx="10" fill="#7d4a22"/>
+  <rect x="40" y="782" width="1000" height="10" rx="5" fill="#5e3416"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="640" y="734" width="70" height="18" rx="9" fill="#fffaf0"/>
+  <rect x="724" y="738" width="48" height="14" rx="7" fill="#ffd23f"/>
+  <rect x="786" y="736" width="58" height="16" rx="8" fill="#ff8fc4"/>
+  <!-- felt eraser -->
+  <rect x="860" y="710" width="120" height="42" rx="8" fill="#5c6f8f"/>
+  <rect x="860" y="740" width="120" height="12" rx="4" fill="#d8d3c6"/>
+</g>
+
+<!-- TEACHER DESK (cattedra) -->
+<g filter="url(#wax2)">
+  <!-- legs -->
+  <rect x="560" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <rect x="990" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <!-- front modesty panel -->
+  <rect x="590" y="1050" width="400" height="140" fill="#c9844b"/>
+  <rect x="590" y="1050" width="400" height="140" fill="url(#hatch)"/>
+  <rect x="620" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <rect x="800" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <!-- top -->
+  <rect x="540" y="1020" width="500" height="36" rx="8" fill="#9a5f2e"/>
+  <rect x="540" y="1048" width="500" height="10" rx="4" fill="#6e3f1b"/>
+</g>
+<!-- things on desk -->
+<g filter="url(#wax)">
+  <!-- books -->
+  <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
+  <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
+  <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
+  <!-- apple -->
+  <circle cx="852" cy="990" r="30" fill="#e0302a"/>
+  <path d="M852 962 q2 -16 10 -22" stroke="#5b3410" stroke-width="6" fill="none"/>
+  <path d="M858 952 q18 -12 30 0 q-14 12 -30 0z" fill="#3aa64a"/>
+  <!-- crayon cup -->
+  <rect x="930" y="940" width="70" height="80" rx="8" fill="#f2c230"/>
+  <rect x="938" y="902" width="14" height="44" rx="3" fill="#e8463a"/>
+  <rect x="956" y="896" width="14" height="50" rx="3" fill="#2f6fd8"/>
+  <rect x="974" y="906" width="14" height="40" rx="3" fill="#2e9e3e"/>
+</g>
+</svg>
+
+  <div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">Calì &amp; Mel a scuola</div>
+  <div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;color:#d7e6da">01/09</div>
+  <div class="chalkt" style="position:absolute;left:130px;top:215px;font:700 50px/1 'Caveat',cursive;color:#ffb3d6">Lezione 1 · intelligenza artificiale</div>
+  <h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:280px;font:700 112px/.95 'Caveat',cursive;color:#f7f5ec">Muse, l'IA di Meta:<br />come usarla<br />per <span style="color:#ffe27a">Instagram</span></h1>
+  <img src="assets/mel-felt.png" style="position:absolute;left:100px;top:672px;width:246px;filter:drop-shadow(10px 14px 0 rgba(60,30,10,.28))" alt="" />
+  <div class="wax-note" style="position:absolute;left:390px;top:840px;width:300px;rotate:-3deg;background:#fff6c9;padding:22px 24px;font:700 40px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25)">con le frasi esatte da copiare ✂️</div>
+  <p class="handle" style="color:#fff6e0;bottom:60px">@c.labstudio.milano</p><span class="swipe" style="bottom:52px">scorri →</span>
 </section>
 <section>
   <div class="margin"></div>
@@ -188,12 +306,94 @@ section.pink,section.ink{background-image:none}
   <p class="cap" style="bottom:130px;font-size:56px">Claude pensa il mese.<br /><em>Muse lo mette online.</em></p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
-<section class="pink">
-  <p class="kick" style="color:var(--ink)">📚 compiti per casa</p><p class="num" style="color:var(--ink)">09/09</p>
-  <h1 class="title" style="font-size:96px;top:150px">Cosa gli faresti fare <em style="color:#fff">per primo?</em></h1>
-  <div class="opt" style="top:520px;right:400px"><div><span>A</span>il piano</div><div><span>B</span>gli orari</div><div><span>C</span>pubblicare</div></div>
-  <p class="sub" style="top:1000px;right:420px;color:var(--ink);font-size:40px">Rispondi A, B o C 👇<br />Calì corregge 🐾<br />🔖 Salva per il prossimo mese</p>
-  <img class="mel" src="assets/mel-felt.png" style="left:660px;top:860px;width:340px" alt="" />
-  <p class="handle" style="color:var(--ink)">@c.labstudio.milano</p>
+<section class="aula">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
+
+
+<!-- WALL -->
+<g filter="url(#wax)"><rect x="-20" y="-20" width="1120" height="1110" fill="#f6d58e"/></g>
+<rect x="0" y="0" width="1080" height="1090" fill="url(#hatch)" filter="url(#wax2)" opacity=".7"/>
+<!-- wainscot -->
+<g filter="url(#wax2)">
+  <rect x="-20" y="1000" width="1120" height="170" fill="#e0866a"/>
+  <rect x="-20" y="990" width="1120" height="22" fill="#b4563d"/>
+  <g stroke="#b4563d" stroke-width="6">
+    <path d="M60 1030 V1160"/><path d="M200 1030 V1160"/><path d="M340 1030 V1160"/><path d="M480 1030 V1160"/><path d="M620 1030 V1160"/><path d="M760 1030 V1160"/><path d="M900 1030 V1160"/><path d="M1040 1030 V1160"/></g>
+</g>
+<!-- FLOOR -->
+<g filter="url(#wax)">
+  <rect x="-20" y="1160" width="1120" height="210" fill="#b8733f"/>
+  <g stroke="#8a4f26" stroke-width="5"><path d="M-20 1215 H1100"/><path d="M-20 1275 H1100"/><path d="M-20 1335 H1100"/>
+  <path d="M150 1160 V1215"/><path d="M520 1160 V1215"/><path d="M880 1160 V1215"/><path d="M330 1215 V1275"/><path d="M700 1215 V1275"/><path d="M90 1275 V1335"/><path d="M610 1275 V1335"/><path d="M980 1275 V1335"/></g>
+</g>
+
+<!-- BLACKBOARD -->
+<g filter="url(#wax2)">
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="#9a5f2e"/>
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="url(#hatch2)"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="92" y="130" width="896" height="596" rx="8" fill="#2d5a47"/>
+</g>
+<!-- old wiped chalk -->
+<g filter="url(#smudge)" opacity=".22" fill="none" stroke="#e8efe6" stroke-width="40" stroke-linecap="round">
+  <path d="M150 640 C 300 600, 420 690, 560 630 S 820 600, 930 660"/>
+  <path d="M700 200 C 780 240, 860 190, 940 230"/>
+</g>
+<!-- frame inner shadow line -->
+<g filter="url(#wax2)" fill="none" stroke="#6e3f1b" stroke-width="8"><rect x="92" y="130" width="896" height="596" rx="8"/></g>
+<!-- chalk tray -->
+<g filter="url(#wax2)">
+  <rect x="40" y="752" width="1000" height="34" rx="10" fill="#7d4a22"/>
+  <rect x="40" y="782" width="1000" height="10" rx="5" fill="#5e3416"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="640" y="734" width="70" height="18" rx="9" fill="#fffaf0"/>
+  <rect x="724" y="738" width="48" height="14" rx="7" fill="#ffd23f"/>
+  <rect x="786" y="736" width="58" height="16" rx="8" fill="#ff8fc4"/>
+  <!-- felt eraser -->
+  <rect x="860" y="710" width="120" height="42" rx="8" fill="#5c6f8f"/>
+  <rect x="860" y="740" width="120" height="12" rx="4" fill="#d8d3c6"/>
+</g>
+
+<!-- TEACHER DESK (cattedra) -->
+<g filter="url(#wax2)">
+  <!-- legs -->
+  <rect x="560" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <rect x="990" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <!-- front modesty panel -->
+  <rect x="590" y="1050" width="400" height="140" fill="#c9844b"/>
+  <rect x="590" y="1050" width="400" height="140" fill="url(#hatch)"/>
+  <rect x="620" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <rect x="800" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <!-- top -->
+  <rect x="540" y="1020" width="500" height="36" rx="8" fill="#9a5f2e"/>
+  <rect x="540" y="1048" width="500" height="10" rx="4" fill="#6e3f1b"/>
+</g>
+<!-- things on desk -->
+<g filter="url(#wax)">
+  <!-- books -->
+  <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
+  <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
+  <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
+  <!-- apple -->
+  <circle cx="852" cy="990" r="30" fill="#e0302a"/>
+  <path d="M852 962 q2 -16 10 -22" stroke="#5b3410" stroke-width="6" fill="none"/>
+  <path d="M858 952 q18 -12 30 0 q-14 12 -30 0z" fill="#3aa64a"/>
+  <!-- crayon cup -->
+  <rect x="930" y="940" width="70" height="80" rx="8" fill="#f2c230"/>
+  <rect x="938" y="902" width="14" height="44" rx="3" fill="#e8463a"/>
+  <rect x="956" y="896" width="14" height="50" rx="3" fill="#2f6fd8"/>
+  <rect x="974" y="906" width="14" height="40" rx="3" fill="#2e9e3e"/>
+</g>
+</svg>
+
+  <div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">📚 compiti per casa</div>
+  <div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;color:#d7e6da">09/09</div>
+  <h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:220px;font:700 92px/.95 'Caveat',cursive;color:#f7f5ec">Cosa gli faresti fare<br /><span style="color:#ffe27a">per primo?</span></h1>
+  <div class="chalkt" style="position:absolute;left:440px;top:440px;font:700 70px/1.18 'Caveat',cursive;color:#f7f5ec">A) il piano del mese<br />B) gli orari<br />C) pubblicare</div>
+  <img src="assets/mel-felt.png" style="position:absolute;left:100px;top:672px;width:246px;filter:drop-shadow(10px 14px 0 rgba(60,30,10,.28))" alt="" />
+  <div style="position:absolute;left:390px;top:830px;width:330px;rotate:-3deg;background:#fff6c9;padding:22px 24px;font:700 40px/1.08 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25)">Rispondi A, B o C nei commenti 👇<br />Calì corregge 🐾</div>
+  <p class="handle" style="color:#fff6e0;bottom:60px">@c.labstudio.milano</p><span class="swipe" style="bottom:52px">🔖 salva</span>
 </section>
 </body></html>
