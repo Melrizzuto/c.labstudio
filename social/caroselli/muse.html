@@ -1,0 +1,141 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+@font-face { font-family: "Outfit"; src: url("assets/outfit-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Figtree"; src: url("assets/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+@font-face { font-family: "Caveat"; src: url("assets/caveat-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Space Mono"; src: url("assets/spacemono-700.woff2") format("woff2"); font-weight: 700; }
+:root { --paper: #f7efe1; --ink: #16130f; --pink: #f25aa6; --note: #c81d74; --sun: #ffc21a; --cobalt: #1d3fd1; --red: #d6281c; --leaf: #2e9e3e; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #555; font-family: "Figtree", sans-serif; color: var(--ink); }
+section { position: relative; width: 1080px; height: 1350px; overflow: hidden; margin: 0 0 20px;
+  background: var(--paper) radial-gradient(rgba(22, 19, 15, 0.12) 2.4px, transparent 2.8px) 0 0 / 44px 44px; }
+section.ink { background: var(--ink); color: #fff8ea; }
+section.pink { background: var(--pink) radial-gradient(rgba(255, 255, 255, 0.28) 2.6px, transparent 3px) 0 0 / 44px 44px; }
+/* print treatment, as on the site */
+section::before { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; mix-blend-mode: multiply; opacity: .2; background: url("assets/paper.webp") 0 0 / 512px 512px; }
+section::after { content: ""; position: absolute; inset: 0; z-index: 51; pointer-events: none; mix-blend-mode: multiply; opacity: .13; background: url("assets/grain-day.webp") 0 0 / 256px 256px; }
+section.ink::after { mix-blend-mode: screen; opacity: .08; }
+.riso { filter: url(#riso); }
+.box { position: relative; border: 7px solid transparent; border-radius: 40px; }
+.box::before { content: ""; position: absolute; inset: -7px; border: 7px solid var(--ink); border-radius: inherit; pointer-events: none;
+  -webkit-mask: url("assets/riso-mask.webp") 0 0 / 512px 512px; mask: url("assets/riso-mask.webp") 0 0 / 512px 512px; }
+.kick { position: absolute; left: 80px; top: 70px; font: 700 30px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--note); }
+.num { position: absolute; right: 80px; top: 70px; font: 700 30px/1 "Space Mono", monospace; color: #8a8178; }
+.ink .num { color: var(--sun); }
+.swipe { position: absolute; right: 80px; bottom: 70px; padding: 16px 26px; border-radius: 999px; background: var(--ink); color: var(--sun); font: 700 30px/1 "Space Mono", monospace; }
+.handle { position: absolute; left: 80px; bottom: 76px; font: 700 28px/1 "Space Mono", monospace; color: #8a8178; }
+.ink .handle { color: var(--sun); }
+.title { position: absolute; left: 80px; right: 80px; top: 170px; font: 900 132px/0.92 "Outfit", sans-serif; letter-spacing: -0.05em; }
+.title em { font-style: normal; color: var(--note); }
+.ink .title em { color: var(--pink); }
+.sub { position: absolute; left: 84px; right: 80px; font: 600 44px/1.2 "Figtree", sans-serif; color: #4a4238; }
+.sticker { position: absolute; padding: 16px 26px; border-radius: 999px; background: #3be36b; border: 6px solid var(--ink); outline: 6px solid #fff; font: 900 38px/1 "Outfit", sans-serif; text-transform: uppercase; }
+img.mel { position: absolute; }
+.label { font: 700 30px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+/* dictionary */
+.says { position: absolute; left: 80px; right: 80px; top: 230px; }
+.says .label { color: var(--note); margin-bottom: 22px; }
+.says .bubble { background: #fff; padding: 40px 46px 46px; border-radius: 46px 46px 46px 10px; box-shadow: 12px 12px 0 var(--ink); font: 800 74px/1.06 "Figtree", sans-serif; letter-spacing: -0.02em; }
+.means { position: absolute; left: 80px; right: 80px; top: 720px; }
+.means .label { color: var(--ink); margin-bottom: 22px; }
+.means .band { background: var(--ink); color: #fff8ea; padding: 38px 44px 44px; border-radius: 30px; font: 900 76px/1.02 "Outfit", sans-serif; letter-spacing: -0.035em; }
+.means .band em { font-style: normal; color: var(--sun); }
+/* flow diagrams */
+.node { position: absolute; padding: 22px 30px; background: #fff; border-radius: 26px; font: 800 40px/1 "Figtree", sans-serif; box-shadow: 8px 8px 0 var(--ink); }
+.node.ok { background: #c2f296; }
+.cap { position: absolute; left: 80px; right: 80px; bottom: 150px; font: 900 64px/1.02 "Outfit", sans-serif; letter-spacing: -0.03em; }
+.cap em { font-style: normal; color: var(--note); }
+</style><style>
+.steps{position:absolute;left:80px;right:80px;top:330px;display:flex;flex-direction:column;gap:34px}
+.step{display:flex;gap:30px;align-items:flex-start;background:#fff;padding:34px 38px;border-radius:30px;box-shadow:10px 10px 0 var(--ink)}
+.step b{flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:900 50px/1 "Outfit",sans-serif}
+.step p{font:800 44px/1.12 "Figtree",sans-serif;letter-spacing:-.01em}
+.step p small{display:block;margin-top:10px;font:600 32px/1.25 "Figtree",sans-serif;color:#5a5147;letter-spacing:0}
+.list{position:absolute;left:80px;right:80px;top:330px;list-style:none;display:flex;flex-direction:column;gap:26px}
+.list li{display:flex;gap:26px;align-items:center;font:800 50px/1.1 "Figtree",sans-serif;letter-spacing:-.015em}
+.list li i{flex:none;font-style:normal;width:78px;height:78px;border-radius:22px;display:grid;place-items:center;font:900 46px/1 "Outfit",sans-serif;background:#c2f296;border:5px solid var(--ink)}
+.list.no li i{background:#ffd0e6}
+.ink .list li i{color:var(--ink)}
+.check li i{background:#fff;font-size:40px}
+.note{position:absolute;left:80px;right:80px;font:700 54px/1.1 "Caveat",cursive;color:var(--note)}
+.ink .note{color:var(--sun)}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
+    <feColorMatrix in="w0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="warp" />
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="g0" />
+    <feColorMatrix in="g0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="grain" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="b0" />
+    <feColorMatrix in="b0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="blotch" />
+    <feComposite in="grain" in2="blotch" operator="arithmetic" k1="0" k2="1" k3="0.15" k4="-0.075" result="mix" />
+    <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -0.12" result="mask" />
+    <feComposite in="rough" in2="mask" operator="in" />
+  </filter></defs></svg>
+
+<section>
+  <p class="kick">Calì &amp; Mel · strumenti</p><p class="num">01/07</p>
+  <h1 class="title">Instagram<br />si gestisce<br /><em>da solo.</em></h1>
+  <p class="sub" style="top: 640px">Come ho affidato agenda e pubblicazioni a <b>Muse di Meta</b>, con un brief preparato insieme a Claude.</p>
+  <p class="sticker riso" style="left: 84px; top: 900px; rotate: -4deg; background: var(--sun)">1 ora al mese ⏱️</p>
+  <img class="mel" src="assets/mel-felt.png" style="left: 660px; top: 820px; width: 360px" alt="" />
+  <p class="handle">@c.labstudio.milano</p><span class="swipe">scorri →</span>
+</section>
+<section>
+  <p class="kick">il problema</p><p class="num">02/07</p>
+  <h1 class="title" style="font-size: 104px">Lavoro full-time.<br />Faccio contenuti<br /><em>da sola.</em></h1>
+  <div class="says" style="top: 720px"><p class="label">🗓️ il mio calendario editoriale, prima</p><div class="bubble box">«Pubblico quando<br />mi ricordo.»</div></div>
+  <img class="mel" src="assets/mel-head-yawn.png" style="left: 790px; top: 1090px; width: 220px" alt="" />
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">il sistema in 3 passi</p><p class="num">03/07</p>
+  <div class="steps" style="top: 200px">
+    <div class="step box"><b>1</b><p>Una volta al mese preparo il materiale<small>video, copertine, caroselli e bozze delle caption, tutto in una cartella.</small></p></div>
+    <div class="step box"><b>2</b><p>Con Claude scrivo il brief del mese<small>obiettivo, numeri del mese prima, calendario, regole. Claude lo scrive in un formato che Muse capisce al volo.</small></p></div>
+    <div class="step box"><b>3</b><p>Muse lo prende in carico<small>agenda, caricamento, orari. Io approvo e torno al mio lavoro.</small></p></div>
+  </div>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section style="background: #c2f296 radial-gradient(rgba(22,19,15,.08) 2.4px, transparent 2.8px) 0 0 / 44px 44px">
+  <p class="kick" style="color: var(--ink)">cosa fa Muse al posto mio</p><p class="num" style="color: var(--ink)">04/07</p>
+  <ul class="list" style="top: 220px">
+    <li><i>✓</i>Mette ogni post in agenda</li>
+    <li><i>✓</i>Li carica lui, nel giorno giusto</li>
+    <li><i>✓</i>Sceglie l'orario in base a quando il mio pubblico è online</li>
+    <li><i>✓</i>Mi dice se conviene pubblicare o aspettare</li>
+    <li><i>✓</i>Legge i numeri e propone cosa cambiare</li>
+  </ul>
+  <p class="cap" style="bottom: 130px; font-size: 58px">Io decido cosa dire.<br /><em>Lui quando e come.</em></p>
+</section>
+<section>
+  <p class="kick">cosa NON gli lascio fare</p><p class="num">05/07</p>
+  <ul class="list no" style="top: 220px">
+    <li><i>✗</i>Pubblicare senza il mio ok</li>
+    <li><i>✗</i>Riscrivere le caption a modo suo</li>
+    <li><i>✗</i>Aggiungere musica famosa (blocchi copyright, già successo 🙃)</li>
+    <li><i>✗</i>Togliere l'etichetta IA</li>
+  </ul>
+  <div class="means" style="top: 940px"><div class="band" style="font-size: 62px">Ogni caption nel brief è una <em>«BOZZA da approvare».</em></div></div>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section class="ink">
+  <p class="kick" style="color: var(--sun)">🔖 salva: cosa metto nel brief</p><p class="num">06/07</p>
+  <ul class="list check" style="top: 200px; gap: 30px">
+    <li><i>☐</i>L'obiettivo del mese, in numeri</li>
+    <li><i>☐</i>Come sono andati i post del mese prima</li>
+    <li><i>☐</i>Calendario: giorno, formato, file</li>
+    <li><i>☐</i>Caption e hashtag da approvare</li>
+    <li><i>☐</i>Le regole fisse: etichetta IA, musica, tono</li>
+    <li><i>☐</i>Cosa misurare a fine mese</li>
+  </ul>
+  <p class="note" style="top: 1110px">più è chiaro il brief, meno lo devi correggere ✍️</p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section class="pink">
+  <p class="kick" style="color: var(--ink)">Calì &amp; Mel</p><p class="num" style="color: var(--ink)">07/07</p>
+  <h1 class="title" style="font-size: 104px">Tu lasceresti pubblicare un'IA <em style="color: #fff">al posto tuo?</em></h1>
+  <p class="sub" style="top: 720px; right: 420px; color: var(--ink)">SÌ o NO nei commenti 👇<br /><br />🔖 Salva per il prossimo mese<br />➕ Segui: ti racconto<br />com'è andata</p>
+  <img class="mel" src="assets/mel-felt.png" style="left: 660px; top: 860px; width: 340px" alt="" />
+  <p class="handle" style="color: var(--ink)">@c.labstudio.milano</p>
+</section>
+</body></html>
