@@ -73,6 +73,30 @@ img.mel { position: absolute; }
 .opt div{background:#fff;color:var(--ink);border-radius:26px;padding:28px 34px;font:800 48px/1 "Figtree",sans-serif;box-shadow:8px 8px 0 var(--sun)}
 .opt div span{display:inline-grid;place-items:center;width:64px;height:64px;margin-right:22px;border-radius:50%;background:var(--pink);color:#fff;font:900 38px/1 "Outfit",sans-serif}
 .tag{position:absolute;left:80px;font:700 28px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.vs{position:absolute;left:80px;right:80px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vs .col{background:#fff;border-radius:34px;padding:34px 32px;box-shadow:10px 10px 0 var(--ink)}
+.vs h3{font:900 58px/1 "Outfit",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.vs .role{font:700 24px/1.2 "Space Mono",monospace;text-transform:uppercase;color:var(--note);margin-bottom:24px}
+.vs ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.vs li{font:700 33px/1.15 "Figtree",sans-serif;padding-left:44px;position:relative}
+.vs li::before{content:"✓";position:absolute;left:0;font-weight:900;color:var(--leaf)}
+.vs li.x::before{content:"✗";color:var(--red)}
+.vs .price{margin-top:24px;padding-top:20px;border-top:4px dashed #d8cfc0;font:800 30px/1.2 "Figtree",sans-serif}
+/* Calì & Mel a scuola: quaderno + lavagna */
+section{background:#fbf7ee linear-gradient(rgba(29,63,209,.13) 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,rgba(29,63,209,.13) 2px,transparent 2px) 0 0/44px 44px}
+section::marker{content:none}
+section .margin{position:absolute;left:56px;top:0;bottom:0;width:4px;background:rgba(214,40,28,.45);z-index:1}
+section.board{background:#1f4a3a radial-gradient(rgba(255,255,255,.05) 2px,transparent 3px) 0 0/22px 22px;color:#f4f1e6}
+section.board .title{font-family:"Caveat",cursive;font-weight:700;font-size:122px;line-height:.92;letter-spacing:0;color:#f4f1e6}
+section.board .title em{color:var(--sun)}
+section.board .sub{color:#dfe8df}
+section.board .kick{color:var(--sun)}
+section.board .num,section.board .handle{color:#bcd3c5}
+section.board::after{mix-blend-mode:screen;opacity:.1}
+.frame{position:absolute;inset:26px;border:22px solid #8a5a2b;border-radius:18px;z-index:2;pointer-events:none}
+.chalk{position:absolute;left:84px;right:84px;bottom:52px;height:16px;background:#c9a36b;border-radius:8px;z-index:3}
+.lesson{position:absolute;left:84px;top:150px;font:700 34px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
+section.pink,section.ink{background-image:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
@@ -87,52 +111,57 @@ img.mel { position: absolute; }
     <feComposite in="rough" in2="mask" operator="in" />
   </filter></defs></svg>
 
-<section>
-  <p class="kick">Calì &amp; Mel · ia per instagram</p><p class="num">01/08</p>
-  <h1 class="title" style="font-size:118px">L'IA di Meta è arrivata in <em>Italia.</em></h1>
-  <p class="sub" style="top:560px">Si chiama <b>Muse</b>. Ecco come la uso per Instagram, con le frasi esatte da scrivergli.</p>
-  <p class="sticker riso" style="left:84px;top:860px;rotate:-4deg;background:var(--sun)">frasi da copiare ✂️</p>
-  <img class="mel" src="assets/mel-felt.png" style="left:660px;top:800px;width:360px" alt="" />
-  <span class="swipe">scorri →</span>
-  <p class="handle">@c.labstudio.milano</p>
+<section class="board">
+  <div class="frame"></div><div class="chalk"></div>
+  <p class="kick" style="top:90px;left:100px">Calì &amp; Mel a scuola</p><p class="num" style="top:90px;right:100px">01/09</p>
+  <p class="lesson" style="top:170px;left:100px">lezione 1 · intelligenza artificiale</p>
+  <h1 class="title" style="top:250px;left:100px;right:100px">Muse, l'IA di Meta: come usarla per <em>Instagram</em></h1>
+  <p class="sub" style="top:880px;left:104px;right:440px">Con le frasi esatte da scrivergli. Prendete appunti ✏️</p>
+  <img class="mel" src="assets/mel-felt.png" style="left:640px;top:760px;width:340px;z-index:4" alt="" />
+  <p class="handle" style="left:100px;bottom:100px;z-index:4">@c.labstudio.milano</p><span class="swipe" style="right:100px;bottom:100px;z-index:4">scorri →</span>
 </section>
 <section>
-  <p class="kick">prima: cos'è</p><p class="num">02/08</p>
+  <div class="margin"></div>
+  <p class="kick">prima: cos'è</p><p class="num">02/09</p>
   <h2 class="h2">Non ti risponde.<br /><em>Fa le cose.</em></h2>
   <div class="says" style="top:500px"><p class="label">🤖 Muse in 3 righe</p><div class="bubble box" style="font-size:46px;line-height:1.25">È l'assistente IA di Meta. Gli chiedi una cosa e la porta a termine al posto tuo. Lo trovi nell'app <b>Muse</b>, parla italiano, ed è per maggiorenni.</div></div>
   <p class="why" style="top:1100px"><b>Per chi fa tutto da solo</b> è un assistente che lavora mentre tu fai altro.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <p class="kick">1 · il piano del mese</p><p class="num">03/08</p>
+  <div class="margin"></div>
+  <p class="kick">1 · il piano del mese</p><p class="num">03/09</p>
   <h2 class="h2">Ti organizza<br /><em>il mese.</em></h2>
   <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Ti mando i contenuti di gennaio: 4 reel e 4 caroselli. Fammi un calendario con <b>2 post a settimana</b>, alternando reel e caroselli. Per ogni post dimmi giorno, formato e una bozza di caption. <b>Non pubblicare niente</b> finché non ti dico ok.</div></div>
   <p class="why" style="top:940px"><b>Il trucco:</b> chiudi sempre con «non pubblicare finché non ti dico ok».</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <p class="kick">2 · l'orario giusto</p><p class="num">04/08</p>
+  <div class="margin"></div>
+  <p class="kick">2 · l'orario giusto</p><p class="num">04/09</p>
   <h2 class="h2">Ti dice <em>quando</em><br />pubblicare.</h2>
   <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Guarda i miei ultimi 10 post: in che giorni e a che ora hanno avuto più visualizzazioni? Proponimi <b>i 2 orari migliori</b> per il mio pubblico e spiegami perché.</div></div>
   <p class="why" style="top:940px"><b>Perché funziona:</b> smetti di pubblicare «quando ti ricordi» e segui i tuoi numeri veri.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <p class="kick">3 · carica lui</p><p class="num">05/08</p>
+  <div class="margin"></div>
+  <p class="kick">3 · carica lui</p><p class="num">05/09</p>
   <h2 class="h2">Pubblica <em>al posto tuo.</em></h2>
   <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Il carosello di giovedì è approvato. <b>Pubblicalo giovedì alle 18:30</b> con questa caption, gli hashtag in fondo e l'etichetta IA attiva. Mandami un messaggio quando è online.</div></div>
   <p class="why" style="top:940px"><b>Tu approvi, lui esegue.</b> Niente più promemoria alle 18:29.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <p class="kick">4 · a voce</p><p class="num">06/08</p>
+  <div class="margin"></div>
+  <p class="kick">4 · a voce</p><p class="num">06/09</p>
   <h2 class="h2">Gli parli<br /><em>mentre cammini.</em></h2>
   <div class="chat" style="top:470px"><p class="who">🎙️ dillo a voce a Muse</p><div class="msg box">«Ho un'idea per un reel: io che provo a lavorare e il gatto che si siede sulla tastiera. <b>Mettila nella lista delle idee</b> e trasformala in 3 scene brevi.»</div></div>
   <p class="why" style="top:940px"><b>La cosa che mi ha sorpreso:</b> puoi interromperlo a metà frase e capisce quando hai finito di parlare.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section class="ink">
-  <p class="kick" style="color:var(--sun)">🔖 salva: il brief perfetto</p><p class="num">07/08</p>
+  <p class="kick" style="color:var(--sun)">🔖 salva: il brief perfetto</p><p class="num">07/09</p>
   <h2 class="h2" style="font-size:84px">Più il brief è chiaro,<br /><em>meno correggi.</em></h2>
   <ul class="list check" style="top:470px;gap:30px">
     <li><i>☐</i>L'obiettivo del mese, in numeri</li>
@@ -144,11 +173,26 @@ img.mel { position: absolute; }
   <p class="note" style="top:1110px;font-size:48px">il brief lo scrivo con Claude, poi lo do a Muse ✍️</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
+<section>
+  <div class="margin"></div>
+  <p class="kick">e Claude?</p><p class="num">08/09</p>
+  <h2 class="h2">Muse o Claude?<br /><em>Tutti e due.</em></h2>
+  <div class="vs">
+    <div class="col box"><h3>Muse</h3><p class="role">le mani</p><ul>
+      <li>Agenda e orari</li><li>Pubblica su Instagram</li><li>Ci parli a voce</li><li class="x">Strategia poco profonda</li></ul>
+      <p class="price">💸 gratis, per ora. Paghi con i tuoi dati.</p></div>
+    <div class="col box"><h3>Claude</h3><p class="role">la testa</p><ul>
+      <li>Strategia e brief</li><li>Caption e testi</li><li>Legge i numeri e ti dice cosa cambiare</li><li class="x">Non pubblica su Instagram</li></ul>
+      <p class="price">💳 abbonamento Pro a pagamento.</p></div>
+  </div>
+  <p class="cap" style="bottom:130px;font-size:56px">Claude pensa il mese.<br /><em>Muse lo mette online.</em></p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
 <section class="pink">
-  <p class="kick" style="color:var(--ink)">Calì &amp; Mel</p><p class="num" style="color:var(--ink)">08/08</p>
+  <p class="kick" style="color:var(--ink)">📚 compiti per casa</p><p class="num" style="color:var(--ink)">09/09</p>
   <h1 class="title" style="font-size:96px;top:150px">Cosa gli faresti fare <em style="color:#fff">per primo?</em></h1>
   <div class="opt" style="top:520px;right:400px"><div><span>A</span>il piano</div><div><span>B</span>gli orari</div><div><span>C</span>pubblicare</div></div>
-  <p class="sub" style="top:1000px;right:420px;color:var(--ink);font-size:40px">Scrivi A, B o C 👇<br />🔖 Salva per il prossimo mese</p>
+  <p class="sub" style="top:1000px;right:420px;color:var(--ink);font-size:40px">Rispondi A, B o C 👇<br />Calì corregge 🐾<br />🔖 Salva per il prossimo mese</p>
   <img class="mel" src="assets/mel-felt.png" style="left:660px;top:860px;width:340px" alt="" />
   <p class="handle" style="color:var(--ink)">@c.labstudio.milano</p>
 </section>
