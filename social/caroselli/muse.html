@@ -101,11 +101,33 @@ section.aula{background:#f6d58e}
 section.aula::after{opacity:.07}
 .chalkt{filter:url(#chalk);z-index:5}
 .h2 em,.title em{position:relative;z-index:0}
-.h2 em::after{content:"";position:absolute;left:-8px;right:-8px;bottom:4px;height:34px;background:#ffd23f;filter:url(#wax);z-index:-1;opacity:.9}
-.ink .h2 em::after{background:#2f6fd8}
+.h2 em::after{display:none;content:"";position:absolute;left:-8px;right:-8px;bottom:4px;height:34px;background:#ffd23f;filter:url(#wax);z-index:-1;opacity:.9}
+.ink .h2 em::after{display:none;background:#2f6fd8}
 .chat .msg b{background:none;position:relative;z-index:0}
 .chat .msg b::after{content:"";position:absolute;left:-4px;right:-4px;top:4px;bottom:0;background:#ffe36b;filter:url(#wax);z-index:-1}
 section.pink::before{opacity:.3}
+</style><style>
+.flow{position:absolute;left:80px;right:80px;top:360px;display:flex;flex-direction:column;gap:22px}
+.fl{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;background:#fff;border-radius:28px;padding:26px 30px;box-shadow:8px 8px 0 var(--ink)}
+.fl .who{font:900 40px/1 "Outfit",sans-serif}
+.fl .who small{display:block;margin-top:8px;font:700 22px/1 "Space Mono",monospace;color:var(--note);text-transform:uppercase}
+.fl p{font:600 32px/1.25 "Figtree",sans-serif}
+.fl p b{font-weight:800}
+.arrow{font:900 40px/1 "Outfit",sans-serif;text-align:center;margin:-10px 0;color:var(--note)}
+.prompt{position:absolute;left:80px;right:80px;background:#16130f;color:#f7efe1;border-radius:28px;padding:34px 38px;font:400 29px/1.42 "Space Mono",monospace;box-shadow:10px 10px 0 var(--sun)}
+.prompt .lbl{display:block;margin-bottom:16px;font:700 24px/1 "Space Mono",monospace;color:var(--sun);text-transform:uppercase;letter-spacing:.06em}
+.prompt em{font-style:normal;color:#ffb3d6}
+.tbl{position:absolute;left:80px;right:80px;border-collapse:collapse;font:600 27px/1.2 "Figtree",sans-serif;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.tbl th{background:var(--ink);color:var(--sun);font:700 22px/1 "Space Mono",monospace;text-transform:uppercase;padding:16px 14px;text-align:left}
+.tbl td{padding:14px;border-top:3px solid #eadfcd}
+.rules{position:absolute;left:80px;right:80px;list-style:none;display:flex;flex-direction:column;gap:20px}
+.rules li{background:#fff;border-radius:24px;padding:24px 28px 24px 96px;position:relative;font:700 33px/1.2 "Figtree",sans-serif;box-shadow:8px 8px 0 var(--ink)}
+.rules li b{position:absolute;left:26px;top:22px;width:50px;height:50px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:900 30px/1 "Outfit",sans-serif}
+.rules li small{display:block;margin-top:6px;font:600 25px/1.25 "Figtree",sans-serif;color:#5a5147}
+.tip{position:absolute;left:80px;right:80px;font:600 34px/1.25 "Figtree",sans-serif;color:#3d362e}
+.tip b{color:var(--ink)}
+.h2 em{background:linear-gradient(transparent 58%,#ffe36b 58%,#ffe36b 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.tbl{width:920px}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
@@ -218,89 +240,124 @@ section.pink::before{opacity:.3}
   <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
   <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
   <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
-  <!-- apple -->
-  <circle cx="852" cy="990" r="30" fill="#e0302a"/>
-  <path d="M852 962 q2 -16 10 -22" stroke="#5b3410" stroke-width="6" fill="none"/>
-  <path d="M858 952 q18 -12 30 0 q-14 12 -30 0z" fill="#3aa64a"/>
-  <!-- crayon cup -->
-  <rect x="930" y="940" width="70" height="80" rx="8" fill="#f2c230"/>
-  <rect x="938" y="902" width="14" height="44" rx="3" fill="#e8463a"/>
-  <rect x="956" y="896" width="14" height="50" rx="3" fill="#2f6fd8"/>
-  <rect x="974" y="906" width="14" height="40" rx="3" fill="#2e9e3e"/>
 </g>
+
 </svg>
 
-  <div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">Calì &amp; Mel a scuola</div>
-  <div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;color:#d7e6da">01/09</div>
-  <div class="chalkt" style="position:absolute;left:130px;top:215px;font:700 50px/1 'Caveat',cursive;color:#ffb3d6">Lezione 1 · intelligenza artificiale</div>
-  <h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:280px;font:700 112px/.95 'Caveat',cursive;color:#f7f5ec">Muse, l'IA di Meta:<br />come usarla<br />per <span style="color:#ffe27a">Instagram</span></h1>
-  <img src="assets/mel-felt.png" style="position:absolute;left:100px;top:672px;width:246px;filter:drop-shadow(10px 14px 0 rgba(60,30,10,.28))" alt="" />
-  <div class="wax-note" style="position:absolute;left:390px;top:840px;width:300px;rotate:-3deg;background:#fff6c9;padding:22px 24px;font:700 40px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25)">con le frasi esatte da copiare ✂️</div>
-  <p class="handle" style="color:#fff6e0;bottom:60px">@c.labstudio.milano</p><span class="swipe" style="bottom:52px">scorri →</span>
+<div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">Calì &amp; Mel a scuola</div>
+<div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#d7e6da">01/09</div>
+<div class="chalkt" style="position:absolute;left:130px;top:215px;font:700 50px/1 'Caveat',cursive;color:#ffb3d6">Lezione 1 · intelligenza artificiale</div>
+<h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:280px;font:700 104px/.95 'Caveat',cursive;color:#f7f5ec">Come ho messo Instagram<br />in mano a <span style="color:#ffe27a">Muse</span><br />(e cosa gli scrivo)</h1>
+
+  <img src="assets/cali-maestra.png" style="position:absolute;left:700px;top:690px;width:330px;z-index:4;filter:drop-shadow(8px 10px 0 rgba(60,30,10,.25))" alt="" />
+  <img src="assets/mel-head.png" style="position:absolute;left:128px;top:720px;width:280px;z-index:4" alt="" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:6;pointer-events:none">
+<!-- STUDENT DESK (banco) front-left -->
+<rect x="66" y="1050" width="408" height="44" rx="10" fill="#d9a066"/><rect x="104" y="1094" width="332" height="36" fill="#4a8f68"/>
+<g filter="url(#wax2)">
+  <rect x="92" y="1110" width="16" height="200" fill="#3f7d5a"/>
+  <rect x="430" y="1110" width="16" height="200" fill="#3f7d5a"/>
+  <rect x="92" y="1250" width="354" height="12" fill="#3f7d5a"/>
+  <rect x="100" y="1092" width="340" height="40" rx="6" fill="#4a8f68"/>
+  <rect x="60" y="1046" width="420" height="52" rx="10" fill="#d9a066"/>
+  <rect x="60" y="1086" width="420" height="12" rx="5" fill="#a86a35"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="300" y="1022" width="130" height="30" rx="4" fill="#fff8e8" transform="rotate(-6 365 1037)"/>
+  <rect x="140" y="1030" width="120" height="16" rx="8" fill="#2f6fd8" transform="rotate(8 200 1038)"/>
+</g>
+<!-- pointer (bacchetta) from Calì's paw to the board -->
+<g filter="url(#wax2)"><path d="M836 778 L 892 520" stroke="#7d4a22" stroke-width="12" stroke-linecap="round"/><circle cx="892" cy="520" r="9" fill="#e8463a"/></g>
+</svg>
+
+  <div style="position:absolute;left:470px;top:1150px;width:330px;rotate:-3deg;background:#fff6c9;padding:18px 22px;font:700 38px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25);z-index:7">piano, prompt e regole: tutto dentro ✂️</div>
+  <p class="handle" style="color:#fff6e0;bottom:40px;z-index:7">@c.labstudio.milano</p>
 </section>
 <section>
   <div class="margin"></div>
-  <p class="kick">prima: cos'è</p><p class="num">02/09</p>
-  <h2 class="h2">Non ti risponde.<br /><em>Fa le cose.</em></h2>
-  <div class="says" style="top:500px"><p class="label">🤖 Muse in 3 righe</p><div class="bubble box" style="font-size:46px;line-height:1.25">È l'assistente IA di Meta. Gli chiedi una cosa e la porta a termine al posto tuo. Lo trovi nell'app <b>Muse</b>, parla italiano, ed è per maggiorenni.</div></div>
-  <p class="why" style="top:1100px"><b>Per chi fa tutto da solo</b> è un assistente che lavora mentre tu fai altro.</p>
+  <p class="kick">il sistema in 1 slide</p><p class="num">02/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Tre attori, <em>un mese</em> di post.</h2>
+  <div class="flow">
+    <div class="fl box"><div class="who">Claude<small>la testa</small></div><p>Scrive il <b>piano del mese</b> in un file .md: date, orari, caption, hashtag, nomi dei file.</p></div>
+    <div class="arrow">↓</div>
+    <div class="fl box"><div class="who">Muse<small>le mani</small></div><p>Lo legge, prepara le bozze e <b>programma i post</b> negli orari giusti.</p></div>
+    <div class="arrow">↓</div>
+    <div class="fl box" style="background:#c2f296"><div class="who">Io<small>la boss</small></div><p>Allego i file e dico <b>«ok»</b> in chat. Senza il mio ok non esce niente.</p></div>
+  </div>
+  <p class="tip" style="top:1150px"><b>Tempo:</b> circa un'ora al mese, più i contenuti da produrre.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
   <div class="margin"></div>
-  <p class="kick">1 · il piano del mese</p><p class="num">03/09</p>
-  <h2 class="h2">Ti organizza<br /><em>il mese.</em></h2>
-  <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Ti mando i contenuti di gennaio: 4 reel e 4 caroselli. Fammi un calendario con <b>2 post a settimana</b>, alternando reel e caroselli. Per ogni post dimmi giorno, formato e una bozza di caption. <b>Non pubblicare niente</b> finché non ti dico ok.</div></div>
-  <p class="why" style="top:940px"><b>Il trucco:</b> chiudi sempre con «non pubblicare finché non ti dico ok».</p>
+  <p class="kick">passo 1 · il calendario fisso</p><p class="num">03/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Prima decidi <em>quando</em>, poi cosa.</h2>
+  <table class="tbl" style="top:340px">
+    <tr><th>giorno</th><th>ora</th><th>formato</th></tr>
+    <tr><td><b>Martedì</b></td><td>18:30</td><td>la serie (reel)</td></tr>
+    <tr><td><b>Giovedì</b></td><td>13:00</td><td>carosello «a scuola»</td></tr>
+    <tr><td><b>Sabato</b></td><td>13:00</td><td>reel progetto + YouTube</td></tr>
+  </table>
+  <p class="tip" style="top:720px"><b>Perché funziona:</b> sempre gli stessi giorni, così chi ti segue sa quando tornare. E Muse non deve indovinare.</p>
+  <p class="tip" style="top:900px"><b>Il mio errore di prima:</b> pubblicavo quando un contenuto era pronto. Risultato: niente abitudine, niente ritorni.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
   <div class="margin"></div>
-  <p class="kick">2 · l'orario giusto</p><p class="num">04/09</p>
-  <h2 class="h2">Ti dice <em>quando</em><br />pubblicare.</h2>
-  <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Guarda i miei ultimi 10 post: in che giorni e a che ora hanno avuto più visualizzazioni? Proponimi <b>i 2 orari migliori</b> per il mio pubblico e spiegami perché.</div></div>
-  <p class="why" style="top:940px"><b>Perché funziona:</b> smetti di pubblicare «quando ti ricordi» e segui i tuoi numeri veri.</p>
+  <p class="kick">passo 2 · il prompt a Claude</p><p class="num">04/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Il piano del mese, <em>in un file.</em></h2>
+  <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Claude</span>Preparami il piano Instagram di <em>gennaio</em> in un file .md da dare a Muse. Appuntamenti fissi: <em>mar 18:30</em> serie, <em>gio 13:00</em> carosello, <em>sab 13:00</em> reel. Per ogni post: data, ora, formato, tema, caption, hashtag, nome del file. Le caption nuove segnale come <em>BOZZA da approvare</em>. Se manca qualcosa scrivi <em>da fornire</em>: non inventare niente.</div>
+  <p class="tip" style="top:1080px"><b>Il trucco:</b> «non inventare» + «da fornire». Così vedi subito cosa manca.</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
   <div class="margin"></div>
-  <p class="kick">3 · carica lui</p><p class="num">05/09</p>
-  <h2 class="h2">Pubblica <em>al posto tuo.</em></h2>
-  <div class="chat" style="top:470px"><p class="who">✍️ scrivi a Muse</p><div class="msg box">Il carosello di giovedì è approvato. <b>Pubblicalo giovedì alle 18:30</b> con questa caption, gli hashtag in fondo e l'etichetta IA attiva. Mandami un messaggio quando è online.</div></div>
-  <p class="why" style="top:940px"><b>Tu approvi, lui esegue.</b> Niente più promemoria alle 18:29.</p>
-  <p class="handle">@c.labstudio.milano</p>
-</section>
-<section>
-  <div class="margin"></div>
-  <p class="kick">4 · a voce</p><p class="num">06/09</p>
-  <h2 class="h2">Gli parli<br /><em>mentre cammini.</em></h2>
-  <div class="chat" style="top:470px"><p class="who">🎙️ dillo a voce a Muse</p><div class="msg box">«Ho un'idea per un reel: io che provo a lavorare e il gatto che si siede sulla tastiera. <b>Mettila nella lista delle idee</b> e trasformala in 3 scene brevi.»</div></div>
-  <p class="why" style="top:940px"><b>La cosa che mi ha sorpreso:</b> puoi interromperlo a metà frase e capisce quando hai finito di parlare.</p>
-  <p class="handle">@c.labstudio.milano</p>
-</section>
-<section class="ink">
-  <p class="kick" style="color:var(--sun)">🔖 salva: il brief perfetto</p><p class="num">07/09</p>
-  <h2 class="h2" style="font-size:84px">Più il brief è chiaro,<br /><em>meno correggi.</em></h2>
-  <ul class="list check" style="top:470px;gap:30px">
-    <li><i>☐</i>L'obiettivo del mese, in numeri</li>
-    <li><i>☐</i>Il calendario: giorno, formato, file</li>
-    <li><i>☐</i>Le caption, come «bozza da approvare»</li>
-    <li><i>☐</i>Le regole fisse: etichetta IA, niente musica famosa, tono</li>
-    <li><i>☐</i>Cosa misurare a fine mese</li>
+  <p class="kick">passo 2 · cosa c'è nel file</p><p class="num">05/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Una riga per post, <em>una scheda</em> per post.</h2>
+  <table class="tbl" style="top:330px;font-size:25px">
+    <tr><th>data</th><th>ora</th><th>formato</th><th>stato</th></tr>
+    <tr><td>mar 5</td><td>18:30</td><td>reel ep. 10</td><td>caption pronta</td></tr>
+    <tr><td>gio 7</td><td>13:00</td><td>carosello</td><td>bozza caption</td></tr>
+    <tr><td>sab 9</td><td>13:00</td><td>reel progetto</td><td>da fornire</td></tr>
+  </table>
+  <p class="tip" style="top:700px">Poi, per ogni post, una scheda:</p>
+  <ul class="list check" style="top:770px;gap:18px">
+    <li style="font-size:38px"><i>☐</i>caption e hashtag</li>
+    <li style="font-size:38px"><i>☐</i>nome del file da allegare</li>
+    <li style="font-size:38px"><i>☐</i>note e fonti</li>
   </ul>
-  <p class="note" style="top:1110px;font-size:48px">il brief lo scrivo con Claude, poi lo do a Muse ✍️</p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
   <div class="margin"></div>
-  <p class="kick">e Claude?</p><p class="num">08/09</p>
-  <h2 class="h2">Muse o Claude?<br /><em>Tutti e due.</em></h2>
-  <div class="vs">
+  <p class="kick">passo 3 · le regole per Muse</p><p class="num">06/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">5 regole che <em>non tolgo mai.</em></h2>
+  <ul class="rules" style="top:320px">
+    <li><b>1</b>Niente pubblicazioni senza il mio ok in chat.</li>
+    <li><b>2</b>Non inventare contenuti.<small>Se manca un file o un dettaglio: «da fornire».</small></li>
+    <li><b>3</b>I file hanno lo stesso nome scritto nella scheda.</li>
+    <li><b>4</b>Le «BOZZA da approvare» aspettano il mio ok.</li>
+    <li><b>5</b>Le righe «da confermare» non si programmano.</li>
+  </ul>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <div class="margin"></div>
+  <p class="kick">passo 4 · il prompt a Muse</p><p class="num">07/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Gli passo il piano e <em>lo lascio lavorare.</em></h2>
+  <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Muse</span>Ti carico il piano di <em>gennaio</em>. Usalo come fonte: prepara le bozze e programma i post negli orari indicati. Ti allego i file con gli stessi nomi del piano. <em>Non pubblicare niente</em> senza il mio ok in questa chat.</div>
+  <div class="prompt" style="top:800px;box-shadow:10px 10px 0 var(--pink)"><span class="lbl">🎙️ e a voce, quando cammino</span>Segnati un'idea per martedì: il gatto si siede sulla tastiera durante una call. Mettila nel piano come <em>da confermare</em>.</div>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <div class="margin"></div>
+  <p class="kick">muse o claude?</p><p class="num">08/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Non scegliere: <em>usali insieme.</em></h2>
+  <div class="vs" style="top:330px">
     <div class="col box"><h3>Muse</h3><p class="role">le mani</p><ul>
       <li>Agenda e orari</li><li>Pubblica su Instagram</li><li>Ci parli a voce</li><li class="x">Strategia poco profonda</li></ul>
       <p class="price">💸 gratis, per ora. Paghi con i tuoi dati.</p></div>
     <div class="col box"><h3>Claude</h3><p class="role">la testa</p><ul>
-      <li>Strategia e brief</li><li>Caption e testi</li><li>Legge i numeri e ti dice cosa cambiare</li><li class="x">Non pubblica su Instagram</li></ul>
+      <li>Strategia e piano</li><li>Caption e testi</li><li>Legge i numeri e ti dice cosa cambiare</li><li class="x">Non pubblica su Instagram</li></ul>
       <p class="price">💳 abbonamento Pro a pagamento.</p></div>
   </div>
   <p class="cap" style="bottom:130px;font-size:56px">Claude pensa il mese.<br /><em>Muse lo mette online.</em></p>
@@ -376,24 +433,37 @@ section.pink::before{opacity:.3}
   <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
   <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
   <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
-  <!-- apple -->
-  <circle cx="852" cy="990" r="30" fill="#e0302a"/>
-  <path d="M852 962 q2 -16 10 -22" stroke="#5b3410" stroke-width="6" fill="none"/>
-  <path d="M858 952 q18 -12 30 0 q-14 12 -30 0z" fill="#3aa64a"/>
-  <!-- crayon cup -->
-  <rect x="930" y="940" width="70" height="80" rx="8" fill="#f2c230"/>
-  <rect x="938" y="902" width="14" height="44" rx="3" fill="#e8463a"/>
-  <rect x="956" y="896" width="14" height="50" rx="3" fill="#2f6fd8"/>
-  <rect x="974" y="906" width="14" height="40" rx="3" fill="#2e9e3e"/>
 </g>
+
 </svg>
 
-  <div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">📚 compiti per casa</div>
-  <div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;color:#d7e6da">09/09</div>
-  <h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:220px;font:700 92px/.95 'Caveat',cursive;color:#f7f5ec">Cosa gli faresti fare<br /><span style="color:#ffe27a">per primo?</span></h1>
-  <div class="chalkt" style="position:absolute;left:440px;top:440px;font:700 70px/1.18 'Caveat',cursive;color:#f7f5ec">A) il piano del mese<br />B) gli orari<br />C) pubblicare</div>
-  <img src="assets/mel-felt.png" style="position:absolute;left:100px;top:672px;width:246px;filter:drop-shadow(10px 14px 0 rgba(60,30,10,.28))" alt="" />
-  <div style="position:absolute;left:390px;top:830px;width:330px;rotate:-3deg;background:#fff6c9;padding:22px 24px;font:700 40px/1.08 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25)">Rispondi A, B o C nei commenti 👇<br />Calì corregge 🐾</div>
-  <p class="handle" style="color:#fff6e0;bottom:60px">@c.labstudio.milano</p><span class="swipe" style="bottom:52px">🔖 salva</span>
+<div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">📚 compiti per casa</div>
+<div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#d7e6da">09/09</div>
+<h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:230px;font:700 96px/.98 'Caveat',cursive;color:#f7f5ec">Vuoi il mio piano<br />e tutti i prompt?</h1>
+<div class="chalkt" style="position:absolute;left:130px;top:460px;font:700 76px/1 'Caveat',cursive;color:#ffe27a">Scrivi PROMPT 👇</div>
+
+  <img src="assets/cali-maestra.png" style="position:absolute;left:700px;top:690px;width:330px;z-index:4;filter:drop-shadow(8px 10px 0 rgba(60,30,10,.25))" alt="" />
+  <img src="assets/mel-head.png" style="position:absolute;left:128px;top:720px;width:280px;z-index:4" alt="" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:6;pointer-events:none">
+<!-- STUDENT DESK (banco) front-left -->
+<rect x="66" y="1050" width="408" height="44" rx="10" fill="#d9a066"/><rect x="104" y="1094" width="332" height="36" fill="#4a8f68"/>
+<g filter="url(#wax2)">
+  <rect x="92" y="1110" width="16" height="200" fill="#3f7d5a"/>
+  <rect x="430" y="1110" width="16" height="200" fill="#3f7d5a"/>
+  <rect x="92" y="1250" width="354" height="12" fill="#3f7d5a"/>
+  <rect x="100" y="1092" width="340" height="40" rx="6" fill="#4a8f68"/>
+  <rect x="60" y="1046" width="420" height="52" rx="10" fill="#d9a066"/>
+  <rect x="60" y="1086" width="420" height="12" rx="5" fill="#a86a35"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="300" y="1022" width="130" height="30" rx="4" fill="#fff8e8" transform="rotate(-6 365 1037)"/>
+  <rect x="140" y="1030" width="120" height="16" rx="8" fill="#2f6fd8" transform="rotate(8 200 1038)"/>
+</g>
+<!-- pointer (bacchetta) from Calì's paw to the board -->
+<g filter="url(#wax2)"><path d="M836 778 L 892 520" stroke="#7d4a22" stroke-width="12" stroke-linecap="round"/><circle cx="892" cy="520" r="9" fill="#e8463a"/></g>
+</svg>
+
+  <div style="position:absolute;left:470px;top:1150px;width:330px;rotate:-3deg;background:#fff6c9;padding:18px 22px;font:700 38px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25);z-index:7">commenta PROMPT e te li mando in DM 🐾</div>
+  <p class="handle" style="color:#fff6e0;bottom:40px;z-index:7">@c.labstudio.milano</p>
 </section>
 </body></html>
