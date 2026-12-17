@@ -1,0 +1,258 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+@font-face { font-family: "Outfit"; src: url("assets/outfit-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Figtree"; src: url("assets/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+@font-face { font-family: "Caveat"; src: url("assets/caveat-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Space Mono"; src: url("assets/spacemono-700.woff2") format("woff2"); font-weight: 700; }
+:root { --paper: #f7efe1; --ink: #16130f; --pink: #f25aa6; --note: #c81d74; --sun: #ffc21a; --cobalt: #1d3fd1; --red: #d6281c; --leaf: #2e9e3e; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #555; font-family: "Figtree", sans-serif; color: var(--ink); }
+section { position: relative; width: 1080px; height: 1350px; overflow: hidden; margin: 0 0 20px;
+  background: var(--paper) radial-gradient(rgba(22, 19, 15, 0.12) 2.4px, transparent 2.8px) 0 0 / 44px 44px; }
+section.ink { background: var(--ink); color: #fff8ea; }
+section.pink { background: var(--pink) radial-gradient(rgba(255, 255, 255, 0.28) 2.6px, transparent 3px) 0 0 / 44px 44px; }
+/* print treatment, as on the site */
+section::before { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; mix-blend-mode: multiply; opacity: .2; background: url("assets/paper.webp") 0 0 / 512px 512px; }
+section::after { content: ""; position: absolute; inset: 0; z-index: 51; pointer-events: none; mix-blend-mode: multiply; opacity: .13; background: url("assets/grain-day.webp") 0 0 / 256px 256px; }
+section.ink::after { mix-blend-mode: screen; opacity: .08; }
+.riso { filter: url(#riso); }
+.box { position: relative; border: 7px solid transparent; border-radius: 40px; }
+.box::before { content: ""; position: absolute; inset: -7px; border: 7px solid var(--ink); border-radius: inherit; pointer-events: none;
+  -webkit-mask: url("assets/riso-mask.webp") 0 0 / 512px 512px; mask: url("assets/riso-mask.webp") 0 0 / 512px 512px; }
+.kick { position: absolute; left: 80px; top: 70px; font: 700 30px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--note); }
+.num { position: absolute; right: 80px; top: 70px; font: 700 30px/1 "Space Mono", monospace; color: #8a8178; }
+.ink .num { color: var(--sun); }
+.swipe { position: absolute; right: 80px; bottom: 70px; padding: 16px 26px; border-radius: 999px; background: var(--ink); color: var(--sun); font: 700 30px/1 "Space Mono", monospace; }
+.handle { position: absolute; left: 80px; bottom: 76px; font: 700 28px/1 "Space Mono", monospace; color: #8a8178; }
+.ink .handle { color: var(--sun); }
+.title { position: absolute; left: 80px; right: 80px; top: 170px; font: 900 132px/0.92 "Outfit", sans-serif; letter-spacing: -0.05em; }
+.title em { font-style: normal; color: var(--note); }
+.ink .title em { color: var(--pink); }
+.sub { position: absolute; left: 84px; right: 80px; font: 600 44px/1.2 "Figtree", sans-serif; color: #4a4238; }
+.sticker { position: absolute; padding: 16px 26px; border-radius: 999px; background: #3be36b; border: 6px solid var(--ink); outline: 6px solid #fff; font: 900 38px/1 "Outfit", sans-serif; text-transform: uppercase; }
+img.mel { position: absolute; }
+.label { font: 700 30px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+/* dictionary */
+.says { position: absolute; left: 80px; right: 80px; top: 230px; }
+.says .label { color: var(--note); margin-bottom: 22px; }
+.says .bubble { background: #fff; padding: 40px 46px 46px; border-radius: 46px 46px 46px 10px; box-shadow: 12px 12px 0 var(--ink); font: 800 74px/1.06 "Figtree", sans-serif; letter-spacing: -0.02em; }
+.means { position: absolute; left: 80px; right: 80px; top: 720px; }
+.means .label { color: var(--ink); margin-bottom: 22px; }
+.means .band { background: var(--ink); color: #fff8ea; padding: 38px 44px 44px; border-radius: 30px; font: 900 76px/1.02 "Outfit", sans-serif; letter-spacing: -0.035em; }
+.means .band em { font-style: normal; color: var(--sun); }
+/* flow diagrams */
+.node { position: absolute; padding: 22px 30px; background: #fff; border-radius: 26px; font: 800 40px/1 "Figtree", sans-serif; box-shadow: 8px 8px 0 var(--ink); }
+.node.ok { background: #c2f296; }
+.cap { position: absolute; left: 80px; right: 80px; bottom: 150px; font: 900 64px/1.02 "Outfit", sans-serif; letter-spacing: -0.03em; }
+.cap em { font-style: normal; color: var(--note); }
+</style><style>
+.steps{position:absolute;left:80px;right:80px;top:330px;display:flex;flex-direction:column;gap:34px}
+.step{display:flex;gap:30px;align-items:flex-start;background:#fff;padding:34px 38px;border-radius:30px;box-shadow:10px 10px 0 var(--ink)}
+.step b{flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:900 50px/1 "Outfit",sans-serif}
+.step p{font:800 44px/1.12 "Figtree",sans-serif;letter-spacing:-.01em}
+.step p small{display:block;margin-top:10px;font:600 32px/1.25 "Figtree",sans-serif;color:#5a5147;letter-spacing:0}
+.list{position:absolute;left:80px;right:80px;top:330px;list-style:none;display:flex;flex-direction:column;gap:26px}
+.list li{display:flex;gap:26px;align-items:center;font:800 50px/1.1 "Figtree",sans-serif;letter-spacing:-.015em}
+.list li i{flex:none;font-style:normal;width:78px;height:78px;border-radius:22px;display:grid;place-items:center;font:900 46px/1 "Outfit",sans-serif;background:#c2f296;border:5px solid var(--ink)}
+.list.no li i{background:#ffd0e6}
+.ink .list li i{color:var(--ink)}
+.check li i{background:#fff;font-size:40px}
+.note{position:absolute;left:80px;right:80px;font:700 54px/1.1 "Caveat",cursive;color:var(--note)}
+.ink .note{color:var(--sun)}
+</style><style>
+.chat{position:absolute;left:80px;right:80px}
+.chat .who{font:700 28px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--note);margin-bottom:18px}
+.chat .msg{background:#fff;padding:36px 42px 40px;border-radius:40px 40px 10px 40px;box-shadow:10px 10px 0 var(--ink);font:600 40px/1.28 "Figtree",sans-serif}
+.chat .msg b{font-weight:800;background:#fff1b8;padding:0 6px;border-radius:8px}
+.copy{position:absolute;right:80px;padding:12px 22px;border-radius:999px;background:var(--sun);border:5px solid var(--ink);font:700 26px/1 "Space Mono",monospace;rotate:4deg}
+.h2{position:absolute;left:80px;right:80px;top:150px;font:900 92px/.95 "Outfit",sans-serif;letter-spacing:-.045em}
+.h2 em{font-style:normal;color:var(--note)}
+.ink .h2 em{color:var(--pink)}
+.why{position:absolute;left:80px;right:80px;font:600 38px/1.25 "Figtree",sans-serif;color:#4a4238}
+.why b{color:var(--ink)}
+.opt{position:absolute;left:80px;right:80px;display:flex;flex-direction:column;gap:24px}
+.opt div{background:#fff;color:var(--ink);border-radius:26px;padding:28px 34px;font:800 48px/1 "Figtree",sans-serif;box-shadow:8px 8px 0 var(--sun)}
+.opt div span{display:inline-grid;place-items:center;width:64px;height:64px;margin-right:22px;border-radius:50%;background:var(--pink);color:#fff;font:900 38px/1 "Outfit",sans-serif}
+.tag{position:absolute;left:80px;font:700 28px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.vs{position:absolute;left:80px;right:80px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vs .col{background:#fff;border-radius:34px;padding:34px 32px;box-shadow:10px 10px 0 var(--ink)}
+.vs h3{font:900 58px/1 "Outfit",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.vs .role{font:700 24px/1.2 "Space Mono",monospace;text-transform:uppercase;color:var(--note);margin-bottom:24px}
+.vs ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.vs li{font:700 33px/1.15 "Figtree",sans-serif;padding-left:44px;position:relative}
+.vs li::before{content:"✓";position:absolute;left:0;font-weight:900;color:var(--leaf)}
+.vs li.x::before{content:"✗";color:var(--red)}
+.vs .price{margin-top:24px;padding-top:20px;border-top:4px dashed #d8cfc0;font:800 30px/1.2 "Figtree",sans-serif}
+/* Calì & Mel a scuola: quaderno + lavagna */
+section::marker{content:none}
+section .margin{position:absolute;left:56px;top:0;bottom:0;width:4px;background:rgba(214,40,28,.45);z-index:1}
+section.board{background:#1f4a3a radial-gradient(rgba(255,255,255,.05) 2px,transparent 3px) 0 0/22px 22px;color:#f4f1e6}
+section.board .title{font-family:"Caveat",cursive;font-weight:700;font-size:122px;line-height:.92;letter-spacing:0;color:#f4f1e6}
+section.board .title em{color:var(--sun)}
+section.board .sub{color:#dfe8df}
+section.board .kick{color:var(--sun)}
+section.board .num,section.board .handle{color:#bcd3c5}
+section.board::after{mix-blend-mode:screen;opacity:.1}
+.frame{position:absolute;inset:26px;border:22px solid #8a5a2b;border-radius:18px;z-index:2;pointer-events:none}
+.chalk{position:absolute;left:84px;right:84px;bottom:52px;height:16px;background:#c9a36b;border-radius:8px;z-index:3}
+.lesson{position:absolute;left:84px;top:150px;font:700 34px/1 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
+section.pink,section.ink{background-image:none}
+section.aula{background:#f6d58e}
+section.aula::after{opacity:.07}
+.chalkt{filter:url(#chalk);z-index:5}
+.h2 em,.title em{position:relative;z-index:0}
+.h2 em::after{display:none;content:"";position:absolute;left:-8px;right:-8px;bottom:4px;height:34px;background:#ffd23f;filter:url(#wax);z-index:-1;opacity:.9}
+.ink .h2 em::after{display:none;background:#2f6fd8}
+.chat .msg b{background:none;position:relative;z-index:0}
+.chat .msg b::after{content:"";position:absolute;left:-4px;right:-4px;top:4px;bottom:0;background:#ffe36b;filter:url(#wax);z-index:-1}
+section.pink::before{opacity:.3}
+</style><style>
+.flow{position:absolute;left:80px;right:80px;top:360px;display:flex;flex-direction:column;gap:22px}
+.fl{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;background:#fff;border-radius:28px;padding:26px 30px;box-shadow:8px 8px 0 var(--ink)}
+.fl .who{font:900 40px/1 "Outfit",sans-serif}
+.fl .who small{display:block;margin-top:8px;font:700 22px/1 "Space Mono",monospace;color:var(--note);text-transform:uppercase}
+.fl p{font:600 32px/1.25 "Figtree",sans-serif}
+.fl p b{font-weight:800}
+.arrow{font:900 40px/1 "Outfit",sans-serif;text-align:center;margin:-10px 0;color:var(--note)}
+.prompt{position:absolute;left:80px;right:80px;background:#16130f;color:#f7efe1;border-radius:28px;padding:34px 38px;font:400 29px/1.42 "Space Mono",monospace;box-shadow:10px 10px 0 var(--sun)}
+.prompt .lbl{display:block;margin-bottom:16px;font:700 24px/1 "Space Mono",monospace;color:var(--sun);text-transform:uppercase;letter-spacing:.06em}
+.prompt em{font-style:normal;color:#ffb3d6}
+.tbl{position:absolute;left:80px;right:80px;border-collapse:collapse;font:600 27px/1.2 "Figtree",sans-serif;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.tbl th{background:var(--ink);color:var(--sun);font:700 22px/1 "Space Mono",monospace;text-transform:uppercase;padding:16px 14px;text-align:left}
+.tbl td{padding:14px;border-top:3px solid #eadfcd}
+.rules{position:absolute;left:80px;right:80px;list-style:none;display:flex;flex-direction:column;gap:20px}
+.rules li{background:#fff;border-radius:24px;padding:24px 28px 24px 96px;position:relative;font:700 33px/1.2 "Figtree",sans-serif;box-shadow:8px 8px 0 var(--ink)}
+.rules li b{position:absolute;left:26px;top:22px;width:50px;height:50px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:900 30px/1 "Outfit",sans-serif}
+.rules li small{display:block;margin-top:6px;font:600 25px/1.25 "Figtree",sans-serif;color:#5a5147}
+.tip{position:absolute;left:80px;right:80px;font:600 34px/1.25 "Figtree",sans-serif;color:#3d362e}
+.tip b{color:var(--ink)}
+.h2 em{background:linear-gradient(transparent 58%,#ffe36b 58%,#ffe36b 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.tbl{width:920px}
+.boss .kick{color:var(--note)}
+.bb{position:absolute;left:62px;right:62px;top:140px;height:560px;background:#9a5f2e;border-radius:26px;box-shadow:14px 14px 0 var(--ink)}
+.bb .in{position:absolute;inset:18px;background:#2d5a47 radial-gradient(rgba(255,255,255,.05) 2px,transparent 2.6px) 0 0/22px 22px;border-radius:10px;padding:46px 50px}
+.bb .tray{position:absolute;left:60px;right:60px;bottom:6px;height:10px;border-radius:6px;background:#7d4a22}
+.bb .eye{font:700 26px/1 "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#cfe0d4;margin-bottom:22px}
+.bb h1{font:900 84px/.98 "Outfit",sans-serif;letter-spacing:-.04em;color:#f7f5ec}
+.bb h1 .y{color:#ffd23f}.bb h1 .p{color:#ff8fc4}
+.bb p{margin-top:22px;font:800 44px/1.12 "Outfit",sans-serif;letter-spacing:-.02em;color:#ff8fc4}
+.desk{position:absolute;right:70px;bottom:0;width:470px;height:150px}
+.desk .top{position:absolute;left:0;right:0;top:0;height:120px;background:#d9a066;border:6px solid var(--ink);border-radius:12px}
+.desk .lg{position:absolute;bottom:-10px;width:22px;height:40px;background:var(--ink)}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
+    <feColorMatrix in="w0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="warp" />
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="g0" />
+    <feColorMatrix in="g0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="grain" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="b0" />
+    <feColorMatrix in="b0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="blotch" />
+    <feComposite in="grain" in2="blotch" operator="arithmetic" k1="0" k2="1" k3="0.15" k4="-0.075" result="mix" />
+    <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -0.12" result="mask" />
+    <feComposite in="rough" in2="mask" operator="in" />
+  </filter></defs></svg>
+
+<section class="boss">
+  <p class="kick">🐾 la lezione della Boss · n. 2</p><p class="num">01/09</p>
+  <div class="bb"><div class="in"><p class="eye">come lavoro</p><h1>Abbiamo testato <span class="y">Muse</span> per la content strategy.</h1><p>Scorri per capire come 👉</p></div><div class="tray"></div></div>
+  <img src="assets/cali-lavagna.png" style="position:absolute;left:40px;top:672px;width:480px;z-index:1;filter:drop-shadow(0 14px 10px rgba(22,19,15,.18))" alt="" />
+  <p class="sticker riso" style="left:560px;top:770px;rotate:-4deg">🌶️ salvalo</p>
+  <img src="assets/mel-bust.png" style="position:absolute;right:150px;bottom:150px;width:320px" alt="" />
+  <div class="desk"><div class="top"></div><div class="lg" style="left:40px"></div><div class="lg" style="right:40px"></div></div>
+  <span class="swipe">scorri →</span>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">il sistema in 1 slide</p><p class="num">02/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Tre attori, <em>un mese</em> di post.</h2>
+  <div class="flow">
+    <div class="fl box"><div class="who">Claude<small>la testa</small></div><p>Scrive il <b>piano del mese</b> in un file .md: date, orari, caption, hashtag, nomi dei file.</p></div>
+    <div class="arrow">↓</div>
+    <div class="fl box"><div class="who">Muse<small>le mani</small></div><p>Lo legge, prepara le bozze e <b>programma i post</b> negli orari giusti.</p></div>
+    <div class="arrow">↓</div>
+    <div class="fl box" style="background:#c2f296"><div class="who">Io<small>la boss</small></div><p>Allego i file e dico <b>«ok»</b> in chat. Senza il mio ok non esce niente.</p></div>
+  </div>
+  <p class="tip" style="top:1150px"><b>Tempo:</b> circa un'ora al mese, più i contenuti da produrre.</p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">passo 1 · il calendario fisso</p><p class="num">03/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Prima decidi <em>quando</em>, poi cosa.</h2>
+  <table class="tbl" style="top:340px">
+    <tr><th>giorno</th><th>ora</th><th>formato</th></tr>
+    <tr><td><b>Martedì</b></td><td>18:30</td><td>la serie (reel)</td></tr>
+    <tr><td><b>Giovedì</b></td><td>08:00</td><td>carosello «la lezione della Boss»</td></tr>
+    <tr><td><b>Sabato</b></td><td>13:00</td><td>reel progetto + YouTube</td></tr>
+  </table>
+  <p class="tip" style="top:720px"><b>Perché funziona:</b> sempre gli stessi giorni, così chi ti segue sa quando tornare. E Muse non deve indovinare.</p>
+  <p class="tip" style="top:900px"><b>Il mio errore di prima:</b> pubblicavo quando un contenuto era pronto. Risultato: niente abitudine, niente ritorni.</p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">passo 2 · il prompt a Claude</p><p class="num">04/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Il piano del mese, <em>in un file.</em></h2>
+  <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Claude</span>Preparami il piano Instagram di <em>gennaio</em> in un file .md da dare a Muse. Appuntamenti fissi: <em>mar 18:30</em> serie, <em>gio 08:00</em> carosello, <em>sab 13:00</em> reel. Per ogni post: data, ora, formato, tema, caption, hashtag, nome del file. Le caption nuove segnale come <em>BOZZA da approvare</em>. Se manca qualcosa scrivi <em>da fornire</em>: non inventare niente.</div>
+  <p class="tip" style="top:1080px"><b>Il trucco:</b> «non inventare» + «da fornire». Così vedi subito cosa manca.</p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">passo 2 · cosa c'è nel file</p><p class="num">05/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Una riga per post, <em>una scheda</em> per post.</h2>
+  <table class="tbl" style="top:330px;font-size:25px">
+    <tr><th>data</th><th>ora</th><th>formato</th><th>stato</th></tr>
+    <tr><td>mar 5</td><td>18:30</td><td>reel ep. 10</td><td>caption pronta</td></tr>
+    <tr><td>gio 7</td><td>08:00</td><td>carosello</td><td>bozza caption</td></tr>
+    <tr><td>sab 9</td><td>13:00</td><td>reel progetto</td><td>da fornire</td></tr>
+  </table>
+  <p class="tip" style="top:700px">Poi, per ogni post, una scheda:</p>
+  <ul class="list check" style="top:770px;gap:18px">
+    <li style="font-size:38px"><i>☐</i>caption e hashtag</li>
+    <li style="font-size:38px"><i>☐</i>nome del file da allegare</li>
+    <li style="font-size:38px"><i>☐</i>note e fonti</li>
+  </ul>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">passo 3 · le regole per Muse</p><p class="num">06/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">5 regole che <em>non tolgo mai.</em></h2>
+  <ul class="rules" style="top:320px">
+    <li><b>1</b>Niente pubblicazioni senza il mio ok in chat.</li>
+    <li><b>2</b>Non inventare contenuti.<small>Se manca un file o un dettaglio: «da fornire».</small></li>
+    <li><b>3</b>I file hanno lo stesso nome scritto nella scheda.</li>
+    <li><b>4</b>Le «BOZZA da approvare» aspettano il mio ok.</li>
+    <li><b>5</b>Le righe «da confermare» non si programmano.</li>
+  </ul>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">passo 4 · il prompt a Muse</p><p class="num">07/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Gli passo il piano e <em>lo lascio lavorare.</em></h2>
+  <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Muse</span>Ti carico il piano di <em>gennaio</em>. Usalo come fonte: prepara le bozze e programma i post negli orari indicati. Ti allego i file con gli stessi nomi del piano. <em>Non pubblicare niente</em> senza il mio ok in questa chat.</div>
+  <div class="prompt" style="top:800px;box-shadow:10px 10px 0 var(--pink)"><span class="lbl">🎙️ e a voce, quando cammino</span>Segnati un'idea per martedì: il gatto si siede sulla tastiera durante una call. Mettila nel piano come <em>da confermare</em>.</div>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section>
+  <p class="kick">muse o claude?</p><p class="num">08/09</p>
+  <h2 class="h2" style="font-size:78px;top:140px">Non scegliere: <em>usali insieme.</em></h2>
+  <div class="vs" style="top:330px">
+    <div class="col box"><h3>Muse</h3><p class="role">le mani</p><ul>
+      <li>Agenda e orari</li><li>Pubblica su Instagram</li><li>Ci parli a voce</li><li class="x">Strategia poco profonda</li></ul>
+      <p class="price">💸 gratis, per ora. Paghi con i tuoi dati.</p></div>
+    <div class="col box"><h3>Claude</h3><p class="role">la testa</p><ul>
+      <li>Strategia e piano</li><li>Caption e testi</li><li>Legge i numeri e ti dice cosa cambiare</li><li class="x">Non pubblica su Instagram</li></ul>
+      <p class="price">💳 abbonamento Pro a pagamento.</p></div>
+  </div>
+  <p class="cap" style="bottom:130px;font-size:56px">Claude pensa il mese.<br /><em>Muse lo mette online.</em></p>
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+<section class="boss">
+  <p class="kick">🐾 la lezione della Boss · n. 2</p><p class="num">09/09</p>
+  <div class="bb"><div class="in"><p class="eye">compiti per casa</p><h1>Vuoi i prompt e il <span class="y">template</span> del piano mensile?</h1><p>Commenta PROMPT e te li mando in DM 👇</p></div><div class="tray"></div></div>
+  <img src="assets/cali-lavagna.png" style="position:absolute;left:40px;top:672px;width:480px;z-index:1;filter:drop-shadow(0 14px 10px rgba(22,19,15,.18))" alt="" />
+  <p class="sticker riso" style="left:560px;top:770px;rotate:-4deg">✍️ scrivi PROMPT</p>
+  <img src="assets/mel-bust.png" style="position:absolute;right:150px;bottom:150px;width:320px" alt="" />
+  <div class="desk"><div class="top"></div><div class="lg" style="left:40px"></div><div class="lg" style="right:40px"></div></div>
+  
+  <p class="handle">@c.labstudio.milano</p>
+</section>
+</body></html>

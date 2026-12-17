@@ -68,6 +68,7 @@ export const it: Dictionary = {
       nightTv: 'La TV: il mio weekend',
       deskDuck: 'La paperella',
       deskMouse: 'Il mouse',
+      deskLaptop: 'Il portatile: apri i progetti',
       deskKeyboard: 'La tastiera: scrive qualcosa',
       deskNotebook: "L'agenda: dimmi cosa ne pensi",
       deskPencil: 'La matita: dimmi cosa ne pensi',
@@ -120,6 +121,7 @@ export const it: Dictionary = {
     text: "Tre progetti nati in Witailer e due dall'accademia. Pescane uno come una carta dei tarocchi: dentro c'è com'è andata davvero, anche le parti storte.",
     read: 'Leggi',
     academy: "Dall'accademia",
+    more: { sub: 'Sul portatile', title: 'Altri progetti', blurb: 'oinkonto, i redesign di Rifatto, Androne e il codice del corso.', open: 'Apri' },
   },
   sofa: {
     title: 'Quando chiudo il portatile',
@@ -136,7 +138,7 @@ export const it: Dictionary = {
     paragraphs: [
       [
         { b: 'Rifatto' },
-        ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in una sera, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
+        ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in un weekend, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
       ],
       [{ b: 'Calì & Mel' }, ' è la sitcom dello studio: io faccio la designer, Calì fa la Boss. Le richieste più assurde dei clienti, una puntata a settimana.'],
       'Le puntate nuove arrivano qui appena escono. Cambia canale, scegli la puntata e premi «Guarda in TV».',

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
+<defs>
+  <!-- wax crayon: wobbly edge + waxy grain with paper showing through -->
+  <filter id="wax" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.16" numOctaves="3" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="wax2" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.12 1.1" numOctaves="3" seed="2" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.95" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="smudge"><feGaussianBlur stdDeviation="14"/></filter>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+    <path d="M0 7 H14" stroke="#000" stroke-width="3" opacity=".14"/></pattern>
+  <pattern id="hatch2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(62)">
+    <path d="M0 5 H10" stroke="#000" stroke-width="2.4" opacity=".12"/></pattern>
+</defs>
+
+<!-- WALL -->
+<g filter="url(#wax)"><rect x="-20" y="-20" width="1120" height="1110" fill="#f6d58e"/></g>
+<rect x="0" y="0" width="1080" height="1090" fill="url(#hatch)" filter="url(#wax2)" opacity=".7"/>
+<!-- wainscot -->
+<g filter="url(#wax2)">
+  <rect x="-20" y="1000" width="1120" height="170" fill="#e0866a"/>
+  <rect x="-20" y="990" width="1120" height="22" fill="#b4563d"/>
+  <g stroke="#b4563d" stroke-width="6">
+    <path d="M60 1030 V1160"/><path d="M200 1030 V1160"/><path d="M340 1030 V1160"/><path d="M480 1030 V1160"/><path d="M620 1030 V1160"/><path d="M760 1030 V1160"/><path d="M900 1030 V1160"/><path d="M1040 1030 V1160"/></g>
+</g>
+<!-- FLOOR -->
+<g filter="url(#wax)">
+  <rect x="-20" y="1160" width="1120" height="210" fill="#b8733f"/>
+  <g stroke="#8a4f26" stroke-width="5"><path d="M-20 1215 H1100"/><path d="M-20 1275 H1100"/><path d="M-20 1335 H1100"/>
+  <path d="M150 1160 V1215"/><path d="M520 1160 V1215"/><path d="M880 1160 V1215"/><path d="M330 1215 V1275"/><path d="M700 1215 V1275"/><path d="M90 1275 V1335"/><path d="M610 1275 V1335"/><path d="M980 1275 V1335"/></g>
+</g>
+
+<!-- BLACKBOARD -->
+<g filter="url(#wax2)">
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="#9a5f2e"/>
+  <rect x="58" y="96" width="964" height="664" rx="22" fill="url(#hatch2)"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="92" y="130" width="896" height="596" rx="8" fill="#2d5a47"/>
+</g>
+<!-- old wiped chalk -->
+<g filter="url(#smudge)" opacity=".22" fill="none" stroke="#e8efe6" stroke-width="40" stroke-linecap="round">
+  <path d="M150 640 C 300 600, 420 690, 560 630 S 820 600, 930 660"/>
+  <path d="M700 200 C 780 240, 860 190, 940 230"/>
+</g>
+<!-- frame inner shadow line -->
+<g filter="url(#wax2)" fill="none" stroke="#6e3f1b" stroke-width="8"><rect x="92" y="130" width="896" height="596" rx="8"/></g>
+<!-- chalk tray -->
+<g filter="url(#wax2)">
+  <rect x="40" y="752" width="1000" height="34" rx="10" fill="#7d4a22"/>
+  <rect x="40" y="782" width="1000" height="10" rx="5" fill="#5e3416"/>
+</g>
+<g filter="url(#wax)">
+  <rect x="640" y="734" width="70" height="18" rx="9" fill="#fffaf0"/>
+  <rect x="724" y="738" width="48" height="14" rx="7" fill="#ffd23f"/>
+  <rect x="786" y="736" width="58" height="16" rx="8" fill="#ff8fc4"/>
+  <!-- felt eraser -->
+  <rect x="860" y="710" width="120" height="42" rx="8" fill="#5c6f8f"/>
+  <rect x="860" y="740" width="120" height="12" rx="4" fill="#d8d3c6"/>
+</g>
+
+<!-- TEACHER DESK (cattedra) -->
+<g filter="url(#wax2)">
+  <!-- legs -->
+  <rect x="560" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <rect x="990" y="1050" width="30" height="190" fill="#6e3f1b"/>
+  <!-- front modesty panel -->
+  <rect x="590" y="1050" width="400" height="140" fill="#c9844b"/>
+  <rect x="590" y="1050" width="400" height="140" fill="url(#hatch)"/>
+  <rect x="620" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <rect x="800" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
+  <!-- top -->
+  <rect x="540" y="1020" width="500" height="36" rx="8" fill="#9a5f2e"/>
+  <rect x="540" y="1048" width="500" height="10" rx="4" fill="#6e3f1b"/>
+</g>
+<!-- things on desk -->
+<g filter="url(#wax)">
+  <!-- books -->
+  <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
+  <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
+  <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
+</g>
+
+</svg>

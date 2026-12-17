@@ -68,6 +68,7 @@ export const en: Dictionary = {
       nightTv: 'The TV: my weekend',
       deskDuck: 'The rubber duck',
       deskMouse: 'The mouse',
+      deskLaptop: 'The laptop: open the projects',
       deskNotebook: 'The notebook: tell me what you think',
       deskPencil: 'The pencil: tell me what you think',
       deskKeyboard: 'The keyboard: it types something',
@@ -120,6 +121,7 @@ export const en: Dictionary = {
     text: 'Three projects born at Witailer and two from the academy. Draw one like a tarot card: inside is how it really went, wobbly bits included.',
     read: 'Read',
     academy: 'From the academy',
+    more: { sub: 'On the laptop', title: 'More projects', blurb: 'oinkonto, the Rifatto redesigns, Androne and the course code.', open: 'Open' },
   },
   sofa: {
     title: 'When I close the laptop',
@@ -136,7 +138,7 @@ export const en: Dictionary = {
     paragraphs: [
       [
         { b: 'Rifatto' },
-        ' is my YouTube series: I take a famous product or brand and redesign it in one evening, together with Claude. Only rule: you have to get the improvement in five seconds.',
+        ' is my YouTube series: I take a famous product or brand and redesign it over a weekend, together with Claude. Only rule: you have to get the improvement in five seconds.',
       ],
       [{ b: 'Calì & Mel' }, ' is the studio sitcom: I play the designer, Calì plays the Boss. The wildest client requests, one episode a week.'],
       'New episodes land here as soon as they are out. Switch channels, pick an episode and press “Watch on TV”.',
