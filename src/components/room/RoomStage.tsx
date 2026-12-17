@@ -93,6 +93,8 @@ export function RoomStage({ t, locale }: { t: Dictionary['room']; locale: Dictio
         <button className="toy mouse" type="button" aria-label={t.hits.deskMouse} style={{ left: '61.124%', top: '27.829%', width: '6.213%', height: '16.316%' }}>
           <img src={sceneSrc('mouse.webp')} alt="" width={167} height={248} decoding="async" />
         </button>
+        {/* the closed laptop with stickers opens the project window (Projects.tsx) */}
+        <button className="hit laptop" type="button" data-laptop="" aria-label={t.hits.deskLaptop} style={{ left: '73.6%', top: '6.5%', width: '24.4%', height: '37%' }}></button>
         <button className="toy duck" type="button" aria-label={t.hits.deskDuck} style={{ left: '17.894%', top: '40.197%', width: '9.524%', height: '14.539%' }}>
           <img src={sceneSrc('duck.webp')} alt="" width={256} height={221} decoding="async" />
         </button>

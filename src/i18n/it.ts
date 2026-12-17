@@ -68,6 +68,7 @@ export const it: Dictionary = {
       nightTv: 'La TV: il mio weekend',
       deskDuck: 'La paperella',
       deskMouse: 'Il mouse',
+      deskLaptop: 'Il portatile: apri i progetti',
       deskKeyboard: 'La tastiera: scrive qualcosa',
       deskNotebook: "L'agenda: dimmi cosa ne pensi",
       deskPencil: 'La matita: dimmi cosa ne pensi',
@@ -120,6 +121,7 @@ export const it: Dictionary = {
     text: "Tre progetti nati in Witailer e due dall'accademia. Pescane uno come una carta dei tarocchi: dentro c'è com'è andata davvero, anche le parti storte.",
     read: 'Leggi',
     academy: "Dall'accademia",
+    more: { sub: 'Sul portatile', title: 'Altri progetti', blurb: 'oinkonto, i redesign di Rifatto e il codice del corso.', open: 'Apri' },
   },
   sofa: {
     title: 'Quando chiudo il portatile',

@@ -85,6 +85,17 @@ export function Chapters({ t, locale }: { t: Dictionary; locale: Locale }) {
             <div className="projects">{PROJECT_GROUPS.work.map(project)}</div>
             <p className="projects-sub">{t.desk.academy}</p>
             <div className="projects">{PROJECT_GROUPS.academy.map(project)}</div>
+            <p className="projects-sub">{t.desk.more.sub}</p>
+            <div className="projects">
+              <button className="project" data-laptop="" type="button">
+                <span className="sw sw-laptop"></span>
+                <span>
+                  <b>{t.desk.more.title}</b>
+                  <span>{t.desk.more.blurb}</span>
+                </span>
+                <i>{t.desk.more.open}</i>
+              </button>
+            </div>
           </div>
         </div>
       </article>

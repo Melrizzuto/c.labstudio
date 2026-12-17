@@ -70,6 +70,7 @@ export interface Dictionary {
       nightTv: string;
       deskDuck: string;
       deskMouse: string;
+      deskLaptop: string;
       deskKeyboard: string;
       deskNotebook: string;
       deskPencil: string;
@@ -92,7 +93,7 @@ export interface Dictionary {
   };
   intro: { title: string; text: string; hand: string };
   journey: { title: string; text: string; timeline: TimelineEntry[]; cv: string };
-  desk: { title: string; text: string; read: string; academy: string };
+  desk: { title: string; text: string; read: string; academy: string; more: { sub: string; title: string; blurb: string; open: string } };
   sofa: { title: string; text: string; hobbies: { title: string; text: string }[] };
   weekend: {
     title: string;

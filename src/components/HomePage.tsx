@@ -10,6 +10,7 @@ import { Footer } from './Footer';
 import { CaseDialog } from './cases/CaseDialog';
 import { PageScripts } from './PageScripts';
 import { Guestbook } from './Guestbook';
+import { Projects } from './Projects';
 import type { Target } from '@/lib/routes';
 
 /** The whole one-page site, in one language. */
@@ -44,6 +45,7 @@ export function HomePage({ locale, target = { kind: 'home' } }: { locale: Locale
         <CaseDialog key={c.key} c={c} closeLabel={t.caseClose} />
       ))}
       <Guestbook t={t.guestbook} locale={locale} closeLabel={t.caseClose} />
+      <Projects locale={locale} closeLabel={t.caseClose} />
       <PageScripts locale={locale} target={target} />
     </>
   );
