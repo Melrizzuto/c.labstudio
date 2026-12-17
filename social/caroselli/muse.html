@@ -83,7 +83,6 @@ img.mel { position: absolute; }
 .vs li.x::before{content:"✗";color:var(--red)}
 .vs .price{margin-top:24px;padding-top:20px;border-top:4px dashed #d8cfc0;font:800 30px/1.2 "Figtree",sans-serif}
 /* Calì & Mel a scuola: quaderno + lavagna */
-section{background:#fbf7ee linear-gradient(rgba(29,63,209,.13) 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,rgba(29,63,209,.13) 2px,transparent 2px) 0 0/44px 44px}
 section::marker{content:none}
 section .margin{position:absolute;left:56px;top:0;bottom:0;width:4px;background:rgba(214,40,28,.45);z-index:1}
 section.board{background:#1f4a3a radial-gradient(rgba(255,255,255,.05) 2px,transparent 3px) 0 0/22px 22px;color:#f4f1e6}
@@ -128,6 +127,17 @@ section.pink::before{opacity:.3}
 .tip b{color:var(--ink)}
 .h2 em{background:linear-gradient(transparent 58%,#ffe36b 58%,#ffe36b 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
 .tbl{width:920px}
+.boss .kick{color:var(--note)}
+.bb{position:absolute;left:62px;right:62px;top:140px;height:560px;background:#9a5f2e;border-radius:26px;box-shadow:14px 14px 0 var(--ink)}
+.bb .in{position:absolute;inset:18px;background:#2d5a47 radial-gradient(rgba(255,255,255,.05) 2px,transparent 2.6px) 0 0/22px 22px;border-radius:10px;padding:46px 50px}
+.bb .tray{position:absolute;left:60px;right:60px;bottom:6px;height:10px;border-radius:6px;background:#7d4a22}
+.bb .eye{font:700 26px/1 "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#cfe0d4;margin-bottom:22px}
+.bb h1{font:900 84px/.98 "Outfit",sans-serif;letter-spacing:-.04em;color:#f7f5ec}
+.bb h1 .y{color:#ffd23f}.bb h1 .p{color:#ff8fc4}
+.bb p{margin-top:22px;font:800 44px/1.12 "Outfit",sans-serif;letter-spacing:-.02em;color:#ff8fc4}
+.desk{position:absolute;right:70px;bottom:0;width:470px;height:150px}
+.desk .top{position:absolute;left:0;right:0;top:0;height:120px;background:#d9a066;border:6px solid var(--ink);border-radius:12px}
+.desk .lg{position:absolute;bottom:-10px;width:22px;height:40px;background:var(--ink)}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="riso" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="w0" />
@@ -142,139 +152,18 @@ section.pink::before{opacity:.3}
     <feComposite in="rough" in2="mask" operator="in" />
   </filter></defs></svg>
 
-<section class="aula">
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
-<defs>
-  <!-- wax crayon: wobbly edge + waxy grain with paper showing through -->
-  <filter id="wax" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
-    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.16" numOctaves="3" seed="11" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/>
-    <feComposite in="d" in2="m" operator="in"/>
-  </filter>
-  <filter id="wax2" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="w"/>
-    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.12 1.1" numOctaves="3" seed="2" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.95" result="m"/>
-    <feComposite in="d" in2="m" operator="in"/>
-  </filter>
-  <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/>
-    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="m"/>
-    <feComposite in="d" in2="m" operator="in"/>
-  </filter>
-  <filter id="smudge"><feGaussianBlur stdDeviation="14"/></filter>
-  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
-    <path d="M0 7 H14" stroke="#000" stroke-width="3" opacity=".14"/></pattern>
-  <pattern id="hatch2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(62)">
-    <path d="M0 5 H10" stroke="#000" stroke-width="2.4" opacity=".12"/></pattern>
-</defs>
-
-<!-- WALL -->
-<g filter="url(#wax)"><rect x="-20" y="-20" width="1120" height="1110" fill="#f6d58e"/></g>
-<rect x="0" y="0" width="1080" height="1090" fill="url(#hatch)" filter="url(#wax2)" opacity=".7"/>
-<!-- wainscot -->
-<g filter="url(#wax2)">
-  <rect x="-20" y="1000" width="1120" height="170" fill="#e0866a"/>
-  <rect x="-20" y="990" width="1120" height="22" fill="#b4563d"/>
-  <g stroke="#b4563d" stroke-width="6">
-    <path d="M60 1030 V1160"/><path d="M200 1030 V1160"/><path d="M340 1030 V1160"/><path d="M480 1030 V1160"/><path d="M620 1030 V1160"/><path d="M760 1030 V1160"/><path d="M900 1030 V1160"/><path d="M1040 1030 V1160"/></g>
-</g>
-<!-- FLOOR -->
-<g filter="url(#wax)">
-  <rect x="-20" y="1160" width="1120" height="210" fill="#b8733f"/>
-  <g stroke="#8a4f26" stroke-width="5"><path d="M-20 1215 H1100"/><path d="M-20 1275 H1100"/><path d="M-20 1335 H1100"/>
-  <path d="M150 1160 V1215"/><path d="M520 1160 V1215"/><path d="M880 1160 V1215"/><path d="M330 1215 V1275"/><path d="M700 1215 V1275"/><path d="M90 1275 V1335"/><path d="M610 1275 V1335"/><path d="M980 1275 V1335"/></g>
-</g>
-
-<!-- BLACKBOARD -->
-<g filter="url(#wax2)">
-  <rect x="58" y="96" width="964" height="664" rx="22" fill="#9a5f2e"/>
-  <rect x="58" y="96" width="964" height="664" rx="22" fill="url(#hatch2)"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="92" y="130" width="896" height="596" rx="8" fill="#2d5a47"/>
-</g>
-<!-- old wiped chalk -->
-<g filter="url(#smudge)" opacity=".22" fill="none" stroke="#e8efe6" stroke-width="40" stroke-linecap="round">
-  <path d="M150 640 C 300 600, 420 690, 560 630 S 820 600, 930 660"/>
-  <path d="M700 200 C 780 240, 860 190, 940 230"/>
-</g>
-<!-- frame inner shadow line -->
-<g filter="url(#wax2)" fill="none" stroke="#6e3f1b" stroke-width="8"><rect x="92" y="130" width="896" height="596" rx="8"/></g>
-<!-- chalk tray -->
-<g filter="url(#wax2)">
-  <rect x="40" y="752" width="1000" height="34" rx="10" fill="#7d4a22"/>
-  <rect x="40" y="782" width="1000" height="10" rx="5" fill="#5e3416"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="640" y="734" width="70" height="18" rx="9" fill="#fffaf0"/>
-  <rect x="724" y="738" width="48" height="14" rx="7" fill="#ffd23f"/>
-  <rect x="786" y="736" width="58" height="16" rx="8" fill="#ff8fc4"/>
-  <!-- felt eraser -->
-  <rect x="860" y="710" width="120" height="42" rx="8" fill="#5c6f8f"/>
-  <rect x="860" y="740" width="120" height="12" rx="4" fill="#d8d3c6"/>
-</g>
-
-<!-- TEACHER DESK (cattedra) -->
-<g filter="url(#wax2)">
-  <!-- legs -->
-  <rect x="560" y="1050" width="30" height="190" fill="#6e3f1b"/>
-  <rect x="990" y="1050" width="30" height="190" fill="#6e3f1b"/>
-  <!-- front modesty panel -->
-  <rect x="590" y="1050" width="400" height="140" fill="#c9844b"/>
-  <rect x="590" y="1050" width="400" height="140" fill="url(#hatch)"/>
-  <rect x="620" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
-  <rect x="800" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
-  <!-- top -->
-  <rect x="540" y="1020" width="500" height="36" rx="8" fill="#9a5f2e"/>
-  <rect x="540" y="1048" width="500" height="10" rx="4" fill="#6e3f1b"/>
-</g>
-<!-- things on desk -->
-<g filter="url(#wax)">
-  <!-- books -->
-  <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
-  <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
-  <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
-</g>
-
-</svg>
-
-<div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">Calì &amp; Mel a scuola</div>
-<div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#d7e6da">01/09</div>
-<div class="chalkt" style="position:absolute;left:130px;top:215px;font:700 50px/1 'Caveat',cursive;color:#ffb3d6">Lezione 2 · intelligenza artificiale</div>
-<h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:280px;font:700 98px/.95 'Caveat',cursive;color:#f7f5ec">Uso <span style="color:#ffe27a">Muse</span> come assistente<br />per la mia strategia<br />e i contenuti social</h1>
-
-  <img src="assets/cali-maestra.png" style="position:absolute;left:700px;top:690px;width:330px;z-index:4;filter:drop-shadow(8px 10px 0 rgba(60,30,10,.25))" alt="" />
-  <img src="assets/mel-bust.png" style="position:absolute;left:120px;top:768px;width:300px;z-index:4" alt="" />
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:6;pointer-events:none">
-<!-- STUDENT DESK (banco) front-left -->
-<rect x="66" y="1050" width="408" height="44" rx="10" fill="#d9a066"/><rect x="104" y="1094" width="332" height="36" fill="#4a8f68"/>
-<g filter="url(#wax2)">
-  <rect x="92" y="1110" width="16" height="200" fill="#3f7d5a"/>
-  <rect x="430" y="1110" width="16" height="200" fill="#3f7d5a"/>
-  <rect x="92" y="1250" width="354" height="12" fill="#3f7d5a"/>
-  <rect x="100" y="1092" width="340" height="40" rx="6" fill="#4a8f68"/>
-  <rect x="60" y="1046" width="420" height="52" rx="10" fill="#d9a066"/>
-  <rect x="60" y="1086" width="420" height="12" rx="5" fill="#a86a35"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="300" y="1022" width="130" height="30" rx="4" fill="#fff8e8" transform="rotate(-6 365 1037)"/>
-  <rect x="140" y="1030" width="120" height="16" rx="8" fill="#2f6fd8" transform="rotate(8 200 1038)"/>
-</g>
-<!-- pointer (bacchetta) from Calì's paw to the board -->
-<g filter="url(#wax2)"><path d="M836 778 L 892 520" stroke="#7d4a22" stroke-width="12" stroke-linecap="round"/><circle cx="892" cy="520" r="9" fill="#e8463a"/></g>
-</svg>
-
-  <div style="position:absolute;left:470px;top:1150px;width:330px;rotate:-3deg;background:#fff6c9;padding:18px 22px;font:700 38px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25);z-index:7">piano, prompt e regole: tutto dentro ✂️</div>
-  <p class="handle" style="color:#fff6e0;bottom:40px;z-index:7">@c.labstudio.milano</p>
+<section class="boss">
+  <p class="kick">🐾 la lezione della Boss · n. 2</p><p class="num">01/09</p>
+  <div class="bb"><div class="in"><p class="eye">come lavoro</p><h1>Uso <span class="y">Muse</span> come assistente per la mia strategia social.</h1><p>(E la Boss controlla che io dica «ok».)</p></div><div class="tray"></div></div>
+  <img src="assets/cali-maestra.png" style="position:absolute;left:30px;top:800px;width:470px" alt="" />
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1350"><path d="M196 912 L 330 715" stroke="#7d4a22" stroke-width="14" stroke-linecap="round"/><circle cx="330" cy="715" r="9" fill="#e8463a"/></svg>
+  <p class="sticker riso" style="left:560px;top:770px;rotate:-4deg">🌶️ salvalo</p>
+  <img src="assets/mel-bust.png" style="position:absolute;right:150px;bottom:150px;width:320px" alt="" />
+  <div class="desk"><div class="top"></div><div class="lg" style="left:40px"></div><div class="lg" style="right:40px"></div></div>
+  <span class="swipe">scorri →</span>
+  <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">il sistema in 1 slide</p><p class="num">02/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Tre attori, <em>un mese</em> di post.</h2>
   <div class="flow">
@@ -288,7 +177,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">passo 1 · il calendario fisso</p><p class="num">03/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Prima decidi <em>quando</em>, poi cosa.</h2>
   <table class="tbl" style="top:340px">
@@ -302,7 +190,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">passo 2 · il prompt a Claude</p><p class="num">04/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Il piano del mese, <em>in un file.</em></h2>
   <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Claude</span>Preparami il piano Instagram di <em>gennaio</em> in un file .md da dare a Muse. Appuntamenti fissi: <em>mar 18:30</em> serie, <em>gio 13:00</em> carosello, <em>sab 13:00</em> reel. Per ogni post: data, ora, formato, tema, caption, hashtag, nome del file. Le caption nuove segnale come <em>BOZZA da approvare</em>. Se manca qualcosa scrivi <em>da fornire</em>: non inventare niente.</div>
@@ -310,7 +197,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">passo 2 · cosa c'è nel file</p><p class="num">05/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Una riga per post, <em>una scheda</em> per post.</h2>
   <table class="tbl" style="top:330px;font-size:25px">
@@ -328,7 +214,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">passo 3 · le regole per Muse</p><p class="num">06/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">5 regole che <em>non tolgo mai.</em></h2>
   <ul class="rules" style="top:320px">
@@ -341,7 +226,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">passo 4 · il prompt a Muse</p><p class="num">07/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Gli passo il piano e <em>lo lascio lavorare.</em></h2>
   <div class="prompt" style="top:320px"><span class="lbl">✍️ scrivo a Muse</span>Ti carico il piano di <em>gennaio</em>. Usalo come fonte: prepara le bozze e programma i post negli orari indicati. Ti allego i file con gli stessi nomi del piano. <em>Non pubblicare niente</em> senza il mio ok in questa chat.</div>
@@ -349,7 +233,6 @@ section.pink::before{opacity:.3}
   <p class="handle">@c.labstudio.milano</p>
 </section>
 <section>
-  <div class="margin"></div>
   <p class="kick">muse o claude?</p><p class="num">08/09</p>
   <h2 class="h2" style="font-size:78px;top:140px">Non scegliere: <em>usali insieme.</em></h2>
   <div class="vs" style="top:330px">
@@ -363,107 +246,15 @@ section.pink::before{opacity:.3}
   <p class="cap" style="bottom:130px;font-size:56px">Claude pensa il mese.<br /><em>Muse lo mette online.</em></p>
   <p class="handle">@c.labstudio.milano</p>
 </section>
-<section class="aula">
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
-
-
-<!-- WALL -->
-<g filter="url(#wax)"><rect x="-20" y="-20" width="1120" height="1110" fill="#f6d58e"/></g>
-<rect x="0" y="0" width="1080" height="1090" fill="url(#hatch)" filter="url(#wax2)" opacity=".7"/>
-<!-- wainscot -->
-<g filter="url(#wax2)">
-  <rect x="-20" y="1000" width="1120" height="170" fill="#e0866a"/>
-  <rect x="-20" y="990" width="1120" height="22" fill="#b4563d"/>
-  <g stroke="#b4563d" stroke-width="6">
-    <path d="M60 1030 V1160"/><path d="M200 1030 V1160"/><path d="M340 1030 V1160"/><path d="M480 1030 V1160"/><path d="M620 1030 V1160"/><path d="M760 1030 V1160"/><path d="M900 1030 V1160"/><path d="M1040 1030 V1160"/></g>
-</g>
-<!-- FLOOR -->
-<g filter="url(#wax)">
-  <rect x="-20" y="1160" width="1120" height="210" fill="#b8733f"/>
-  <g stroke="#8a4f26" stroke-width="5"><path d="M-20 1215 H1100"/><path d="M-20 1275 H1100"/><path d="M-20 1335 H1100"/>
-  <path d="M150 1160 V1215"/><path d="M520 1160 V1215"/><path d="M880 1160 V1215"/><path d="M330 1215 V1275"/><path d="M700 1215 V1275"/><path d="M90 1275 V1335"/><path d="M610 1275 V1335"/><path d="M980 1275 V1335"/></g>
-</g>
-
-<!-- BLACKBOARD -->
-<g filter="url(#wax2)">
-  <rect x="58" y="96" width="964" height="664" rx="22" fill="#9a5f2e"/>
-  <rect x="58" y="96" width="964" height="664" rx="22" fill="url(#hatch2)"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="92" y="130" width="896" height="596" rx="8" fill="#2d5a47"/>
-</g>
-<!-- old wiped chalk -->
-<g filter="url(#smudge)" opacity=".22" fill="none" stroke="#e8efe6" stroke-width="40" stroke-linecap="round">
-  <path d="M150 640 C 300 600, 420 690, 560 630 S 820 600, 930 660"/>
-  <path d="M700 200 C 780 240, 860 190, 940 230"/>
-</g>
-<!-- frame inner shadow line -->
-<g filter="url(#wax2)" fill="none" stroke="#6e3f1b" stroke-width="8"><rect x="92" y="130" width="896" height="596" rx="8"/></g>
-<!-- chalk tray -->
-<g filter="url(#wax2)">
-  <rect x="40" y="752" width="1000" height="34" rx="10" fill="#7d4a22"/>
-  <rect x="40" y="782" width="1000" height="10" rx="5" fill="#5e3416"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="640" y="734" width="70" height="18" rx="9" fill="#fffaf0"/>
-  <rect x="724" y="738" width="48" height="14" rx="7" fill="#ffd23f"/>
-  <rect x="786" y="736" width="58" height="16" rx="8" fill="#ff8fc4"/>
-  <!-- felt eraser -->
-  <rect x="860" y="710" width="120" height="42" rx="8" fill="#5c6f8f"/>
-  <rect x="860" y="740" width="120" height="12" rx="4" fill="#d8d3c6"/>
-</g>
-
-<!-- TEACHER DESK (cattedra) -->
-<g filter="url(#wax2)">
-  <!-- legs -->
-  <rect x="560" y="1050" width="30" height="190" fill="#6e3f1b"/>
-  <rect x="990" y="1050" width="30" height="190" fill="#6e3f1b"/>
-  <!-- front modesty panel -->
-  <rect x="590" y="1050" width="400" height="140" fill="#c9844b"/>
-  <rect x="590" y="1050" width="400" height="140" fill="url(#hatch)"/>
-  <rect x="620" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
-  <rect x="800" y="1078" width="160" height="86" rx="6" fill="none" stroke="#8a4f26" stroke-width="6"/>
-  <!-- top -->
-  <rect x="540" y="1020" width="500" height="36" rx="8" fill="#9a5f2e"/>
-  <rect x="540" y="1048" width="500" height="10" rx="4" fill="#6e3f1b"/>
-</g>
-<!-- things on desk -->
-<g filter="url(#wax)">
-  <!-- books -->
-  <rect x="600" y="986" width="170" height="34" rx="5" fill="#2f6fd8"/>
-  <rect x="612" y="956" width="150" height="30" rx="5" fill="#2e9e3e"/>
-  <rect x="604" y="928" width="160" height="28" rx="5" fill="#e8463a"/>
-</g>
-
-</svg>
-
-<div class="chalkt" style="position:absolute;left:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe27a">📚 compiti per casa</div>
-<div class="chalkt" style="position:absolute;right:130px;top:165px;font:700 30px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#d7e6da">09/09</div>
-<h1 class="chalkt" style="position:absolute;left:130px;right:120px;top:230px;font:700 84px/.98 'Caveat',cursive;color:#f7f5ec">Vuoi i prompt e il template<br />del piano mensile?</h1>
-<div class="chalkt" style="position:absolute;left:130px;top:460px;font:700 76px/1 'Caveat',cursive;color:#ffe27a">Scrivi PROMPT 👇</div>
-
-  <img src="assets/cali-maestra.png" style="position:absolute;left:700px;top:690px;width:330px;z-index:4;filter:drop-shadow(8px 10px 0 rgba(60,30,10,.25))" alt="" />
-  <img src="assets/mel-bust.png" style="position:absolute;left:120px;top:768px;width:300px;z-index:4" alt="" />
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:6;pointer-events:none">
-<!-- STUDENT DESK (banco) front-left -->
-<rect x="66" y="1050" width="408" height="44" rx="10" fill="#d9a066"/><rect x="104" y="1094" width="332" height="36" fill="#4a8f68"/>
-<g filter="url(#wax2)">
-  <rect x="92" y="1110" width="16" height="200" fill="#3f7d5a"/>
-  <rect x="430" y="1110" width="16" height="200" fill="#3f7d5a"/>
-  <rect x="92" y="1250" width="354" height="12" fill="#3f7d5a"/>
-  <rect x="100" y="1092" width="340" height="40" rx="6" fill="#4a8f68"/>
-  <rect x="60" y="1046" width="420" height="52" rx="10" fill="#d9a066"/>
-  <rect x="60" y="1086" width="420" height="12" rx="5" fill="#a86a35"/>
-</g>
-<g filter="url(#wax)">
-  <rect x="300" y="1022" width="130" height="30" rx="4" fill="#fff8e8" transform="rotate(-6 365 1037)"/>
-  <rect x="140" y="1030" width="120" height="16" rx="8" fill="#2f6fd8" transform="rotate(8 200 1038)"/>
-</g>
-<!-- pointer (bacchetta) from Calì's paw to the board -->
-<g filter="url(#wax2)"><path d="M836 778 L 892 520" stroke="#7d4a22" stroke-width="12" stroke-linecap="round"/><circle cx="892" cy="520" r="9" fill="#e8463a"/></g>
-</svg>
-
-  <div style="position:absolute;left:470px;top:1150px;width:330px;rotate:-3deg;background:#fff6c9;padding:18px 22px;font:700 38px/1.05 'Caveat',cursive;color:#16130f;box-shadow:6px 8px 0 rgba(60,30,10,.25);z-index:7">commenta PROMPT e te li mando in DM 🐾</div>
-  <p class="handle" style="color:#fff6e0;bottom:40px;z-index:7">@c.labstudio.milano</p>
+<section class="boss">
+  <p class="kick">🐾 la lezione della Boss · n. 2</p><p class="num">09/09</p>
+  <div class="bb"><div class="in"><p class="eye">compiti per casa</p><h1>Vuoi i prompt e il <span class="y">template</span> del piano mensile?</h1><p>Commenta PROMPT e te li mando in DM 👇</p></div><div class="tray"></div></div>
+  <img src="assets/cali-maestra.png" style="position:absolute;left:30px;top:800px;width:470px" alt="" />
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1350"><path d="M196 912 L 330 715" stroke="#7d4a22" stroke-width="14" stroke-linecap="round"/><circle cx="330" cy="715" r="9" fill="#e8463a"/></svg>
+  <p class="sticker riso" style="left:560px;top:770px;rotate:-4deg">✍️ scrivi PROMPT</p>
+  <img src="assets/mel-bust.png" style="position:absolute;right:150px;bottom:150px;width:320px" alt="" />
+  <div class="desk"><div class="top"></div><div class="lg" style="left:40px"></div><div class="lg" style="right:40px"></div></div>
+  
+  <p class="handle">@c.labstudio.milano</p>
 </section>
 </body></html>
