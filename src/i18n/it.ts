@@ -138,7 +138,7 @@ export const it: Dictionary = {
     paragraphs: [
       [
         { b: 'Rifatto' },
-        ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in una sera, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
+        ' è la mia serie su YouTube: prendo un prodotto o un brand famoso e lo riprogetto in un weekend, insieme a Claude. Unica regola: il miglioramento si deve capire in cinque secondi.',
       ],
       [{ b: 'Calì & Mel' }, ' è la sitcom dello studio: io faccio la designer, Calì fa la Boss. Le richieste più assurde dei clienti, una puntata a settimana.'],
       'Le puntate nuove arrivano qui appena escono. Cambia canale, scegli la puntata e premi «Guarda in TV».',
