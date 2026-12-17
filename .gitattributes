@@ -1,4 +1,5 @@
 # Language stats on GitHub: count only the site (Next.js + TypeScript).
-# social/ holds the HTML templates for carousels and videos, not the site.
-social/** linguist-vendored
-public/cv-preview/** linguist-vendored
+# social/ holds the HTML templates and scripts for carousels and videos, not the site.
+social/** linguist-vendored linguist-detectable=false
+public/cv-preview/** linguist-vendored linguist-detectable=false
+scripts/** linguist-detectable=false
