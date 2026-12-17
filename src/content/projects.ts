@@ -99,7 +99,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             title: 'BoolBnB',
             year: '2025',
             tags: ['React', 'Express', 'MySQL'],
-            text: 'Una piattaforma per cercare e prenotare case, stile Airbnb: annunci con foto, ricerca e messaggi ai proprietari via email.',
+            text: 'Progetto di gruppo: una piattaforma per cercare e prenotare case, stile Airbnb: annunci con foto, ricerca e messaggi ai proprietari via email.',
             links: [
               { label: 'Demo', href: 'https://bool-bn-b-fe.vercel.app' },
               { label: 'Front end', href: `${GH}boolBnB-fe` },
@@ -130,10 +130,10 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
           },
           {
             slug: 'books',
-            title: 'Book app',
+            title: 'Bookshop',
             year: '2025',
             tags: ['React', 'Express', 'MySQL'],
-            text: 'Un catalogo di libri con le recensioni dei lettori.',
+            text: 'Progetto di gruppo: un catalogo di libri con le recensioni dei lettori.',
             links: [
               { label: 'Demo', href: 'https://book-fe-one.vercel.app' },
               { label: 'Front end', href: `${GH}book-fe` },
@@ -220,7 +220,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             title: 'BoolBnB',
             year: '2025',
             tags: ['React', 'Express', 'MySQL'],
-            text: 'A platform to find and book homes, Airbnb style: listings with photos, search and email messages to the owners.',
+            text: 'Team project: a platform to find and book homes, Airbnb style: listings with photos, search and email messages to the owners.',
             links: [
               { label: 'Demo', href: 'https://bool-bn-b-fe.vercel.app' },
               { label: 'Front end', href: `${GH}boolBnB-fe` },
@@ -251,10 +251,10 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
           },
           {
             slug: 'books',
-            title: 'Book app',
+            title: 'Bookshop',
             year: '2025',
             tags: ['React', 'Express', 'MySQL'],
-            text: 'A book catalogue with readers’ reviews.',
+            text: 'Team project: a book catalogue with readers’ reviews.',
             links: [
               { label: 'Demo', href: 'https://book-fe-one.vercel.app' },
               { label: 'Front end', href: `${GH}book-fe` },
