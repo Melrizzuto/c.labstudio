@@ -54,11 +54,11 @@ export function Projects({ locale, closeLabel }: { locale: Locale; closeLabel: s
                     <p className="lw-tags">{it.tags.map((t) => <span key={t}>{t}</span>)}</p>
                     <p className="lw-text">{it.text}</p>
                     {it.note && <p className="lw-note">{it.note}</p>}
-                    <p className="lw-links">
+                    {it.links.length > 0 && <p className="lw-links">
                       {it.links.map((l) => (
                         <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
                       ))}
-                    </p>
+                    </p>}
                   </li>
                 ))}
               </ul>

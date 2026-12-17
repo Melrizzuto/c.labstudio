@@ -121,7 +121,7 @@ export const en: Dictionary = {
     text: 'Three projects born at Witailer and two from the academy. Draw one like a tarot card: inside is how it really went, wobbly bits included.',
     read: 'Read',
     academy: 'From the academy',
-    more: { sub: 'On the laptop', title: 'More projects', blurb: 'oinkonto, the Rifatto redesigns and the course code.', open: 'Open' },
+    more: { sub: 'On the laptop', title: 'More projects', blurb: 'oinkonto, the Rifatto redesigns, Androne and the course code.', open: 'Open' },
   },
   sofa: {
     title: 'When I close the laptop',

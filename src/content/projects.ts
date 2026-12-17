@@ -90,6 +90,22 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
         ],
       },
       {
+        key: 'ricerca',
+        title: 'R&D · esperimenti',
+        intro: 'Prototipi per capire dove va il design con l’AI.',
+        items: [
+          {
+            slug: 'androne',
+            title: 'Androne · negozio 3D dentro la chat',
+            year: '2026',
+            tags: ['MCP App', 'Claude', '3D', 'Retail'],
+            text: 'Chiedi un look e, al posto di un elenco, nella chat si apre una boutique 3D. Il manichino prende i tuoi capelli e la tua forma, ti consiglia la taglia e cambia il capo mentre scrivi.',
+            note: 'Prototipo: marchio, capi e prezzi sono inventati.',
+            links: [],
+          },
+        ],
+      },
+      {
         key: 'codice',
         title: 'Codice · corso Boolean',
         intro: 'I progetti più completi del corso da full stack developer.',
@@ -207,6 +223,22 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             text: "TikTok's AI assistant redone in one evening, with Claude: from the idea to a working prototype.",
             note: 'Unofficial concept, not affiliated with the brand.',
             links: [{ label: 'Watch the video', href: `${YT}4nRnSIMj6x0` }],
+          },
+        ],
+      },
+      {
+        key: 'ricerca',
+        title: 'R&D · experiments',
+        intro: 'Prototypes to see where design goes with AI.',
+        items: [
+          {
+            slug: 'androne',
+            title: 'Androne · a 3D shop inside the chat',
+            year: '2026',
+            tags: ['MCP App', 'Claude', '3D', 'Retail'],
+            text: 'Ask for an outfit and, instead of a list, a 3D boutique opens in the chat. The mannequin takes your hair and shape, suggests your size and changes the garment as you type.',
+            note: 'Prototype: brand, clothes and prices are made up.',
+            links: [],
           },
         ],
       },
