@@ -129,7 +129,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt 3', 'Vue', 'Pinia', 'TypeScript'],
             text: 'Un piccolo shop ispirato ad ASOS: filtri per categoria, schede prodotto, carrello che resta salvato, login e dark mode.',
             links: [
-              { label: 'Demo', href: 'https://mini-shop-black.vercel.app' },
+              { label: 'Demo', href: 'https://mini-shop-asos.vercel.app' },
               { label: 'Codice', href: `${GH}mini-ecommerce-nuxt3` },
             ],
           },
@@ -266,7 +266,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt 3', 'Vue', 'Pinia', 'TypeScript'],
             text: 'A small shop inspired by ASOS: category filters, product pages, a cart that stays saved, login and dark mode.',
             links: [
-              { label: 'Demo', href: 'https://mini-shop-black.vercel.app' },
+              { label: 'Demo', href: 'https://mini-shop-asos.vercel.app' },
               { label: 'Code', href: `${GH}mini-ecommerce-nuxt3` },
             ],
           },
