@@ -108,7 +108,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
       {
         key: 'codice',
         title: 'Codice · corso Boolean',
-        intro: 'I progetti più completi del corso da full stack developer.',
+        intro: 'I progetti più completi del corso da full stack developer. Qui trovi il codice: alcune demo usavano API e database del corso che oggi non sono più attivi.',
         items: [
           {
             slug: 'boolbnb',
@@ -129,7 +129,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt 3', 'Vue', 'Pinia', 'TypeScript'],
             text: 'Un piccolo shop ispirato ad ASOS: filtri per categoria, schede prodotto, carrello che resta salvato, login e dark mode.',
             links: [
-              { label: 'Demo', href: 'https://mini-shop-asos.vercel.app' },
               { label: 'Codice', href: `${GH}mini-ecommerce-nuxt3` },
             ],
           },
@@ -140,7 +139,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt', 'Tailwind'],
             text: 'Un diario di viaggio per segnare tappe e ricordi.',
             links: [
-              { label: 'Demo', href: 'https://travel-log-project.vercel.app' },
               { label: 'Codice', href: `${GH}travel-log-project` },
             ],
           },
@@ -151,7 +149,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['React', 'Express', 'MySQL'],
             text: 'Progetto di gruppo: un catalogo di libri con le recensioni dei lettori.',
             links: [
-              { label: 'Demo', href: 'https://book-fe-one.vercel.app' },
               { label: 'Front end', href: `${GH}book-fe` },
               { label: 'Back end', href: `${GH}books-be` },
             ],
@@ -163,7 +160,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['React', 'API'],
             text: 'Cerca film e serie TV da un database online, con locandine, voti e lingua originale.',
             links: [
-              { label: 'Demo', href: 'https://react-boolflix-nine.vercel.app' },
               { label: 'Codice', href: `${GH}react-boolflix` },
             ],
           },
@@ -245,7 +241,7 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
       {
         key: 'codice',
         title: 'Code · Boolean course',
-        intro: 'The most complete projects from my full stack developer course.',
+        intro: 'The most complete projects from my full stack developer course. Here you’ll find the code: some demos relied on course APIs and databases that are no longer active.',
         items: [
           {
             slug: 'boolbnb',
@@ -266,7 +262,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt 3', 'Vue', 'Pinia', 'TypeScript'],
             text: 'A small shop inspired by ASOS: category filters, product pages, a cart that stays saved, login and dark mode.',
             links: [
-              { label: 'Demo', href: 'https://mini-shop-asos.vercel.app' },
               { label: 'Code', href: `${GH}mini-ecommerce-nuxt3` },
             ],
           },
@@ -277,7 +272,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['Nuxt', 'Tailwind'],
             text: 'A travel diary to keep track of stops and memories.',
             links: [
-              { label: 'Demo', href: 'https://travel-log-project.vercel.app' },
               { label: 'Code', href: `${GH}travel-log-project` },
             ],
           },
@@ -288,7 +282,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['React', 'Express', 'MySQL'],
             text: 'Team project: a book catalogue with readers’ reviews.',
             links: [
-              { label: 'Demo', href: 'https://book-fe-one.vercel.app' },
               { label: 'Front end', href: `${GH}book-fe` },
               { label: 'Back end', href: `${GH}books-be` },
             ],
@@ -300,7 +293,6 @@ export const PROJECTS: Record<Locale, { kicker: string; title: string; intro: st
             tags: ['React', 'API'],
             text: 'Search films and TV series from an online database, with posters, ratings and original language.',
             links: [
-              { label: 'Demo', href: 'https://react-boolflix-nine.vercel.app' },
               { label: 'Code', href: `${GH}react-boolflix` },
             ],
           },
